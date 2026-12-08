@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hill-Country Vegetable Planning Dashboard — Farmer &amp; Officer DSS</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root {
+    --bg: #f3f7f4;
+    --card: #ffffff;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #d7e3da;
+    --primary: #1b4332;
+    --primary-dark: #081c15;
+    --accent: #0f766e;
+    --accent-light: #d8f3dc;
+    --blue: #1d4ed8;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.48;
+  }
+  /* Header with authentic SVG hill-country terraced fields backdrop */
+  .hero {
+    background: linear-gradient(135deg, #081c15 0%, #1b4332 62%, #0f766e 100%);
+    color: #fff;
+    padding: 18px 28px 16px;
+    border-bottom: 4px solid #2d6a4f;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-inner {
+    max-width: 1360px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 18px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+  }
+  .hero h1 { margin: 0 0 4px 0; font-size: 1.45rem; font-weight: 800; }
+  .hero p { margin: 0 0 10px 0; color: #d1fae5; font-size: 0.88rem; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .pill {
+    background: rgba(255,255,255,0.14);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #ecfdf5;
+    padding: 4px 11px;
+    border-radius: 99px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+  .pill.warn { background: rgba(245, 158, 11, 0.25); border-color: #fbbf24; color: #fef3c7; }
+  .top-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-end;
+    align-items: center;
+  }
+  .toggle-group {
+    display: inline-flex;
+    background: rgba(0,0,0,0.28);
+    border-radius: 8px;
+    padding: 3px;
+    border: 1px solid rgba(255,255,255,0.22);
+  }
+  .toggle-btn {
+    background: transparent;
+    color: #d1fae5;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .toggle-btn.active {
+    background: #ffffff;
+    color: var(--primary-dark);
+  }
+  .hero-art {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: flex-end;
+    margin-top: 8px;
+  }
+  .container { max-width: 1360px; margin: 0 auto; padding: 18px 24px 44px; }
+
+  /* Guide Strip */
+  .guide-card {
+    background: #ffffff;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--accent);
+    border-radius: 12px;
+    padding: 12px 18px;
+    margin-bottom: 16px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: center;
+  }
+  .guide-steps {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .g-step {
+    background: #f4faf6;
+    border: 1px solid #cce3d3;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 0.76rem;
+  }
+  .g-step strong { display: block; color: var(--primary); margin-bottom: 2px; font-size: 0.78rem; }
+
+  /* Controls */
+  .section-label {
+    font-size: 0.76rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--primary);
+    font-weight: 800;
+    margin: 14px 0 8px;
+  }
+  .controls-bar {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(170px, 1fr));
+    gap: 14px;
+    background: var(--card);
+    padding: 16px 18px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .control-group label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.77rem;
+    font-weight: 700;
+    color: var(--primary-dark);
+    margin-bottom: 6px;
+  }
+  .control-group select, .control-group input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    background: #fff;
+    font-weight: 600;
+  }
+  .control-group input[type="range"] { width: 100%; margin-top: 7px; accent-color: var(--accent); }
+  .crop-preview {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    font-size: 0.76rem;
+    color: var(--muted);
+    font-weight: 600;
+  }
+  .badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-size: 0.71rem;
+    font-weight: 700;
+    background: var(--accent-light);
+    color: var(--primary-dark);
+  }
+  .badge.amber { background: var(--amber-bg); color: #92400e; }
+
+  /* KPI Cards */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--primary);
+    border-radius: 12px;
+    padding: 14px 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .kpi-card.sales { border-top-color: var(--accent); background: #f7fcfa; }
+  .kpi-title { font-size: 0.74rem; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+  .kpi-value { font-size: 1.55rem; font-weight: 800; color: var(--primary-dark); margin: 4px 0; }
+  .kpi-sub { font-size: 0.76rem; color: var(--muted); }
+
+  /* Panels & Charts */
+  .charts-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+  .panel {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px 18px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+  }
+  .panel-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .panel h3 { margin: 0; font-size: 0.98rem; color: var(--primary-dark); }
+  .panel p.sub { margin: 2px 0 10px; font-size: 0.78rem; color: var(--muted); }
+  .legend-inline {
+    display: flex; gap: 12px; flex-wrap: wrap; font-size: 0.73rem; color: var(--muted); margin-bottom: 6px;
+  }
+  .legend-inline span { display: inline-flex; align-items: center; gap: 5px; }
+  .dot { width: 14px; height: 3px; display: inline-block; }
+  .dot.blue { background: #1d4ed8; }
+  .dot.green { border-top: 2.5px dashed #15803d; height: 0; }
+  .dot.band { width: 12px; height: 10px; background: rgba(34, 197, 94, 0.22); border: 1px solid rgba(21,128,61,0.4); }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 0.79rem; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid #e2e8f0; text-align: left; }
+  th { background: #eef5f0; font-weight: 700; color: var(--primary-dark); font-size: 0.72rem; text-transform: uppercase; }
+  tr.highlight-row { background: #e8f7ee; font-weight: 700; }
+
+  /* Collapsible / Officer sections */
+  details.section-box {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+  }
+  details.section-box summary {
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.98rem;
+    color: var(--primary-dark);
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  details.section-box summary::after { content: "▼ Expand / Collapse"; font-size: 0.75rem; color: var(--accent); font-weight: 700; }
+  details.section-box[open] summary { margin-bottom: 12px; border-bottom: 1px solid #e2e8f0; padding-bottom: 8px; }
+
+  .farmer-bullets {
+    background: #f4faf6;
+    border-left: 4px solid var(--accent);
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+  .farmer-bullets ul { margin: 4px 0 0; padding-left: 18px; font-size: 0.84rem; }
+  .officer-only { display: none; }
+  body.officer-mode .officer-only { display: block; }
+  body.officer-mode .officer-only-flex { display: flex; }
+  .officer-only-flex { display: none; gap: 8px; align-items: center; }
+
+  .notice-box {
+    background: var(--amber-bg);
+    border: 1px solid #fcd34d;
+    border-left: 5px solid var(--amber);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 0.82rem;
+    color: #78350f;
+  }
+
+  @media (max-width: 1024px) {
+    .hero-inner, .controls-bar, .kpi-grid, .charts-grid, .guide-card, .guide-steps {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <h1 id="txtTitle">Hill-Country Vegetable Planning Dashboard</h1>
+      <p id="txtSubtitle">Production &amp; Farm-Gate Price Forecasting for Better Seasonal Cultivation Planning (Badulla &amp; Nuwara Eliya)</p>
+      <div class="hero-badges">
+        <span class="pill warn" id="txtRetroBadge">Retrospective Planning Demo (Dataset: 2010–2024)</span>
+        <span class="pill">2 Districts · 4 Vegetables · Maha &amp; Yala</span>
+        <span class="pill">DS3993 — KDU</span>
+      </div>
+    </div>
+    <div>
+      <div class="top-toolbar">
+        <div class="toggle-group" role="group" aria-label="User View">
+          <button class="toggle-btn active" id="btnFarmer" onclick="setRole('farmer')">🌱 Farmer View</button>
+          <button class="toggle-btn" id="btnOfficer" onclick="setRole('officer')">📊 Agricultural Officer View</button>
+        </div>
+        <div class="toggle-group" role="group" aria-label="Language">
+          <button class="toggle-btn active" id="langEn" onclick="setLang('en')">EN</button>
+          <button class="toggle-btn" id="langSi" onclick="setLang('si')">සිංහල</button>
+          <button class="toggle-btn" id="langTa" onclick="setLang('ta')">தமிழ்</button>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <!-- Custom SVG Hill-Country Terraced Cultivation Emblem -->
+        <svg width="210" height="58" viewBox="0 0 210 58" xmlns="http://www.w3.org/2000/svg">
+          <rect width="210" height="58" rx="10" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.2)"/>
+          <path d="M5 48 Q55 18 115 36 T205 26 L205 55 L5 55 Z" fill="#2d6a4f" opacity="0.85"/>
+          <path d="M5 52 Q68 30 135 43 T205 38 L205 55 L5 55 Z" fill="#40916c" opacity="0.9"/>
+          <path d="M5 55 Q85 40 165 49 L205 46 L205 55 Z" fill="#74c69d"/>
+          <circle cx="175" cy="16" r="8" fill="#fde68a" opacity="0.9"/>
+          <text x="14" y="21" fill="#ecfdf5" font-size="10" font-weight="700">Badulla &amp; Nuwara Eliya</text>
+          <text x="14" y="33" fill="#a7f3d0" font-size="8.5">Terraced Up-Country Plots</text>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- 01. SIMPLE USER GUIDE -->
+  <div class="guide-card">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <!-- Farmer Emblem SVG -->
+      <svg width="46" height="46" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="24" cy="24" r="22" fill="#d8f3dc" stroke="#2d6a4f" stroke-width="2"/>
+        <path d="M12 20 Q24 10 36 20 Z" fill="#b45309"/>
+        <circle cx="24" cy="24" r="6" fill="#fde68a"/>
+        <path d="M14 40 C14 33 34 33 34 40" fill="#1b4332"/>
+      </svg>
+      <div>
+        <strong id="txtGuideTitle" style="font-size:0.88rem;color:#081c15;">How to Use This Dashboard</strong>
+        <div style="font-size:0.74rem;color:#475569;" id="txtGuideSub">5 quick steps for seasonal planning</div>
+      </div>
+    </div>
+    <div class="guide-steps">
+      <div class="g-step"><strong id="gs1">1. Choose District</strong><span id="gs1d">Select Badulla or Nuwara Eliya.</span></div>
+      <div class="g-step"><strong id="gs2">2. Crop &amp; Season</strong><span id="gs2d">Pick vegetable &amp; target season.</span></div>
+      <div class="g-step"><strong id="gs3">3. Planned Area</strong><span id="gs3d">Adjust hectares (60%–140%).</span></div>
+      <div class="g-step"><strong id="gs4">4. Price Scenarios</strong><span id="gs4d">Test −20% to +20% market shifts.</span></div>
+      <div class="g-step"><strong id="gs5">5. Review Output</strong><span id="gs5d">Check production &amp; gross sales.</span></div>
+    </div>
+  </div>
+
+  <!-- 02. CONTROLS -->
+  <div class="section-label" id="sec01">01. Select Your Planning Options</div>
+  <div class="controls-bar">
+    <div class="control-group">
+      <label for="selDistrict" id="lblDistrict">Choose Your District</label>
+      <select id="selDistrict">
+        <option value="Badulla">Badulla</option>
+        <option value="Nuwara Eliya">Nuwara Eliya</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="selVegetable" id="lblVegetable">Choose Vegetable</label>
+      <select id="selVegetable">
+        <option value="Cabbage">Cabbage</option>
+        <option value="Carrot">Carrot</option>
+        <option value="Knolkhol" selected>Knolkhol</option>
+        <option value="Leeks">Leeks</option>
+      </select>
+      <div class="crop-preview" id="cropPreview"></div>
+    </div>
+    <div class="control-group">
+      <label for="selHorizon" id="lblHorizon">Select Target Season</label>
+      <select id="selHorizon">
+        <option value="2025 Maha (1-step Retrospective)" selected>2025 Maha (1-Step Demo)</option>
+        <option value="2024 Yala (1-step Retrospective)">2024 Yala (1-Step Demo)</option>
+        <option value="2025 Yala (2-step Recursive)">2025 Yala (2-Step Recursive)</option>
+      </select>
+    </div>
+    <div class="control-group">
+      <label for="inpExtent"><span id="lblExtent">Planned Cultivation Area (Ha)</span> <span id="lblPct" class="badge">100%</span></label>
+      <input type="number" id="inpExtent" step="1" />
+      <input type="range" id="rngExtent" min="60" max="140" value="100" step="2" />
+    </div>
+    <div class="control-group">
+      <label for="selPriceShock"><span id="lblPriceCtrl">Possible Price Change</span> <span id="lblPriceShock" class="badge amber">0% Base</span></label>
+      <select id="selPriceShock">
+        <option value="-20">-20% (Severe Price Drop)</option>
+        <option value="-10">-10% (Moderate Price Drop)</option>
+        <option value="0" selected>0% (Base Model Forecast)</option>
+        <option value="10">+10% (Moderate Price Rise)</option>
+        <option value="20">+20% (Strong Price Rise)</option>
+      </select>
+      <input type="range" id="rngPriceShock" min="-20" max="20" value="0" step="5" />
+    </div>
+  </div>
+
+  <!-- 03. FOUR KPI CARDS -->
+  <div class="section-label" id="sec02">02. Your Forecast Summary</div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-title" id="kpiT1">Planned Cultivation Area</div>
+      <div class="kpi-value" id="kpiExtent">—</div>
+      <div class="kpi-sub" id="kpiExtentSub">Reference Baseline: — Ha</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title" id="kpiT2">Estimated Production</div>
+      <div class="kpi-value" id="kpiProd">—</div>
+      <div class="kpi-sub" id="kpiProdSub">Uncertainty Range: — MT</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-title" id="kpiT3">Indicative Farm-Gate Price</div>
+      <div class="kpi-value" id="kpiPrice">—</div>
+      <div class="kpi-sub" id="kpiPriceSub">Uncertainty Range: — Rs/kg</div>
+    </div>
+    <div class="kpi-card sales">
+      <div class="kpi-title" id="kpiT4">Estimated Gross Sales Value</div>
+      <div class="kpi-value" id="kpiRev">—</div>
+      <div class="kpi-sub" id="kpiRevSub">Before cultivation costs (not net profit)</div>
+    </div>
+  </div>
+
+  <!-- 04. TWO SIDE-BY-SIDE TREND & FORECAST CHARTS -->
+  <div class="section-label" id="sec03">03 &amp; 04. Production and Farm-Gate Price Trends &amp; Next-Season Forecasts</div>
+  <div class="charts-grid">
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Production Trend and Next-Season Forecast</h3>
+          <p class="sub">Historical actual production (MT) and forecast placed at the exact target season</p>
+        </div>
+      </div>
+      <div class="legend-inline">
+        <span><i class="dot blue"></i> Historical Actual</span>
+        <span><i class="dot green"></i> Forecast</span>
+        <span><i class="dot band"></i> Forecast Uncertainty Interval</span>
+      </div>
+      <canvas id="chartProdHistory" height="205"></canvas>
+    </div>
+
+    <div class="panel">
+      <div class="panel-head">
+        <div>
+          <h3>Farm-Gate Price Trend and Next-Season Forecast</h3>
+          <p class="sub" id="subPriceBasis">Historical and forecasted prices on the same Nominal Rs/kg basis</p>
+        </div>
+        <div class="officer-only-flex">
+          <span class="badge">Price Basis:</span>
+          <select id="selPriceBasis" style="padding:4px 8px;border-radius:6px;border:1px solid #cbd5e1;font-size:0.75rem;font-weight:700;">
+            <option value="nominal" selected>Nominal (Rs/kg)</option>
+            <option value="real">Real (Constant 2021 CPI Rs/kg)</option>
+          </select>
+        </div>
+      </div>
+      <div class="legend-inline">
+        <span><i class="dot blue"></i> Historical Actual</span>
+        <span><i class="dot green"></i> Forecast</span>
+        <span><i class="dot band"></i> Forecast Uncertainty Interval</span>
+      </div>
+      <canvas id="chartPriceHistory" height="205"></canvas>
+    </div>
+  </div>
+
+  <!-- 05 & 06. CULTIVATION AREA SCENARIO + MARKET PRICE SENSITIVITY -->
+  <div class="section-label" id="sec05">05 &amp; 06. Cultivation Area Scenarios &amp; Market Price Sensitivity</div>
+  <div class="charts-grid">
+    <div class="panel">
+      <h3>What Happens If You Increase or Decrease Cultivation Area?</h3>
+      <p class="sub"><strong>Elasticity-based cultivation scenario estimate</strong> (80%–120% of baseline extent; not a re-run of the full ML pipeline per slider step)</p>
+      <canvas id="chartScenarios" height="190"></canvas>
+      <table id="tblScenarios" style="margin-top:10px;">
+        <thead>
+          <tr>
+            <th>Scenario</th>
+            <th>Area (Ha)</th>
+            <th>Est. Prod (MT)</th>
+            <th>Gross Sales (M Rs)</th>
+            <th>Sales Range (M Rs)</th>
+            <th>vs. Baseline</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
+    <div class="panel">
+      <h3>How Could Market Price Changes Affect Gross Sales Value?</h3>
+      <p class="sub"><strong>Hypothetical market stress scenarios</strong> (not additional model predictions). Increasing district area alone does not reliably change market price (<code>β = −0.03</code>, 95% CI [−0.20, +0.14]).</p>
+      <canvas id="chartPriceSensitivity" height="190"></canvas>
+      <table id="tblPriceSensitivity" style="margin-top:10px;">
+        <thead>
+          <tr>
+            <th>Market Scenario</th>
+            <th>Price Change</th>
+            <th>Price (Rs/kg)</th>
+            <th>Gross Sales (M Rs)</th>
+            <th>vs. Base Forecast</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- 07. EXPANDABLE XAI SECTION -->
+  <details class="section-box" id="secXAI">
+    <summary>07. Understanding the Forecast — How Does the System Make Its Predictions? (XAI)</summary>
+    <div class="farmer-bullets">
+      <strong>Plain-Language Explanation for Farmers:</strong>
+      <ul id="farmerXaiBullets"></ul>
+    </div>
+    <div class="charts-grid" style="margin-bottom:0;">
+      <div class="panel" style="box-shadow:none;">
+        <h3>A. Overall Feature Importance (Diagnostic Mean |SHAP|)</h3>
+        <p class="sub">Past farm-gate price memory (~72.2%) drives predictions far more than current single-district production shocks (~3.0%).</p>
+        <canvas id="chartGlobalShap" height="190"></canvas>
+      </div>
+      <div class="panel" style="box-shadow:none;">
+        <h3>B. Individual Series Directional Contributions</h3>
+        <p class="sub" id="subLocalShap">Directional % push from the diagnostic XAI model (horizontal contribution chart — not a cumulative baseline waterfall)</p>
+        <canvas id="chartLocalShap" height="190"></canvas>
+      </div>
+    </div>
+  </details>
+
+  <!-- 08. FORECAST RELIABILITY + AGRICULTURAL OFFICER DETAILS -->
+  <details class="section-box" id="secReliability" open>
+    <summary>08. How Reliable Are These Forecasts? &amp; Agricultural Officer Model Details</summary>
+    <div class="charts-grid" style="margin-bottom:0;">
+      <div class="panel" style="box-shadow:none;">
+        <h3>Forecast Reliability Summary</h3>
+        <table id="tblReliability"><tbody></tbody></table>
+      </div>
+      <div class="panel officer-only" style="box-shadow:none;">
+        <h3>09. Additional Information for Agricultural Officers</h3>
+        <table id="tblOfficer"><tbody></tbody></table>
+      </div>
+    </div>
+  </details>
+
+  <!-- 10. IMPORTANT NOTICE -->
+  <div class="notice-box" id="txtNotice">
+    <strong>10. Important Notice:</strong> Forecasts support seasonal planning based on historical 2010–2024 data (demonstrated retrospectively for 2024–2025). Actual production, market prices, and gross sales may differ due to weather shocks, pest outbreaks, or national supply shifts. <strong>Estimated Gross Sales Value is NOT net profit</strong> — fertilizer, seed, labour, transport, commission, and post-harvest losses are not deducted.
+  </div>
+
+</div>
+
+<script>
+const CONFIGS = {"Badulla|Cabbage|2025 Maha (1-step Retrospective)": {"district": "Badulla", "vegetable": "Cabbage", "horizon": "2025 Maha (1-step Retrospective)", "series": "Cabbage × Badulla", "lag_audit": "t-1=2024 Yala, t-2=2024 Maha, t-3=2023 Yala, t-4=2023 Maha (All Observed)", "cpi_used": 305.64, "baseline_extent_ha": 550.7, "baseline_prod_mt": 10015.9, "indicative_price_rs_kg": 159.71, "elasticity_prod_extent": 0.408, "prod_band_log": 0.3705, "price_band_log": 0.6163, "rev_band_log": 0.6942, "corr_qp": -0.077, "sigma_rev_joint": 0.5417, "sigma_rev_naive": 0.77, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.6561, "pct_effect": 92.7}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.2569, "pct_effect": 29.3}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1513, "pct_effect": 16.3}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.05, "pct_effect": 5.1}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0392, "pct_effect": 4.0}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0058, "pct_effect": 0.6}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": 0.0002, "pct_effect": 0.0}], "model_info": {"price_model": "Gradient Boosting (District-wise, {'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 46.05, "rmse_nom": 50.53, "mape_nom": 43.1, "r2_nom": 0.345, "r2_real": 0.33, "u2_nom": 0.462, "dir_acc": 66.7, "xai_model": "GradientBoosting (lr=0.03, d=2) [District-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_SeasonalChange_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, WS_Lag1_vs_FG_Lag2 + Vegetable, Season", "xai_r2_real": 0.287, "xai_r2_nom": 0.295, "xai_mae": 47.8, "xai_u2": 0.489, "xai_dir": 66.7, "pure_fg_model": "KNN (k=3, distance) (F7_VegBasket_Spillover)", "pure_fg_r2_nom": 0.305, "pure_fg_mae": 43.38}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 6734.0, "prod_mt": 19398.0, "price_nom": 14.04, "price_real": 18.16}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 1373.0, "prod_mt": 6734.0, "price_nom": 61.21, "price_real": 79.19}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 863.0, "prod_mt": 18781.0, "price_nom": 46.68, "price_real": 56.07}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 507.0, "prod_mt": 7829.0, "price_nom": 69.58, "price_real": 83.58}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 776.0, "prod_mt": 16912.0, "price_nom": 51.66, "price_real": 60.75}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 512.0, "prod_mt": 10021.0, "price_nom": 65.15, "price_real": 76.62}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 771.0, "prod_mt": 17345.0, "price_nom": 70.48, "price_real": 80.07}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 488.0, "prod_mt": 9756.0, "price_nom": 30.32, "price_real": 34.44}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 763.0, "prod_mt": 17161.0, "price_nom": 54.55, "price_real": 58.38}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 673.2, "prod_mt": 13210.0, "price_nom": 58.11, "price_real": 62.18}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 772.0, "prod_mt": 15419.2, "price_nom": 87.62, "price_real": 87.62}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 563.3, "prod_mt": 9588.9, "price_nom": 72.01, "price_real": 72.01}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 486.7, "prod_mt": 14477.5, "price_nom": 80.68, "price_real": 53.89}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 570.7, "prod_mt": 7343.0, "price_nom": 162.54, "price_real": 108.56}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 671.4, "prod_mt": 10155.7, "price_nom": 238.88, "price_real": 136.9}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 533.4, "prod_mt": 5540.2, "price_nom": 98.63, "price_real": 56.52}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 550.7, "prod_mt": 7877.2, "price_nom": 53.58, "price_real": 30.84}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 544.7, "prod_mt": 5646.4, "price_nom": 87.67, "price_real": 50.46}]}, "Badulla|Cabbage|2024 Yala (1-step Retrospective)": {"district": "Badulla", "vegetable": "Cabbage", "horizon": "2024 Yala (1-step Retrospective)", "series": "Cabbage × Badulla", "lag_audit": "t-1=2024 Maha, t-2=2023 Yala, t-3=2023 Maha, t-4=2022 Yala (All Observed)", "cpi_used": 359.28, "baseline_extent_ha": 533.4, "baseline_prod_mt": 7112.2, "indicative_price_rs_kg": 138.81, "elasticity_prod_extent": 0.408, "prod_band_log": 0.3705, "price_band_log": 0.6163, "rev_band_log": 0.6942, "corr_qp": -0.077, "sigma_rev_joint": 0.5417, "sigma_rev_naive": 0.77, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.2803, "pct_effect": 32.4}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.1136, "pct_effect": 12.0}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0572, "pct_effect": -5.6}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.0448, "pct_effect": -4.4}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0285, "pct_effect": 2.9}, {"feature": "Wholesale-Farmgate Spread", "shap_log": -0.012, "pct_effect": -1.2}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0, "pct_effect": -0.0}], "model_info": {"price_model": "Gradient Boosting (District-wise, {'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 46.05, "rmse_nom": 50.53, "mape_nom": 43.1, "r2_nom": 0.345, "r2_real": 0.33, "u2_nom": 0.462, "dir_acc": 66.7, "xai_model": "GradientBoosting (lr=0.03, d=2) [District-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_SeasonalChange_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, WS_Lag1_vs_FG_Lag2 + Vegetable, Season", "xai_r2_real": 0.287, "xai_r2_nom": 0.295, "xai_mae": 47.8, "xai_u2": 0.489, "xai_dir": 66.7, "pure_fg_model": "KNN (k=3, distance) (F7_VegBasket_Spillover)", "pure_fg_r2_nom": 0.305, "pure_fg_mae": 43.38}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 6734.0, "prod_mt": 19398.0, "price_nom": 14.04, "price_real": 18.16}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 1373.0, "prod_mt": 6734.0, "price_nom": 61.21, "price_real": 79.19}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 863.0, "prod_mt": 18781.0, "price_nom": 46.68, "price_real": 56.07}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 507.0, "prod_mt": 7829.0, "price_nom": 69.58, "price_real": 83.58}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 776.0, "prod_mt": 16912.0, "price_nom": 51.66, "price_real": 60.75}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 512.0, "prod_mt": 10021.0, "price_nom": 65.15, "price_real": 76.62}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 771.0, "prod_mt": 17345.0, "price_nom": 70.48, "price_real": 80.07}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 488.0, "prod_mt": 9756.0, "price_nom": 30.32, "price_real": 34.44}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 763.0, "prod_mt": 17161.0, "price_nom": 54.55, "price_real": 58.38}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 673.2, "prod_mt": 13210.0, "price_nom": 58.11, "price_real": 62.18}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 772.0, "prod_mt": 15419.2, "price_nom": 87.62, "price_real": 87.62}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 563.3, "prod_mt": 9588.9, "price_nom": 72.01, "price_real": 72.01}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 486.7, "prod_mt": 14477.5, "price_nom": 80.68, "price_real": 53.89}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 570.7, "prod_mt": 7343.0, "price_nom": 162.54, "price_real": 108.56}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 671.4, "prod_mt": 10155.7, "price_nom": 238.88, "price_real": 136.9}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 533.4, "prod_mt": 5540.2, "price_nom": 98.63, "price_real": 56.52}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 550.7, "prod_mt": 7877.2, "price_nom": 53.58, "price_real": 30.84}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 544.7, "prod_mt": 5646.4, "price_nom": 87.67, "price_real": 50.46}]}, "Badulla|Cabbage|2025 Yala (2-step Recursive)": {"district": "Badulla", "vegetable": "Cabbage", "horizon": "2025 Yala (2-step Recursive)", "series": "Cabbage × Badulla", "lag_audit": "t-1=2025 Maha (Forecasted), t-2=2024 Yala, t-3=2024 Maha, t-4=2023 Yala", "cpi_used": 305.64, "baseline_extent_ha": 544.7, "baseline_prod_mt": 7065.3, "indicative_price_rs_kg": 113.58, "elasticity_prod_extent": 0.408, "prod_band_log": 0.4076, "price_band_log": 0.6779, "rev_band_log": 0.7636, "corr_qp": -0.077, "sigma_rev_joint": 0.5417, "sigma_rev_naive": 0.77, "local_shap": [{"feature": "Real Price Anchor (t-2)", "shap_log": 0.1405, "pct_effect": 15.1}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1117, "pct_effect": 11.8}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0568, "pct_effect": 5.8}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0477, "pct_effect": 4.9}, {"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.0385, "pct_effect": 3.9}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0071, "pct_effect": 0.7}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0003, "pct_effect": -0.0}], "model_info": {"price_model": "Gradient Boosting (District-wise, {'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 46.05, "rmse_nom": 50.53, "mape_nom": 43.1, "r2_nom": 0.345, "r2_real": 0.33, "u2_nom": 0.462, "dir_acc": 66.7, "xai_model": "GradientBoosting (lr=0.03, d=2) [District-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_SeasonalChange_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, WS_Lag1_vs_FG_Lag2 + Vegetable, Season", "xai_r2_real": 0.287, "xai_r2_nom": 0.295, "xai_mae": 47.8, "xai_u2": 0.489, "xai_dir": 66.7, "pure_fg_model": "KNN (k=3, distance) (F7_VegBasket_Spillover)", "pure_fg_r2_nom": 0.305, "pure_fg_mae": 43.38}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 6734.0, "prod_mt": 19398.0, "price_nom": 14.04, "price_real": 18.16}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 1373.0, "prod_mt": 6734.0, "price_nom": 61.21, "price_real": 79.19}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 863.0, "prod_mt": 18781.0, "price_nom": 46.68, "price_real": 56.07}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 507.0, "prod_mt": 7829.0, "price_nom": 69.58, "price_real": 83.58}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 776.0, "prod_mt": 16912.0, "price_nom": 51.66, "price_real": 60.75}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 512.0, "prod_mt": 10021.0, "price_nom": 65.15, "price_real": 76.62}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 771.0, "prod_mt": 17345.0, "price_nom": 70.48, "price_real": 80.07}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 488.0, "prod_mt": 9756.0, "price_nom": 30.32, "price_real": 34.44}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 763.0, "prod_mt": 17161.0, "price_nom": 54.55, "price_real": 58.38}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 673.2, "prod_mt": 13210.0, "price_nom": 58.11, "price_real": 62.18}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 772.0, "prod_mt": 15419.2, "price_nom": 87.62, "price_real": 87.62}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 563.3, "prod_mt": 9588.9, "price_nom": 72.01, "price_real": 72.01}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 486.7, "prod_mt": 14477.5, "price_nom": 80.68, "price_real": 53.89}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 570.7, "prod_mt": 7343.0, "price_nom": 162.54, "price_real": 108.56}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 671.4, "prod_mt": 10155.7, "price_nom": 238.88, "price_real": 136.9}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 533.4, "prod_mt": 5540.2, "price_nom": 98.63, "price_real": 56.52}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 550.7, "prod_mt": 7877.2, "price_nom": 53.58, "price_real": 30.84}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 544.7, "prod_mt": 5646.4, "price_nom": 87.67, "price_real": 50.46}]}, "Badulla|Carrot|2025 Maha (1-step Retrospective)": {"district": "Badulla", "vegetable": "Carrot", "horizon": "2025 Maha (1-step Retrospective)", "series": "Carrot × Badulla", "lag_audit": "t-1=2024 Yala, t-2=2024 Maha, t-3=2023 Yala, t-4=2023 Maha (All Observed)", "cpi_used": 305.64, "baseline_extent_ha": 681.3, "baseline_prod_mt": 8252.3, "indicative_price_rs_kg": 212.66, "elasticity_prod_extent": 0.408, "prod_band_log": 0.3949, "price_band_log": 0.6197, "rev_band_log": 0.7087, "corr_qp": -0.077, "sigma_rev_joint": 0.553, "sigma_rev_naive": 0.7917, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.7365, "pct_effect": 108.9}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.2256, "pct_effect": 25.3}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1709, "pct_effect": 18.6}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0621, "pct_effect": 6.4}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.048, "pct_effect": 4.9}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0037, "pct_effect": 0.4}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": 0.0002, "pct_effect": 0.0}], "model_info": {"price_model": "Ridge (District × Vegetable, {'alpha': 2.5})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 48.6, "rmse_nom": 56.19, "mape_nom": 37.3, "r2_nom": 0.545, "r2_real": 0.502, "u2_nom": 0.383, "dir_acc": 83.3, "xai_model": "BayesianRidge [District×Veg, Observed (2017–2024)]", "xai_vars": "Log_Real_FG_Lag2, Log_Real_WS_Lag2, FG_SeasonalChange_Lag2, WS_Lag1_vs_FG_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, Rainfall_Lag2 + Season", "xai_r2_real": 0.722, "xai_r2_nom": 0.749, "xai_mae": 36.71, "xai_u2": 0.289, "xai_dir": 83.3, "pure_fg_model": "HuberRegressor (F7_VegBasket_Spillover)", "pure_fg_r2_nom": 0.626, "pure_fg_mae": 43.17}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 928.0, "prod_mt": 14329.0, "price_nom": 57.08, "price_real": 73.84}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 513.0, "prod_mt": 7306.0, "price_nom": 81.73, "price_real": 105.73}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 832.0, "prod_mt": 11112.0, "price_nom": 75.26, "price_real": 90.4}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 583.0, "prod_mt": 8226.0, "price_nom": 57.66, "price_real": 69.26}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 598.0, "prod_mt": 8373.0, "price_nom": 61.32, "price_real": 72.11}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 536.0, "prod_mt": 8032.0, "price_nom": 90.36, "price_real": 106.27}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 829.0, "prod_mt": 11190.0, "price_nom": 99.8, "price_real": 113.37}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 434.0, "prod_mt": 6516.0, "price_nom": 59.8, "price_real": 67.93}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 813.0, "prod_mt": 10971.0, "price_nom": 79.62, "price_real": 85.2}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 667.1, "prod_mt": 9925.5, "price_nom": 88.28, "price_real": 94.47}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 701.6, "prod_mt": 18266.6, "price_nom": 143.35, "price_real": 143.35}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 714.6, "prod_mt": 7707.1, "price_nom": 67.62, "price_real": 67.62}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 482.4, "prod_mt": 5490.7, "price_nom": 110.12, "price_real": 73.55}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 668.0, "prod_mt": 6573.1, "price_nom": 147.36, "price_real": 98.42}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 706.3, "prod_mt": 9269.6, "price_nom": 326.26, "price_real": 186.98}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 542.0, "prod_mt": 3958.3, "price_nom": 190.73, "price_real": 109.31}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 681.3, "prod_mt": 9027.3, "price_nom": 61.17, "price_real": 35.21}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 544.3, "prod_mt": 3998.3, "price_nom": 135.08, "price_real": 77.75}]}, "Badulla|Carrot|2024 Yala (1-step Retrospective)": {"district": "Badulla", "vegetable": "Carrot", "horizon": "2024 Yala (1-step Retrospective)", "series": "Carrot × Badulla", "lag_audit": "t-1=2024 Maha, t-2=2023 Yala, t-3=2023 Maha, t-4=2022 Yala (All Observed)", "cpi_used": 359.28, "baseline_extent_ha": 542.0, "baseline_prod_mt": 5968.0, "indicative_price_rs_kg": 150.25, "elasticity_prod_extent": 0.408, "prod_band_log": 0.3949, "price_band_log": 0.6197, "rev_band_log": 0.7087, "corr_qp": -0.077, "sigma_rev_joint": 0.553, "sigma_rev_naive": 0.7917, "local_shap": [{"feature": "Wholesale-Farmgate Spread", "shap_log": -0.1059, "pct_effect": -10.0}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.085, "pct_effect": -8.2}, {"feature": "Price Momentum (t-2 YoY)", "shap_log": -0.0595, "pct_effect": -5.8}, {"feature": "Real Price Anchor (t-2)", "shap_log": -0.0423, "pct_effect": -4.1}, {"feature": "Wholesale Price (t-2)", "shap_log": -0.021, "pct_effect": -2.1}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0047, "pct_effect": -0.5}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0, "pct_effect": -0.0}], "model_info": {"price_model": "Ridge (District × Vegetable, {'alpha': 2.5})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 48.6, "rmse_nom": 56.19, "mape_nom": 37.3, "r2_nom": 0.545, "r2_real": 0.502, "u2_nom": 0.383, "dir_acc": 83.3, "xai_model": "BayesianRidge [District×Veg, Observed (2017–2024)]", "xai_vars": "Log_Real_FG_Lag2, Log_Real_WS_Lag2, FG_SeasonalChange_Lag2, WS_Lag1_vs_FG_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, Rainfall_Lag2 + Season", "xai_r2_real": 0.722, "xai_r2_nom": 0.749, "xai_mae": 36.71, "xai_u2": 0.289, "xai_dir": 83.3, "pure_fg_model": "HuberRegressor (F7_VegBasket_Spillover)", "pure_fg_r2_nom": 0.626, "pure_fg_mae": 43.17}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 928.0, "prod_mt": 14329.0, "price_nom": 57.08, "price_real": 73.84}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 513.0, "prod_mt": 7306.0, "price_nom": 81.73, "price_real": 105.73}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 832.0, "prod_mt": 11112.0, "price_nom": 75.26, "price_real": 90.4}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 583.0, "prod_mt": 8226.0, "price_nom": 57.66, "price_real": 69.26}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 598.0, "prod_mt": 8373.0, "price_nom": 61.32, "price_real": 72.11}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 536.0, "prod_mt": 8032.0, "price_nom": 90.36, "price_real": 106.27}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 829.0, "prod_mt": 11190.0, "price_nom": 99.8, "price_real": 113.37}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 434.0, "prod_mt": 6516.0, "price_nom": 59.8, "price_real": 67.93}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 813.0, "prod_mt": 10971.0, "price_nom": 79.62, "price_real": 85.2}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 667.1, "prod_mt": 9925.5, "price_nom": 88.28, "price_real": 94.47}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 701.6, "prod_mt": 18266.6, "price_nom": 143.35, "price_real": 143.35}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 714.6, "prod_mt": 7707.1, "price_nom": 67.62, "price_real": 67.62}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 482.4, "prod_mt": 5490.7, "price_nom": 110.12, "price_real": 73.55}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 668.0, "prod_mt": 6573.1, "price_nom": 147.36, "price_real": 98.42}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 706.3, "prod_mt": 9269.6, "price_nom": 326.26, "price_real": 186.98}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 542.0, "prod_mt": 3958.3, "price_nom": 190.73, "price_real": 109.31}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 681.3, "prod_mt": 9027.3, "price_nom": 61.17, "price_real": 35.21}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 544.3, "prod_mt": 3998.3, "price_nom": 135.08, "price_real": 77.75}]}, "Badulla|Carrot|2025 Yala (2-step Recursive)": {"district": "Badulla", "vegetable": "Carrot", "horizon": "2025 Yala (2-step Recursive)", "series": "Carrot × Badulla", "lag_audit": "t-1=2025 Maha (Forecasted), t-2=2024 Yala, t-3=2024 Maha, t-4=2023 Yala", "cpi_used": 305.64, "baseline_extent_ha": 544.3, "baseline_prod_mt": 5550.9, "indicative_price_rs_kg": 168.57, "elasticity_prod_extent": 0.408, "prod_band_log": 0.4344, "price_band_log": 0.6817, "rev_band_log": 0.7796, "corr_qp": -0.077, "sigma_rev_joint": 0.553, "sigma_rev_naive": 0.7917, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.1404, "pct_effect": 15.1}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1182, "pct_effect": 12.5}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0383, "pct_effect": 3.9}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0366, "pct_effect": 3.7}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0193, "pct_effect": -1.9}, {"feature": "Wholesale Price (t-2)", "shap_log": -0.0157, "pct_effect": -1.6}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0003, "pct_effect": -0.0}], "model_info": {"price_model": "Ridge (District × Vegetable, {'alpha': 2.5})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 48.6, "rmse_nom": 56.19, "mape_nom": 37.3, "r2_nom": 0.545, "r2_real": 0.502, "u2_nom": 0.383, "dir_acc": 83.3, "xai_model": "BayesianRidge [District×Veg, Observed (2017–2024)]", "xai_vars": "Log_Real_FG_Lag2, Log_Real_WS_Lag2, FG_SeasonalChange_Lag2, WS_Lag1_vs_FG_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, Rainfall_Lag2 + Season", "xai_r2_real": 0.722, "xai_r2_nom": 0.749, "xai_mae": 36.71, "xai_u2": 0.289, "xai_dir": 83.3, "pure_fg_model": "HuberRegressor (F7_VegBasket_Spillover)", "pure_fg_r2_nom": 0.626, "pure_fg_mae": 43.17}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 928.0, "prod_mt": 14329.0, "price_nom": 57.08, "price_real": 73.84}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 513.0, "prod_mt": 7306.0, "price_nom": 81.73, "price_real": 105.73}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 832.0, "prod_mt": 11112.0, "price_nom": 75.26, "price_real": 90.4}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 583.0, "prod_mt": 8226.0, "price_nom": 57.66, "price_real": 69.26}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 598.0, "prod_mt": 8373.0, "price_nom": 61.32, "price_real": 72.11}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 536.0, "prod_mt": 8032.0, "price_nom": 90.36, "price_real": 106.27}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 829.0, "prod_mt": 11190.0, "price_nom": 99.8, "price_real": 113.37}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 434.0, "prod_mt": 6516.0, "price_nom": 59.8, "price_real": 67.93}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 813.0, "prod_mt": 10971.0, "price_nom": 79.62, "price_real": 85.2}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 667.1, "prod_mt": 9925.5, "price_nom": 88.28, "price_real": 94.47}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 701.6, "prod_mt": 18266.6, "price_nom": 143.35, "price_real": 143.35}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 714.6, "prod_mt": 7707.1, "price_nom": 67.62, "price_real": 67.62}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 482.4, "prod_mt": 5490.7, "price_nom": 110.12, "price_real": 73.55}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 668.0, "prod_mt": 6573.1, "price_nom": 147.36, "price_real": 98.42}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 706.3, "prod_mt": 9269.6, "price_nom": 326.26, "price_real": 186.98}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 542.0, "prod_mt": 3958.3, "price_nom": 190.73, "price_real": 109.31}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 681.3, "prod_mt": 9027.3, "price_nom": 61.17, "price_real": 35.21}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 544.3, "prod_mt": 3998.3, "price_nom": 135.08, "price_real": 77.75}]}, "Badulla|Knolkhol|2025 Maha (1-step Retrospective)": {"district": "Badulla", "vegetable": "Knolkhol", "horizon": "2025 Maha (1-step Retrospective)", "series": "Knolkhol × Badulla", "lag_audit": "t-1=2024 Yala, t-2=2024 Maha, t-3=2023 Yala, t-4=2023 Maha (All Observed)", "cpi_used": 305.64, "baseline_extent_ha": 1195.6, "baseline_prod_mt": 2903.4, "indicative_price_rs_kg": 149.48, "elasticity_prod_extent": 0.408, "prod_band_log": 0.4712, "price_band_log": 0.3658, "rev_band_log": 0.5738, "corr_qp": -0.077, "sigma_rev_joint": 0.4478, "sigma_rev_naive": 0.6531, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.1272, "pct_effect": 13.6}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0509, "pct_effect": 5.2}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0161, "pct_effect": 1.6}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.016, "pct_effect": -1.6}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.0139, "pct_effect": 1.4}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0041, "pct_effect": 0.4}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": 0.0002, "pct_effect": 0.0}], "model_info": {"price_model": "Random Forest (Vegetable-wise, {'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 13.35, "rmse_nom": 16.1, "mape_nom": 12.6, "r2_nom": 0.658, "r2_real": 0.653, "u2_nom": 0.388, "dir_acc": 100.0, "xai_model": "Ensemble (Huber + GB) [District-wise, Observed (2017–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_Gap_vs_Mean2, HillCountry_FG_Lag2, District_VegBasket_Lag1, Prod_SeasonalChange_Lag1 + Vegetable, Season", "xai_r2_real": 0.79, "xai_r2_nom": 0.8, "xai_mae": 10.15, "xai_u2": 0.361, "xai_dir": 100.0, "pure_fg_model": "Ensemble (Huber + GB) (F8_MeanRev2_Plus_Basket)", "pure_fg_r2_nom": 0.8, "pure_fg_mae": 10.15}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 143.0, "prod_mt": 1494.0, "price_nom": 57.83, "price_real": 74.81}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 109.0, "prod_mt": 1115.0, "price_nom": 55.88, "price_real": 72.29}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 187.0, "prod_mt": 1648.0, "price_nom": 61.9, "price_real": 74.36}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 112.0, "prod_mt": 1223.0, "price_nom": 37.6, "price_real": 45.17}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 222.0, "prod_mt": 2527.0, "price_nom": 49.42, "price_real": 58.12}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 100.0, "prod_mt": 1615.0, "price_nom": 60.4, "price_real": 71.04}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 178.0, "prod_mt": 2139.0, "price_nom": 81.47, "price_real": 92.55}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 162.0, "prod_mt": 1616.0, "price_nom": 59.78, "price_real": 67.91}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 200.0, "prod_mt": 2394.0, "price_nom": 72.42, "price_real": 77.51}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 179.6, "prod_mt": 1723.0, "price_nom": 64.27, "price_real": 68.78}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 164.9, "prod_mt": 1665.4, "price_nom": 97.08, "price_real": 97.08}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 187.3, "prod_mt": 1280.8, "price_nom": 52.88, "price_real": 52.88}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 220.1, "prod_mt": 2000.7, "price_nom": 126.78, "price_real": 84.67}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 223.7, "prod_mt": 1716.9, "price_nom": 115.21, "price_real": 76.95}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 228.2, "prod_mt": 2105.7, "price_nom": 175.56, "price_real": 100.61}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 210.1, "prod_mt": 1181.6, "price_nom": 87.75, "price_real": 50.29}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1195.6, "prod_mt": 1710.0, "price_nom": 128.07, "price_real": 73.71}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 211.1, "prod_mt": 1195.6, "price_nom": 101.85, "price_real": 58.62}]}, "Badulla|Knolkhol|2024 Yala (1-step Retrospective)": {"district": "Badulla", "vegetable": "Knolkhol", "horizon": "2024 Yala (1-step Retrospective)", "series": "Knolkhol × Badulla", "lag_audit": "t-1=2024 Maha, t-2=2023 Yala, t-3=2023 Maha, t-4=2022 Yala (All Observed)", "cpi_used": 359.28, "baseline_extent_ha": 210.1, "baseline_prod_mt": 2145.3, "indicative_price_rs_kg": 137.92, "elasticity_prod_extent": 0.408, "prod_band_log": 0.4712, "price_band_log": 0.3658, "rev_band_log": 0.5738, "corr_qp": -0.077, "sigma_rev_joint": 0.4478, "sigma_rev_naive": 0.6531, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.1784, "pct_effect": 19.5}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.1413, "pct_effect": 15.2}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.0635, "pct_effect": 6.6}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0466, "pct_effect": -4.6}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0418, "pct_effect": 4.3}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0308, "pct_effect": 3.1}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0, "pct_effect": -0.0}], "model_info": {"price_model": "Random Forest (Vegetable-wise, {'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 13.35, "rmse_nom": 16.1, "mape_nom": 12.6, "r2_nom": 0.658, "r2_real": 0.653, "u2_nom": 0.388, "dir_acc": 100.0, "xai_model": "Ensemble (Huber + GB) [District-wise, Observed (2017–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_Gap_vs_Mean2, HillCountry_FG_Lag2, District_VegBasket_Lag1, Prod_SeasonalChange_Lag1 + Vegetable, Season", "xai_r2_real": 0.79, "xai_r2_nom": 0.8, "xai_mae": 10.15, "xai_u2": 0.361, "xai_dir": 100.0, "pure_fg_model": "Ensemble (Huber + GB) (F8_MeanRev2_Plus_Basket)", "pure_fg_r2_nom": 0.8, "pure_fg_mae": 10.15}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 143.0, "prod_mt": 1494.0, "price_nom": 57.83, "price_real": 74.81}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 109.0, "prod_mt": 1115.0, "price_nom": 55.88, "price_real": 72.29}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 187.0, "prod_mt": 1648.0, "price_nom": 61.9, "price_real": 74.36}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 112.0, "prod_mt": 1223.0, "price_nom": 37.6, "price_real": 45.17}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 222.0, "prod_mt": 2527.0, "price_nom": 49.42, "price_real": 58.12}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 100.0, "prod_mt": 1615.0, "price_nom": 60.4, "price_real": 71.04}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 178.0, "prod_mt": 2139.0, "price_nom": 81.47, "price_real": 92.55}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 162.0, "prod_mt": 1616.0, "price_nom": 59.78, "price_real": 67.91}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 200.0, "prod_mt": 2394.0, "price_nom": 72.42, "price_real": 77.51}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 179.6, "prod_mt": 1723.0, "price_nom": 64.27, "price_real": 68.78}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 164.9, "prod_mt": 1665.4, "price_nom": 97.08, "price_real": 97.08}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 187.3, "prod_mt": 1280.8, "price_nom": 52.88, "price_real": 52.88}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 220.1, "prod_mt": 2000.7, "price_nom": 126.78, "price_real": 84.67}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 223.7, "prod_mt": 1716.9, "price_nom": 115.21, "price_real": 76.95}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 228.2, "prod_mt": 2105.7, "price_nom": 175.56, "price_real": 100.61}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 210.1, "prod_mt": 1181.6, "price_nom": 87.75, "price_real": 50.29}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1195.6, "prod_mt": 1710.0, "price_nom": 128.07, "price_real": 73.71}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 211.1, "prod_mt": 1195.6, "price_nom": 101.85, "price_real": 58.62}]}, "Badulla|Knolkhol|2025 Yala (2-step Recursive)": {"district": "Badulla", "vegetable": "Knolkhol", "horizon": "2025 Yala (2-step Recursive)", "series": "Knolkhol × Badulla", "lag_audit": "t-1=2025 Maha (Forecasted), t-2=2024 Yala, t-3=2024 Maha, t-4=2023 Yala", "cpi_used": 305.64, "baseline_extent_ha": 211.1, "baseline_prod_mt": 1907.3, "indicative_price_rs_kg": 117.58, "elasticity_prod_extent": 0.408, "prod_band_log": 0.5183, "price_band_log": 0.4024, "rev_band_log": 0.6312, "corr_qp": -0.077, "sigma_rev_joint": 0.4478, "sigma_rev_naive": 0.6531, "local_shap": [{"feature": "Lagged Prod Change (t-1)", "shap_log": 0.1235, "pct_effect": 13.1}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.105, "pct_effect": 11.1}, {"feature": "Price Momentum (t-2 YoY)", "shap_log": -0.0811, "pct_effect": -7.8}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.0708, "pct_effect": 7.3}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0312, "pct_effect": 3.2}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0122, "pct_effect": 1.2}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0003, "pct_effect": -0.0}], "model_info": {"price_model": "Random Forest (Vegetable-wise, {'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 13.35, "rmse_nom": 16.1, "mape_nom": 12.6, "r2_nom": 0.658, "r2_real": 0.653, "u2_nom": 0.388, "dir_acc": 100.0, "xai_model": "Ensemble (Huber + GB) [District-wise, Observed (2017–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_Gap_vs_Mean2, HillCountry_FG_Lag2, District_VegBasket_Lag1, Prod_SeasonalChange_Lag1 + Vegetable, Season", "xai_r2_real": 0.79, "xai_r2_nom": 0.8, "xai_mae": 10.15, "xai_u2": 0.361, "xai_dir": 100.0, "pure_fg_model": "Ensemble (Huber + GB) (F8_MeanRev2_Plus_Basket)", "pure_fg_r2_nom": 0.8, "pure_fg_mae": 10.15}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 143.0, "prod_mt": 1494.0, "price_nom": 57.83, "price_real": 74.81}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 109.0, "prod_mt": 1115.0, "price_nom": 55.88, "price_real": 72.29}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 187.0, "prod_mt": 1648.0, "price_nom": 61.9, "price_real": 74.36}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 112.0, "prod_mt": 1223.0, "price_nom": 37.6, "price_real": 45.17}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 222.0, "prod_mt": 2527.0, "price_nom": 49.42, "price_real": 58.12}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 100.0, "prod_mt": 1615.0, "price_nom": 60.4, "price_real": 71.04}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 178.0, "prod_mt": 2139.0, "price_nom": 81.47, "price_real": 92.55}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 162.0, "prod_mt": 1616.0, "price_nom": 59.78, "price_real": 67.91}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 200.0, "prod_mt": 2394.0, "price_nom": 72.42, "price_real": 77.51}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 179.6, "prod_mt": 1723.0, "price_nom": 64.27, "price_real": 68.78}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 164.9, "prod_mt": 1665.4, "price_nom": 97.08, "price_real": 97.08}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 187.3, "prod_mt": 1280.8, "price_nom": 52.88, "price_real": 52.88}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 220.1, "prod_mt": 2000.7, "price_nom": 126.78, "price_real": 84.67}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 223.7, "prod_mt": 1716.9, "price_nom": 115.21, "price_real": 76.95}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 228.2, "prod_mt": 2105.7, "price_nom": 175.56, "price_real": 100.61}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 210.1, "prod_mt": 1181.6, "price_nom": 87.75, "price_real": 50.29}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1195.6, "prod_mt": 1710.0, "price_nom": 128.07, "price_real": 73.71}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 211.1, "prod_mt": 1195.6, "price_nom": 101.85, "price_real": 58.62}]}, "Badulla|Leeks|2025 Maha (1-step Retrospective)": {"district": "Badulla", "vegetable": "Leeks", "horizon": "2025 Maha (1-step Retrospective)", "series": "Leeks × Badulla", "lag_audit": "t-1=2024 Yala, t-2=2024 Maha, t-3=2023 Yala, t-4=2023 Maha (All Observed)", "cpi_used": 305.64, "baseline_extent_ha": 281.0, "baseline_prod_mt": 2872.5, "indicative_price_rs_kg": 176.58, "elasticity_prod_extent": 0.408, "prod_band_log": 0.4398, "price_band_log": 0.4702, "rev_band_log": 0.6186, "corr_qp": -0.077, "sigma_rev_joint": 0.4827, "sigma_rev_naive": 0.71, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.1691, "pct_effect": 18.4}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1195, "pct_effect": 12.7}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0855, "pct_effect": 8.9}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0555, "pct_effect": 5.7}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0093, "pct_effect": 0.9}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0029, "pct_effect": 0.3}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": 0.0002, "pct_effect": 0.0}], "model_info": {"price_model": "Random Forest (District × Vegetable, {'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 2, 'n_estimators': 200})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 27.8, "rmse_nom": 36.6, "mape_nom": 17.3, "r2_nom": 0.14, "r2_real": 0.107, "u2_nom": 0.708, "dir_acc": 66.7, "xai_model": "RandomForest (d=3, leaf=2) [District-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_Expanding_MeanRev_Gap, HillCountry_FG_Lag2 + Vegetable, Season", "xai_r2_real": 0.533, "xai_r2_nom": 0.538, "xai_mae": 22.24, "xai_u2": 0.526, "xai_dir": 100.0, "pure_fg_model": "RandomForest (d=3, leaf=2) (F10_UltraCompact_MeanRev)", "pure_fg_r2_nom": 0.538, "pure_fg_mae": 22.24}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 281.0, "prod_mt": 3065.0, "price_nom": 109.86, "price_real": 142.14}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 138.0, "prod_mt": 1515.0, "price_nom": 82.76, "price_real": 107.07}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 147.0, "prod_mt": 1759.0, "price_nom": 123.5, "price_real": 148.34}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 148.0, "prod_mt": 155.0, "price_nom": 56.67, "price_real": 68.07}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 213.0, "prod_mt": 3849.0, "price_nom": 48.72, "price_real": 57.29}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 119.0, "prod_mt": 1544.0, "price_nom": 83.48, "price_real": 98.18}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 151.0, "prod_mt": 1808.0, "price_nom": 153.29, "price_real": 174.13}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 104.0, "prod_mt": 1351.0, "price_nom": 39.24, "price_real": 44.57}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 154.0, "prod_mt": 1847.0, "price_nom": 70.0, "price_real": 74.91}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 149.5, "prod_mt": 1898.0, "price_nom": 76.56, "price_real": 81.93}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 181.4, "prod_mt": 2254.5, "price_nom": 118.0, "price_real": 118.0}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 344.9, "prod_mt": 2529.3, "price_nom": 98.77, "price_real": 98.77}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 220.2, "prod_mt": 4471.4, "price_nom": 162.31, "price_real": 108.41}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 295.6, "prod_mt": 2574.2, "price_nom": 117.32, "price_real": 78.36}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 335.7, "prod_mt": 4471.1, "price_nom": 166.5, "price_real": 95.42}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 149.6, "prod_mt": 1426.2, "price_nom": 121.33, "price_real": 69.54}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 281.0, "prod_mt": 4396.5, "price_nom": 110.6, "price_real": 63.66}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 149.6, "prod_mt": 1435.8, "price_nom": 224.06, "price_real": 128.97}]}, "Badulla|Leeks|2024 Yala (1-step Retrospective)": {"district": "Badulla", "vegetable": "Leeks", "horizon": "2024 Yala (1-step Retrospective)", "series": "Leeks × Badulla", "lag_audit": "t-1=2024 Maha, t-2=2023 Yala, t-3=2023 Maha, t-4=2022 Yala (All Observed)", "cpi_used": 359.28, "baseline_extent_ha": 149.6, "baseline_prod_mt": 2008.9, "indicative_price_rs_kg": 152.66, "elasticity_prod_extent": 0.408, "prod_band_log": 0.4398, "price_band_log": 0.4702, "rev_band_log": 0.6186, "corr_qp": -0.077, "sigma_rev_joint": 0.4827, "sigma_rev_naive": 0.71, "local_shap": [{"feature": "Real Price Anchor (t-2)", "shap_log": 0.0647, "pct_effect": 6.7}, {"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.0412, "pct_effect": 4.2}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.0273, "pct_effect": 2.8}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0165, "pct_effect": 1.7}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.0052, "pct_effect": -0.5}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0025, "pct_effect": -0.2}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0, "pct_effect": -0.0}], "model_info": {"price_model": "Random Forest (District × Vegetable, {'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 2, 'n_estimators': 200})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 27.8, "rmse_nom": 36.6, "mape_nom": 17.3, "r2_nom": 0.14, "r2_real": 0.107, "u2_nom": 0.708, "dir_acc": 66.7, "xai_model": "RandomForest (d=3, leaf=2) [District-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_Expanding_MeanRev_Gap, HillCountry_FG_Lag2 + Vegetable, Season", "xai_r2_real": 0.533, "xai_r2_nom": 0.538, "xai_mae": 22.24, "xai_u2": 0.526, "xai_dir": 100.0, "pure_fg_model": "RandomForest (d=3, leaf=2) (F10_UltraCompact_MeanRev)", "pure_fg_r2_nom": 0.538, "pure_fg_mae": 22.24}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 281.0, "prod_mt": 3065.0, "price_nom": 109.86, "price_real": 142.14}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 138.0, "prod_mt": 1515.0, "price_nom": 82.76, "price_real": 107.07}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 147.0, "prod_mt": 1759.0, "price_nom": 123.5, "price_real": 148.34}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 148.0, "prod_mt": 155.0, "price_nom": 56.67, "price_real": 68.07}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 213.0, "prod_mt": 3849.0, "price_nom": 48.72, "price_real": 57.29}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 119.0, "prod_mt": 1544.0, "price_nom": 83.48, "price_real": 98.18}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 151.0, "prod_mt": 1808.0, "price_nom": 153.29, "price_real": 174.13}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 104.0, "prod_mt": 1351.0, "price_nom": 39.24, "price_real": 44.57}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 154.0, "prod_mt": 1847.0, "price_nom": 70.0, "price_real": 74.91}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 149.5, "prod_mt": 1898.0, "price_nom": 76.56, "price_real": 81.93}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 181.4, "prod_mt": 2254.5, "price_nom": 118.0, "price_real": 118.0}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 344.9, "prod_mt": 2529.3, "price_nom": 98.77, "price_real": 98.77}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 220.2, "prod_mt": 4471.4, "price_nom": 162.31, "price_real": 108.41}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 295.6, "prod_mt": 2574.2, "price_nom": 117.32, "price_real": 78.36}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 335.7, "prod_mt": 4471.1, "price_nom": 166.5, "price_real": 95.42}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 149.6, "prod_mt": 1426.2, "price_nom": 121.33, "price_real": 69.54}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 281.0, "prod_mt": 4396.5, "price_nom": 110.6, "price_real": 63.66}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 149.6, "prod_mt": 1435.8, "price_nom": 224.06, "price_real": 128.97}]}, "Badulla|Leeks|2025 Yala (2-step Recursive)": {"district": "Badulla", "vegetable": "Leeks", "horizon": "2025 Yala (2-step Recursive)", "series": "Leeks × Badulla", "lag_audit": "t-1=2025 Maha (Forecasted), t-2=2024 Yala, t-3=2024 Maha, t-4=2023 Yala", "cpi_used": 305.64, "baseline_extent_ha": 149.6, "baseline_prod_mt": 1789.3, "indicative_price_rs_kg": 122.26, "elasticity_prod_extent": 0.408, "prod_band_log": 0.4838, "price_band_log": 0.5172, "rev_band_log": 0.6805, "corr_qp": -0.077, "sigma_rev_joint": 0.4827, "sigma_rev_naive": 0.71, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": -0.2894, "pct_effect": -25.1}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0967, "pct_effect": -9.2}, {"feature": "Real Price Anchor (t-2)", "shap_log": -0.0813, "pct_effect": -7.8}, {"feature": "Wholesale Price (t-2)", "shap_log": -0.0366, "pct_effect": -3.6}, {"feature": "Wholesale-Farmgate Spread", "shap_log": -0.035, "pct_effect": -3.4}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.0163, "pct_effect": -1.6}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0003, "pct_effect": -0.0}], "model_info": {"price_model": "Random Forest (District × Vegetable, {'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 2, 'n_estimators': 200})", "prod_model": "Enhanced Log-Log Ridge (R² = 85.2% MT / 92.5% Log, MAE = 860.3 MT)", "prod_vars": "Log_Extent, Log_Expected_MinYield, Log_Prod_Lag1, Log_Prod_Lag2, Rainfall_Lag1 + Vegetable, Season", "mae_nom": 27.8, "rmse_nom": 36.6, "mape_nom": 17.3, "r2_nom": 0.14, "r2_real": 0.107, "u2_nom": 0.708, "dir_acc": 66.7, "xai_model": "RandomForest (d=3, leaf=2) [District-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_Expanding_MeanRev_Gap, HillCountry_FG_Lag2 + Vegetable, Season", "xai_r2_real": 0.533, "xai_r2_nom": 0.538, "xai_mae": 22.24, "xai_u2": 0.526, "xai_dir": 100.0, "pure_fg_model": "RandomForest (d=3, leaf=2) (F10_UltraCompact_MeanRev)", "pure_fg_r2_nom": 0.538, "pure_fg_mae": 22.24}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 281.0, "prod_mt": 3065.0, "price_nom": 109.86, "price_real": 142.14}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 138.0, "prod_mt": 1515.0, "price_nom": 82.76, "price_real": 107.07}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 147.0, "prod_mt": 1759.0, "price_nom": 123.5, "price_real": 148.34}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 148.0, "prod_mt": 155.0, "price_nom": 56.67, "price_real": 68.07}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 213.0, "prod_mt": 3849.0, "price_nom": 48.72, "price_real": 57.29}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 119.0, "prod_mt": 1544.0, "price_nom": 83.48, "price_real": 98.18}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 151.0, "prod_mt": 1808.0, "price_nom": 153.29, "price_real": 174.13}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 104.0, "prod_mt": 1351.0, "price_nom": 39.24, "price_real": 44.57}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 154.0, "prod_mt": 1847.0, "price_nom": 70.0, "price_real": 74.91}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 149.5, "prod_mt": 1898.0, "price_nom": 76.56, "price_real": 81.93}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 181.4, "prod_mt": 2254.5, "price_nom": 118.0, "price_real": 118.0}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 344.9, "prod_mt": 2529.3, "price_nom": 98.77, "price_real": 98.77}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 220.2, "prod_mt": 4471.4, "price_nom": 162.31, "price_real": 108.41}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 295.6, "prod_mt": 2574.2, "price_nom": 117.32, "price_real": 78.36}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 335.7, "prod_mt": 4471.1, "price_nom": 166.5, "price_real": 95.42}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 149.6, "prod_mt": 1426.2, "price_nom": 121.33, "price_real": 69.54}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 281.0, "prod_mt": 4396.5, "price_nom": 110.6, "price_real": 63.66}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 149.6, "prod_mt": 1435.8, "price_nom": 224.06, "price_real": 128.97}]}, "Nuwara Eliya|Cabbage|2025 Maha (1-step Retrospective)": {"district": "Nuwara Eliya", "vegetable": "Cabbage", "horizon": "2025 Maha (1-step Retrospective)", "series": "Cabbage × Nuwara Eliya", "lag_audit": "t-1=2024 Yala, t-2=2024 Maha, t-3=2023 Yala, t-4=2023 Maha (All Observed)", "cpi_used": 305.64, "baseline_extent_ha": 1071.0, "baseline_prod_mt": 38664.5, "indicative_price_rs_kg": 187.6, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.2673, "price_band_log": 0.5403, "rev_band_log": 0.5069, "corr_qp": -0.368, "sigma_rev_joint": 0.3955, "sigma_rev_naive": 0.6301, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.5125, "pct_effect": 66.9}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.1624, "pct_effect": 17.6}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.1397, "pct_effect": 15.0}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1357, "pct_effect": 14.5}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.061, "pct_effect": -5.9}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0075, "pct_effect": -0.8}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0024, "pct_effect": -0.2}], "model_info": {"price_model": "Gradient Boosting (District-wise, {'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 55.84, "rmse_nom": 58.98, "mape_nom": 45.6, "r2_nom": 0.134, "r2_real": 0.013, "u2_nom": 0.523, "dir_acc": 83.3, "xai_model": "KNN (k=3, distance) [District-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, Log_Real_WS_Lag2, FG_SeasonalChange_Lag2, WS_Lag1_vs_FG_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, Rainfall_Lag2 + Vegetable, Season", "xai_r2_real": 0.405, "xai_r2_nom": 0.42, "xai_mae": 41.41, "xai_u2": 0.432, "xai_dir": 66.7, "pure_fg_model": "GradientBoosting (lr=0.05, d=2) (F2_SHAP_Top4_NoWS_NoRain)", "pure_fg_r2_nom": 0.414, "pure_fg_mae": 47.36}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 1785.0, "prod_mt": 30188.0, "price_nom": 14.57, "price_real": 18.85}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 1006.0, "prod_mt": 30516.0, "price_nom": 67.28, "price_real": 87.04}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 885.0, "prod_mt": 17803.0, "price_nom": 50.7, "price_real": 60.9}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 799.0, "prod_mt": 30684.0, "price_nom": 59.23, "price_real": 71.14}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 706.0, "prod_mt": 24440.0, "price_nom": 44.65, "price_real": 52.51}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 794.0, "prod_mt": 29657.0, "price_nom": 63.75, "price_real": 74.98}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 1005.0, "prod_mt": 35164.0, "price_nom": 80.43, "price_real": 91.37}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 773.0, "prod_mt": 30753.0, "price_nom": 31.0, "price_real": 35.22}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 934.0, "prod_mt": 32155.0, "price_nom": 71.75, "price_real": 76.79}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 813.0, "prod_mt": 32504.0, "price_nom": 63.47, "price_real": 67.92}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 947.0, "prod_mt": 32235.3, "price_nom": 110.91, "price_real": 110.91}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 1263.9, "prod_mt": 44215.6, "price_nom": 85.98, "price_real": 85.98}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 956.5, "prod_mt": 26934.8, "price_nom": 89.12, "price_real": 59.53}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 1427.7, "prod_mt": 50758.4, "price_nom": 173.48, "price_real": 115.87}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 899.1, "prod_mt": 27313.8, "price_nom": 264.26, "price_real": 151.45}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 1206.4, "prod_mt": 33473.5, "price_nom": 111.8, "price_real": 64.07}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1071.0, "prod_mt": 35264.6, "price_nom": 80.92, "price_real": 46.57}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 1214.7, "prod_mt": 33703.1, "price_nom": 114.27, "price_real": 65.77}]}, "Nuwara Eliya|Cabbage|2024 Yala (1-step Retrospective)": {"district": "Nuwara Eliya", "vegetable": "Cabbage", "horizon": "2024 Yala (1-step Retrospective)", "series": "Cabbage × Nuwara Eliya", "lag_audit": "t-1=2024 Maha, t-2=2023 Yala, t-3=2023 Maha, t-4=2022 Yala (All Observed)", "cpi_used": 359.28, "baseline_extent_ha": 1206.4, "baseline_prod_mt": 32877.9, "indicative_price_rs_kg": 164.71, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.2673, "price_band_log": 0.5403, "rev_band_log": 0.5069, "corr_qp": -0.368, "sigma_rev_joint": 0.3955, "sigma_rev_naive": 0.6301, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.2555, "pct_effect": 29.1}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0843, "pct_effect": 8.8}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0797, "pct_effect": 8.3}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0531, "pct_effect": 5.5}, {"feature": "Wholesale-Farmgate Spread", "shap_log": -0.0492, "pct_effect": -4.8}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.033, "pct_effect": -3.2}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0067, "pct_effect": 0.7}], "model_info": {"price_model": "Gradient Boosting (District-wise, {'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 55.84, "rmse_nom": 58.98, "mape_nom": 45.6, "r2_nom": 0.134, "r2_real": 0.013, "u2_nom": 0.523, "dir_acc": 83.3, "xai_model": "KNN (k=3, distance) [District-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, Log_Real_WS_Lag2, FG_SeasonalChange_Lag2, WS_Lag1_vs_FG_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, Rainfall_Lag2 + Vegetable, Season", "xai_r2_real": 0.405, "xai_r2_nom": 0.42, "xai_mae": 41.41, "xai_u2": 0.432, "xai_dir": 66.7, "pure_fg_model": "GradientBoosting (lr=0.05, d=2) (F2_SHAP_Top4_NoWS_NoRain)", "pure_fg_r2_nom": 0.414, "pure_fg_mae": 47.36}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 1785.0, "prod_mt": 30188.0, "price_nom": 14.57, "price_real": 18.85}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 1006.0, "prod_mt": 30516.0, "price_nom": 67.28, "price_real": 87.04}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 885.0, "prod_mt": 17803.0, "price_nom": 50.7, "price_real": 60.9}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 799.0, "prod_mt": 30684.0, "price_nom": 59.23, "price_real": 71.14}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 706.0, "prod_mt": 24440.0, "price_nom": 44.65, "price_real": 52.51}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 794.0, "prod_mt": 29657.0, "price_nom": 63.75, "price_real": 74.98}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 1005.0, "prod_mt": 35164.0, "price_nom": 80.43, "price_real": 91.37}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 773.0, "prod_mt": 30753.0, "price_nom": 31.0, "price_real": 35.22}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 934.0, "prod_mt": 32155.0, "price_nom": 71.75, "price_real": 76.79}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 813.0, "prod_mt": 32504.0, "price_nom": 63.47, "price_real": 67.92}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 947.0, "prod_mt": 32235.3, "price_nom": 110.91, "price_real": 110.91}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 1263.9, "prod_mt": 44215.6, "price_nom": 85.98, "price_real": 85.98}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 956.5, "prod_mt": 26934.8, "price_nom": 89.12, "price_real": 59.53}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 1427.7, "prod_mt": 50758.4, "price_nom": 173.48, "price_real": 115.87}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 899.1, "prod_mt": 27313.8, "price_nom": 264.26, "price_real": 151.45}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 1206.4, "prod_mt": 33473.5, "price_nom": 111.8, "price_real": 64.07}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1071.0, "prod_mt": 35264.6, "price_nom": 80.92, "price_real": 46.57}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 1214.7, "prod_mt": 33703.1, "price_nom": 114.27, "price_real": 65.77}]}, "Nuwara Eliya|Cabbage|2025 Yala (2-step Recursive)": {"district": "Nuwara Eliya", "vegetable": "Cabbage", "horizon": "2025 Yala (2-step Recursive)", "series": "Cabbage × Nuwara Eliya", "lag_audit": "t-1=2025 Maha (Forecasted), t-2=2024 Yala, t-3=2024 Maha, t-4=2023 Yala", "cpi_used": 305.64, "baseline_extent_ha": 1214.7, "baseline_prod_mt": 32386.1, "indicative_price_rs_kg": 117.39, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.294, "price_band_log": 0.5943, "rev_band_log": 0.5576, "corr_qp": -0.368, "sigma_rev_joint": 0.3955, "sigma_rev_naive": 0.6301, "local_shap": [{"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1227, "pct_effect": 13.1}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.0876, "pct_effect": -8.4}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": 0.0828, "pct_effect": 8.6}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0778, "pct_effect": 8.1}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0197, "pct_effect": 2.0}, {"feature": "Price Momentum (t-2 YoY)", "shap_log": -0.0155, "pct_effect": -1.5}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0007, "pct_effect": 0.1}], "model_info": {"price_model": "Gradient Boosting (District-wise, {'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 55.84, "rmse_nom": 58.98, "mape_nom": 45.6, "r2_nom": 0.134, "r2_real": 0.013, "u2_nom": 0.523, "dir_acc": 83.3, "xai_model": "KNN (k=3, distance) [District-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, Log_Real_WS_Lag2, FG_SeasonalChange_Lag2, WS_Lag1_vs_FG_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, Rainfall_Lag2 + Vegetable, Season", "xai_r2_real": 0.405, "xai_r2_nom": 0.42, "xai_mae": 41.41, "xai_u2": 0.432, "xai_dir": 66.7, "pure_fg_model": "GradientBoosting (lr=0.05, d=2) (F2_SHAP_Top4_NoWS_NoRain)", "pure_fg_r2_nom": 0.414, "pure_fg_mae": 47.36}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 1785.0, "prod_mt": 30188.0, "price_nom": 14.57, "price_real": 18.85}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 1006.0, "prod_mt": 30516.0, "price_nom": 67.28, "price_real": 87.04}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 885.0, "prod_mt": 17803.0, "price_nom": 50.7, "price_real": 60.9}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 799.0, "prod_mt": 30684.0, "price_nom": 59.23, "price_real": 71.14}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 706.0, "prod_mt": 24440.0, "price_nom": 44.65, "price_real": 52.51}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 794.0, "prod_mt": 29657.0, "price_nom": 63.75, "price_real": 74.98}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 1005.0, "prod_mt": 35164.0, "price_nom": 80.43, "price_real": 91.37}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 773.0, "prod_mt": 30753.0, "price_nom": 31.0, "price_real": 35.22}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 934.0, "prod_mt": 32155.0, "price_nom": 71.75, "price_real": 76.79}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 813.0, "prod_mt": 32504.0, "price_nom": 63.47, "price_real": 67.92}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 947.0, "prod_mt": 32235.3, "price_nom": 110.91, "price_real": 110.91}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 1263.9, "prod_mt": 44215.6, "price_nom": 85.98, "price_real": 85.98}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 956.5, "prod_mt": 26934.8, "price_nom": 89.12, "price_real": 59.53}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 1427.7, "prod_mt": 50758.4, "price_nom": 173.48, "price_real": 115.87}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 899.1, "prod_mt": 27313.8, "price_nom": 264.26, "price_real": 151.45}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 1206.4, "prod_mt": 33473.5, "price_nom": 111.8, "price_real": 64.07}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1071.0, "prod_mt": 35264.6, "price_nom": 80.92, "price_real": 46.57}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 1214.7, "prod_mt": 33703.1, "price_nom": 114.27, "price_real": 65.77}]}, "Nuwara Eliya|Carrot|2025 Maha (1-step Retrospective)": {"district": "Nuwara Eliya", "vegetable": "Carrot", "horizon": "2025 Maha (1-step Retrospective)", "series": "Carrot × Nuwara Eliya", "lag_audit": "t-1=2024 Yala, t-2=2024 Maha, t-3=2023 Yala, t-4=2023 Maha (All Observed)", "cpi_used": 305.64, "baseline_extent_ha": 1405.2, "baseline_prod_mt": 35474.1, "indicative_price_rs_kg": 263.38, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.3301, "price_band_log": 0.569, "rev_band_log": 0.5426, "corr_qp": -0.368, "sigma_rev_joint": 0.4234, "sigma_rev_naive": 0.7016, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.6687, "pct_effect": 95.2}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1988, "pct_effect": 22.0}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.166, "pct_effect": 18.1}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.1341, "pct_effect": 14.3}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.1152, "pct_effect": -10.9}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0075, "pct_effect": -0.8}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0043, "pct_effect": -0.4}], "model_info": {"price_model": "Ridge (Vegetable-wise, {'alpha': 10.0})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 62.97, "rmse_nom": 82.81, "mape_nom": 39.9, "r2_nom": 0.206, "r2_real": 0.126, "u2_nom": 0.512, "dir_acc": 83.3, "xai_model": "HuberRegressor [Vegetable-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_SeasonalChange_Lag2, District_VegBasket_Lag2, District_VegBasket_Change_Lag2, FG_Lag1_vs_Lag2 + District, Season", "xai_r2_real": 0.483, "xai_r2_nom": 0.568, "xai_mae": 49.8, "xai_u2": 0.39, "xai_dir": 100.0, "pure_fg_model": "HuberRegressor (F7_VegBasket_Spillover)", "pure_fg_r2_nom": 0.568, "pure_fg_mae": 49.8}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 1227.0, "prod_mt": 30682.0, "price_nom": 56.09, "price_real": 72.57}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 866.0, "prod_mt": 27292.0, "price_nom": 90.18, "price_real": 116.66}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 1189.0, "prod_mt": 29676.0, "price_nom": 84.12, "price_real": 101.05}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 893.0, "prod_mt": 20026.0, "price_nom": 119.33, "price_real": 143.34}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 873.0, "prod_mt": 29394.0, "price_nom": 83.4, "price_real": 98.08}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 899.0, "prod_mt": 22303.0, "price_nom": 126.26, "price_real": 148.49}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 1154.0, "prod_mt": 34624.0, "price_nom": 122.64, "price_real": 139.32}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 896.0, "prod_mt": 25953.0, "price_nom": 67.15, "price_real": 76.28}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 1271.0, "prod_mt": 38117.0, "price_nom": 121.98, "price_real": 130.54}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 946.0, "prod_mt": 27436.9, "price_nom": 104.38, "price_real": 111.7}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 1272.5, "prod_mt": 38166.4, "price_nom": 147.88, "price_real": 147.88}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 1320.5, "prod_mt": 35666.9, "price_nom": 85.36, "price_real": 85.36}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 1203.9, "prod_mt": 29906.7, "price_nom": 129.1, "price_real": 86.23}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 1238.2, "prod_mt": 32633.8, "price_nom": 156.22, "price_real": 104.34}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 1141.5, "prod_mt": 29487.7, "price_nom": 372.03, "price_real": 213.21}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 955.5, "prod_mt": 19937.8, "price_nom": 214.63, "price_real": 123.01}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1405.2, "prod_mt": 38844.8, "price_nom": 79.74, "price_real": 45.9}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 912.4, "prod_mt": 19038.7, "price_nom": 154.41, "price_real": 88.87}]}, "Nuwara Eliya|Carrot|2024 Yala (1-step Retrospective)": {"district": "Nuwara Eliya", "vegetable": "Carrot", "horizon": "2024 Yala (1-step Retrospective)", "series": "Carrot × Nuwara Eliya", "lag_audit": "t-1=2024 Maha, t-2=2023 Yala, t-3=2023 Maha, t-4=2022 Yala (All Observed)", "cpi_used": 359.28, "baseline_extent_ha": 955.5, "baseline_prod_mt": 22718.0, "indicative_price_rs_kg": 194.24, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.3301, "price_band_log": 0.569, "rev_band_log": 0.5426, "corr_qp": -0.368, "sigma_rev_joint": 0.4234, "sigma_rev_naive": 0.7016, "local_shap": [{"feature": "Wholesale-Farmgate Spread", "shap_log": -0.1911, "pct_effect": -17.4}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.1676, "pct_effect": 18.3}, {"feature": "Price Momentum (t-2 YoY)", "shap_log": -0.0761, "pct_effect": -7.3}, {"feature": "Real Price Anchor (t-2)", "shap_log": -0.0756, "pct_effect": -7.3}, {"feature": "Wholesale Price (t-2)", "shap_log": -0.0588, "pct_effect": -5.7}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.033, "pct_effect": -3.2}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0074, "pct_effect": 0.7}], "model_info": {"price_model": "Ridge (Vegetable-wise, {'alpha': 10.0})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 62.97, "rmse_nom": 82.81, "mape_nom": 39.9, "r2_nom": 0.206, "r2_real": 0.126, "u2_nom": 0.512, "dir_acc": 83.3, "xai_model": "HuberRegressor [Vegetable-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_SeasonalChange_Lag2, District_VegBasket_Lag2, District_VegBasket_Change_Lag2, FG_Lag1_vs_Lag2 + District, Season", "xai_r2_real": 0.483, "xai_r2_nom": 0.568, "xai_mae": 49.8, "xai_u2": 0.39, "xai_dir": 100.0, "pure_fg_model": "HuberRegressor (F7_VegBasket_Spillover)", "pure_fg_r2_nom": 0.568, "pure_fg_mae": 49.8}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 1227.0, "prod_mt": 30682.0, "price_nom": 56.09, "price_real": 72.57}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 866.0, "prod_mt": 27292.0, "price_nom": 90.18, "price_real": 116.66}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 1189.0, "prod_mt": 29676.0, "price_nom": 84.12, "price_real": 101.05}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 893.0, "prod_mt": 20026.0, "price_nom": 119.33, "price_real": 143.34}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 873.0, "prod_mt": 29394.0, "price_nom": 83.4, "price_real": 98.08}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 899.0, "prod_mt": 22303.0, "price_nom": 126.26, "price_real": 148.49}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 1154.0, "prod_mt": 34624.0, "price_nom": 122.64, "price_real": 139.32}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 896.0, "prod_mt": 25953.0, "price_nom": 67.15, "price_real": 76.28}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 1271.0, "prod_mt": 38117.0, "price_nom": 121.98, "price_real": 130.54}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 946.0, "prod_mt": 27436.9, "price_nom": 104.38, "price_real": 111.7}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 1272.5, "prod_mt": 38166.4, "price_nom": 147.88, "price_real": 147.88}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 1320.5, "prod_mt": 35666.9, "price_nom": 85.36, "price_real": 85.36}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 1203.9, "prod_mt": 29906.7, "price_nom": 129.1, "price_real": 86.23}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 1238.2, "prod_mt": 32633.8, "price_nom": 156.22, "price_real": 104.34}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 1141.5, "prod_mt": 29487.7, "price_nom": 372.03, "price_real": 213.21}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 955.5, "prod_mt": 19937.8, "price_nom": 214.63, "price_real": 123.01}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1405.2, "prod_mt": 38844.8, "price_nom": 79.74, "price_real": 45.9}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 912.4, "prod_mt": 19038.7, "price_nom": 154.41, "price_real": 88.87}]}, "Nuwara Eliya|Carrot|2025 Yala (2-step Recursive)": {"district": "Nuwara Eliya", "vegetable": "Carrot", "horizon": "2025 Yala (2-step Recursive)", "series": "Carrot × Nuwara Eliya", "lag_audit": "t-1=2025 Maha (Forecasted), t-2=2024 Yala, t-3=2024 Maha, t-4=2023 Yala", "cpi_used": 305.64, "baseline_extent_ha": 912.4, "baseline_prod_mt": 21090.7, "indicative_price_rs_kg": 194.11, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.3631, "price_band_log": 0.6259, "rev_band_log": 0.5969, "corr_qp": -0.368, "sigma_rev_joint": 0.4234, "sigma_rev_naive": 0.7016, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.1383, "pct_effect": 14.8}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1286, "pct_effect": 13.7}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.0942, "pct_effect": -9.0}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": 0.0828, "pct_effect": 8.6}, {"feature": "Wholesale Price (t-2)", "shap_log": -0.0439, "pct_effect": -4.3}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.006, "pct_effect": -0.6}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0041, "pct_effect": 0.4}], "model_info": {"price_model": "Ridge (Vegetable-wise, {'alpha': 10.0})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 62.97, "rmse_nom": 82.81, "mape_nom": 39.9, "r2_nom": 0.206, "r2_real": 0.126, "u2_nom": 0.512, "dir_acc": 83.3, "xai_model": "HuberRegressor [Vegetable-wise, All (2010–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_SeasonalChange_Lag2, District_VegBasket_Lag2, District_VegBasket_Change_Lag2, FG_Lag1_vs_Lag2 + District, Season", "xai_r2_real": 0.483, "xai_r2_nom": 0.568, "xai_mae": 49.8, "xai_u2": 0.39, "xai_dir": 100.0, "pure_fg_model": "HuberRegressor (F7_VegBasket_Spillover)", "pure_fg_r2_nom": 0.568, "pure_fg_mae": 49.8}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 1227.0, "prod_mt": 30682.0, "price_nom": 56.09, "price_real": 72.57}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 866.0, "prod_mt": 27292.0, "price_nom": 90.18, "price_real": 116.66}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 1189.0, "prod_mt": 29676.0, "price_nom": 84.12, "price_real": 101.05}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 893.0, "prod_mt": 20026.0, "price_nom": 119.33, "price_real": 143.34}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 873.0, "prod_mt": 29394.0, "price_nom": 83.4, "price_real": 98.08}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 899.0, "prod_mt": 22303.0, "price_nom": 126.26, "price_real": 148.49}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 1154.0, "prod_mt": 34624.0, "price_nom": 122.64, "price_real": 139.32}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 896.0, "prod_mt": 25953.0, "price_nom": 67.15, "price_real": 76.28}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 1271.0, "prod_mt": 38117.0, "price_nom": 121.98, "price_real": 130.54}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 946.0, "prod_mt": 27436.9, "price_nom": 104.38, "price_real": 111.7}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 1272.5, "prod_mt": 38166.4, "price_nom": 147.88, "price_real": 147.88}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 1320.5, "prod_mt": 35666.9, "price_nom": 85.36, "price_real": 85.36}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 1203.9, "prod_mt": 29906.7, "price_nom": 129.1, "price_real": 86.23}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 1238.2, "prod_mt": 32633.8, "price_nom": 156.22, "price_real": 104.34}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 1141.5, "prod_mt": 29487.7, "price_nom": 372.03, "price_real": 213.21}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 955.5, "prod_mt": 19937.8, "price_nom": 214.63, "price_real": 123.01}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1405.2, "prod_mt": 38844.8, "price_nom": 79.74, "price_real": 45.9}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 912.4, "prod_mt": 19038.7, "price_nom": 154.41, "price_real": 88.87}]}, "Nuwara Eliya|Knolkhol|2025 Maha (1-step Retrospective)": {"district": "Nuwara Eliya", "vegetable": "Knolkhol", "horizon": "2025 Maha (1-step Retrospective)", "series": "Knolkhol × Nuwara Eliya", "lag_audit": "t-1=2024 Yala, t-2=2024 Maha, t-3=2023 Yala, t-4=2023 Maha (All Observed)", "cpi_used": 305.64, "baseline_extent_ha": 324.1, "baseline_prod_mt": 4945.8, "indicative_price_rs_kg": 156.25, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.2975, "price_band_log": 0.3205, "rev_band_log": 0.3478, "corr_qp": -0.368, "sigma_rev_joint": 0.2714, "sigma_rev_naive": 0.4822, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.1057, "pct_effect": 11.1}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0451, "pct_effect": 4.6}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0426, "pct_effect": 4.4}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0311, "pct_effect": 3.2}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0075, "pct_effect": -0.8}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0036, "pct_effect": -0.4}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.0013, "pct_effect": 0.1}], "model_info": {"price_model": "Random Forest (Vegetable-wise, {'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 13.21, "rmse_nom": 14.87, "mape_nom": 11.6, "r2_nom": 0.706, "r2_real": 0.658, "u2_nom": 0.419, "dir_acc": 83.3, "xai_model": "Ensemble (Huber + GB) [District-wise, Observed (2017–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_SeasonalChange_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, WS_Lag1_vs_FG_Lag2 + Vegetable, Season", "xai_r2_real": 0.772, "xai_r2_nom": 0.812, "xai_mae": 9.92, "xai_u2": 0.425, "xai_dir": 100.0, "pure_fg_model": "KNN (k=3, distance) (F5_SHAP_Anchor_Only)", "pure_fg_r2_nom": 0.788, "pure_fg_mae": 11.71}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 315.0, "prod_mt": 4728.0, "price_nom": 39.75, "price_real": 51.42}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 253.0, "prod_mt": 4844.0, "price_nom": 44.92, "price_real": 58.12}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 302.0, "prod_mt": 4052.0, "price_nom": 53.97, "price_real": 64.82}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 249.0, "prod_mt": 3778.0, "price_nom": 43.12, "price_real": 51.79}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 316.0, "prod_mt": 5261.0, "price_nom": 52.31, "price_real": 61.52}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 312.0, "prod_mt": 6149.0, "price_nom": 37.1, "price_real": 43.64}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 423.0, "prod_mt": 3386.0, "price_nom": 80.81, "price_real": 91.8}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 282.0, "prod_mt": 4566.0, "price_nom": 42.45, "price_real": 48.22}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 362.0, "prod_mt": 2894.0, "price_nom": 75.46, "price_real": 80.76}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 284.0, "prod_mt": 4263.6, "price_nom": 49.4, "price_real": 52.86}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 337.2, "prod_mt": 2697.2, "price_nom": 106.1, "price_real": 106.1}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 321.6, "prod_mt": 4928.0, "price_nom": 56.28, "price_real": 56.28}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 297.4, "prod_mt": 2363.2, "price_nom": 131.14, "price_real": 87.59}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 318.7, "prod_mt": 4671.9, "price_nom": 108.85, "price_real": 72.7}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 254.2, "prod_mt": 2707.5, "price_nom": 178.38, "price_real": 102.23}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 327.9, "prod_mt": 3542.8, "price_nom": 95.43, "price_real": 54.69}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 324.1, "prod_mt": 4241.0, "price_nom": 138.27, "price_real": 79.58}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 319.4, "prod_mt": 3450.8, "price_nom": 106.84, "price_real": 61.5}]}, "Nuwara Eliya|Knolkhol|2024 Yala (1-step Retrospective)": {"district": "Nuwara Eliya", "vegetable": "Knolkhol", "horizon": "2024 Yala (1-step Retrospective)", "series": "Knolkhol × Nuwara Eliya", "lag_audit": "t-1=2024 Maha, t-2=2023 Yala, t-3=2023 Maha, t-4=2022 Yala (All Observed)", "cpi_used": 359.28, "baseline_extent_ha": 327.9, "baseline_prod_mt": 3909.7, "indicative_price_rs_kg": 122.83, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.2975, "price_band_log": 0.3205, "rev_band_log": 0.3478, "corr_qp": -0.368, "sigma_rev_joint": 0.2714, "sigma_rev_naive": 0.4822, "local_shap": [{"feature": "Real Price Anchor (t-2)", "shap_log": 0.1231, "pct_effect": 13.1}, {"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.1207, "pct_effect": 12.8}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.1169, "pct_effect": 12.4}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.0755, "pct_effect": 7.8}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.0661, "pct_effect": -6.4}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.033, "pct_effect": -3.2}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0138, "pct_effect": 1.4}], "model_info": {"price_model": "Random Forest (Vegetable-wise, {'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 13.21, "rmse_nom": 14.87, "mape_nom": 11.6, "r2_nom": 0.706, "r2_real": 0.658, "u2_nom": 0.419, "dir_acc": 83.3, "xai_model": "Ensemble (Huber + GB) [District-wise, Observed (2017–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_SeasonalChange_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, WS_Lag1_vs_FG_Lag2 + Vegetable, Season", "xai_r2_real": 0.772, "xai_r2_nom": 0.812, "xai_mae": 9.92, "xai_u2": 0.425, "xai_dir": 100.0, "pure_fg_model": "KNN (k=3, distance) (F5_SHAP_Anchor_Only)", "pure_fg_r2_nom": 0.788, "pure_fg_mae": 11.71}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 315.0, "prod_mt": 4728.0, "price_nom": 39.75, "price_real": 51.42}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 253.0, "prod_mt": 4844.0, "price_nom": 44.92, "price_real": 58.12}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 302.0, "prod_mt": 4052.0, "price_nom": 53.97, "price_real": 64.82}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 249.0, "prod_mt": 3778.0, "price_nom": 43.12, "price_real": 51.79}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 316.0, "prod_mt": 5261.0, "price_nom": 52.31, "price_real": 61.52}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 312.0, "prod_mt": 6149.0, "price_nom": 37.1, "price_real": 43.64}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 423.0, "prod_mt": 3386.0, "price_nom": 80.81, "price_real": 91.8}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 282.0, "prod_mt": 4566.0, "price_nom": 42.45, "price_real": 48.22}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 362.0, "prod_mt": 2894.0, "price_nom": 75.46, "price_real": 80.76}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 284.0, "prod_mt": 4263.6, "price_nom": 49.4, "price_real": 52.86}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 337.2, "prod_mt": 2697.2, "price_nom": 106.1, "price_real": 106.1}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 321.6, "prod_mt": 4928.0, "price_nom": 56.28, "price_real": 56.28}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 297.4, "prod_mt": 2363.2, "price_nom": 131.14, "price_real": 87.59}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 318.7, "prod_mt": 4671.9, "price_nom": 108.85, "price_real": 72.7}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 254.2, "prod_mt": 2707.5, "price_nom": 178.38, "price_real": 102.23}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 327.9, "prod_mt": 3542.8, "price_nom": 95.43, "price_real": 54.69}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 324.1, "prod_mt": 4241.0, "price_nom": 138.27, "price_real": 79.58}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 319.4, "prod_mt": 3450.8, "price_nom": 106.84, "price_real": 61.5}]}, "Nuwara Eliya|Knolkhol|2025 Yala (2-step Recursive)": {"district": "Nuwara Eliya", "vegetable": "Knolkhol", "horizon": "2025 Yala (2-step Recursive)", "series": "Knolkhol × Nuwara Eliya", "lag_audit": "t-1=2025 Maha (Forecasted), t-2=2024 Yala, t-3=2024 Maha, t-4=2023 Yala", "cpi_used": 305.64, "baseline_extent_ha": 319.4, "baseline_prod_mt": 3844.7, "indicative_price_rs_kg": 104.04, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.3272, "price_band_log": 0.3526, "rev_band_log": 0.3826, "corr_qp": -0.368, "sigma_rev_joint": 0.2714, "sigma_rev_naive": 0.4822, "local_shap": [{"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1101, "pct_effect": 11.6}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0943, "pct_effect": 9.9}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": 0.0828, "pct_effect": 8.6}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.0677, "pct_effect": -6.5}, {"feature": "Price Momentum (t-2 YoY)", "shap_log": -0.0554, "pct_effect": -5.4}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.034, "pct_effect": 3.5}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.003, "pct_effect": 0.3}], "model_info": {"price_model": "Random Forest (Vegetable-wise, {'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 13.21, "rmse_nom": 14.87, "mape_nom": 11.6, "r2_nom": 0.706, "r2_real": 0.658, "u2_nom": 0.419, "dir_acc": 83.3, "xai_model": "Ensemble (Huber + GB) [District-wise, Observed (2017–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_SeasonalChange_Lag2, FG_Lag1_vs_Lag2, Prod_SeasonalChange_Lag1, WS_Lag1_vs_FG_Lag2 + Vegetable, Season", "xai_r2_real": 0.772, "xai_r2_nom": 0.812, "xai_mae": 9.92, "xai_u2": 0.425, "xai_dir": 100.0, "pure_fg_model": "KNN (k=3, distance) (F5_SHAP_Anchor_Only)", "pure_fg_r2_nom": 0.788, "pure_fg_mae": 11.71}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 315.0, "prod_mt": 4728.0, "price_nom": 39.75, "price_real": 51.42}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 253.0, "prod_mt": 4844.0, "price_nom": 44.92, "price_real": 58.12}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 302.0, "prod_mt": 4052.0, "price_nom": 53.97, "price_real": 64.82}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 249.0, "prod_mt": 3778.0, "price_nom": 43.12, "price_real": 51.79}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 316.0, "prod_mt": 5261.0, "price_nom": 52.31, "price_real": 61.52}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 312.0, "prod_mt": 6149.0, "price_nom": 37.1, "price_real": 43.64}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 423.0, "prod_mt": 3386.0, "price_nom": 80.81, "price_real": 91.8}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 282.0, "prod_mt": 4566.0, "price_nom": 42.45, "price_real": 48.22}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 362.0, "prod_mt": 2894.0, "price_nom": 75.46, "price_real": 80.76}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 284.0, "prod_mt": 4263.6, "price_nom": 49.4, "price_real": 52.86}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 337.2, "prod_mt": 2697.2, "price_nom": 106.1, "price_real": 106.1}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 321.6, "prod_mt": 4928.0, "price_nom": 56.28, "price_real": 56.28}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 297.4, "prod_mt": 2363.2, "price_nom": 131.14, "price_real": 87.59}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 318.7, "prod_mt": 4671.9, "price_nom": 108.85, "price_real": 72.7}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 254.2, "prod_mt": 2707.5, "price_nom": 178.38, "price_real": 102.23}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 327.9, "prod_mt": 3542.8, "price_nom": 95.43, "price_real": 54.69}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 324.1, "prod_mt": 4241.0, "price_nom": 138.27, "price_real": 79.58}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 319.4, "prod_mt": 3450.8, "price_nom": 106.84, "price_real": 61.5}]}, "Nuwara Eliya|Leeks|2025 Maha (1-step Retrospective)": {"district": "Nuwara Eliya", "vegetable": "Leeks", "horizon": "2025 Maha (1-step Retrospective)", "series": "Leeks × Nuwara Eliya", "lag_audit": "t-1=2024 Yala, t-2=2024 Maha, t-3=2023 Yala, t-4=2023 Maha (All Observed)", "cpi_used": 305.64, "baseline_extent_ha": 1123.8, "baseline_prod_mt": 43026.6, "indicative_price_rs_kg": 193.89, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.5534, "price_band_log": 0.443, "rev_band_log": 0.5673, "corr_qp": -0.368, "sigma_rev_joint": 0.4427, "sigma_rev_naive": 0.7775, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.2033, "pct_effect": 22.5}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.1417, "pct_effect": 15.2}, {"feature": "Short-Run Price Change (t-1)", "shap_log": -0.1056, "pct_effect": -10.0}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0442, "pct_effect": 4.5}, {"feature": "Wholesale Price (t-2)", "shap_log": 0.0261, "pct_effect": 2.6}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.0075, "pct_effect": -0.8}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0036, "pct_effect": -0.4}], "model_info": {"price_model": "Ridge (Vegetable-wise, {'alpha': 10.0})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 30.62, "rmse_nom": 34.32, "mape_nom": 18.4, "r2_nom": 0.416, "r2_real": 0.338, "u2_nom": 0.566, "dir_acc": 66.7, "xai_model": "Ridge (alpha=0.5) [Vegetable-wise, Observed (2016–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_Gap_vs_Mean2, HillCountry_FG_Lag2, District_VegBasket_Lag1, Prod_SeasonalChange_Lag1 + District, Season", "xai_r2_real": 0.775, "xai_r2_nom": 0.795, "xai_mae": 14.34, "xai_u2": 0.352, "xai_dir": 66.7, "pure_fg_model": "Ridge (alpha=0.5) (F8_MeanRev2_Plus_Basket)", "pure_fg_r2_nom": 0.795, "pure_fg_mae": 14.34}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 892.0, "prod_mt": 26767.0, "price_nom": 39.14, "price_real": 50.63}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 773.0, "prod_mt": 28385.0, "price_nom": 79.07, "price_real": 102.3}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 979.0, "prod_mt": 24852.0, "price_nom": 132.1, "price_real": 158.68}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 878.0, "prod_mt": 26343.0, "price_nom": 42.5, "price_real": 51.05}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 757.0, "prod_mt": 21596.0, "price_nom": 80.24, "price_real": 94.37}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 848.0, "prod_mt": 22890.0, "price_nom": 110.42, "price_real": 129.87}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 933.0, "prod_mt": 12592.0, "price_nom": 153.85, "price_real": 174.77}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 816.0, "prod_mt": 14734.0, "price_nom": 36.42, "price_real": 41.37}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 1014.0, "prod_mt": 13732.0, "price_nom": 73.18, "price_real": 78.32}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 913.0, "prod_mt": 16430.0, "price_nom": 84.7, "price_real": 90.64}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 1037.3, "prod_mt": 14021.8, "price_nom": 123.88, "price_real": 123.88}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 1177.2, "prod_mt": 24554.0, "price_nom": 105.41, "price_real": 105.41}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 1021.4, "prod_mt": 15476.9, "price_nom": 167.32, "price_real": 111.75}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 1390.1, "prod_mt": 28279.0, "price_nom": 118.28, "price_real": 79.0}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 952.5, "prod_mt": 17995.2, "price_nom": 211.32, "price_real": 121.11}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 987.6, "prod_mt": 16064.8, "price_nom": 133.32, "price_real": 76.4}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1123.8, "prod_mt": 64807.3, "price_nom": 131.07, "price_real": 75.44}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 962.8, "prod_mt": 15661.3, "price_nom": 240.05, "price_real": 138.17}]}, "Nuwara Eliya|Leeks|2024 Yala (1-step Retrospective)": {"district": "Nuwara Eliya", "vegetable": "Leeks", "horizon": "2024 Yala (1-step Retrospective)", "series": "Leeks × Nuwara Eliya", "lag_audit": "t-1=2024 Maha, t-2=2023 Yala, t-3=2023 Maha, t-4=2022 Yala (All Observed)", "cpi_used": 359.28, "baseline_extent_ha": 987.6, "baseline_prod_mt": 20891.1, "indicative_price_rs_kg": 157.55, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.5534, "price_band_log": 0.443, "rev_band_log": 0.5673, "corr_qp": -0.368, "sigma_rev_joint": 0.4427, "sigma_rev_naive": 0.7775, "local_shap": [{"feature": "Wholesale Price (t-2)", "shap_log": 0.0462, "pct_effect": 4.7}, {"feature": "Lagged Prod Change (t-1)", "shap_log": 0.0443, "pct_effect": 4.5}, {"feature": "Real Price Anchor (t-2)", "shap_log": 0.0411, "pct_effect": 4.2}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": -0.033, "pct_effect": -3.2}, {"feature": "Wholesale-Farmgate Spread", "shap_log": 0.0179, "pct_effect": 1.8}, {"feature": "Price Momentum (t-2 YoY)", "shap_log": 0.0106, "pct_effect": 1.1}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0005, "pct_effect": 0.0}], "model_info": {"price_model": "Ridge (Vegetable-wise, {'alpha': 10.0})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 30.62, "rmse_nom": 34.32, "mape_nom": 18.4, "r2_nom": 0.416, "r2_real": 0.338, "u2_nom": 0.566, "dir_acc": 66.7, "xai_model": "Ridge (alpha=0.5) [Vegetable-wise, Observed (2016–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_Gap_vs_Mean2, HillCountry_FG_Lag2, District_VegBasket_Lag1, Prod_SeasonalChange_Lag1 + District, Season", "xai_r2_real": 0.775, "xai_r2_nom": 0.795, "xai_mae": 14.34, "xai_u2": 0.352, "xai_dir": 66.7, "pure_fg_model": "Ridge (alpha=0.5) (F8_MeanRev2_Plus_Basket)", "pure_fg_r2_nom": 0.795, "pure_fg_mae": 14.34}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 892.0, "prod_mt": 26767.0, "price_nom": 39.14, "price_real": 50.63}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 773.0, "prod_mt": 28385.0, "price_nom": 79.07, "price_real": 102.3}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 979.0, "prod_mt": 24852.0, "price_nom": 132.1, "price_real": 158.68}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 878.0, "prod_mt": 26343.0, "price_nom": 42.5, "price_real": 51.05}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 757.0, "prod_mt": 21596.0, "price_nom": 80.24, "price_real": 94.37}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 848.0, "prod_mt": 22890.0, "price_nom": 110.42, "price_real": 129.87}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 933.0, "prod_mt": 12592.0, "price_nom": 153.85, "price_real": 174.77}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 816.0, "prod_mt": 14734.0, "price_nom": 36.42, "price_real": 41.37}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 1014.0, "prod_mt": 13732.0, "price_nom": 73.18, "price_real": 78.32}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 913.0, "prod_mt": 16430.0, "price_nom": 84.7, "price_real": 90.64}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 1037.3, "prod_mt": 14021.8, "price_nom": 123.88, "price_real": 123.88}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 1177.2, "prod_mt": 24554.0, "price_nom": 105.41, "price_real": 105.41}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 1021.4, "prod_mt": 15476.9, "price_nom": 167.32, "price_real": 111.75}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 1390.1, "prod_mt": 28279.0, "price_nom": 118.28, "price_real": 79.0}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 952.5, "prod_mt": 17995.2, "price_nom": 211.32, "price_real": 121.11}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 987.6, "prod_mt": 16064.8, "price_nom": 133.32, "price_real": 76.4}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1123.8, "prod_mt": 64807.3, "price_nom": 131.07, "price_real": 75.44}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 962.8, "prod_mt": 15661.3, "price_nom": 240.05, "price_real": 138.17}]}, "Nuwara Eliya|Leeks|2025 Yala (2-step Recursive)": {"district": "Nuwara Eliya", "vegetable": "Leeks", "horizon": "2025 Yala (2-step Recursive)", "series": "Leeks × Nuwara Eliya", "lag_audit": "t-1=2025 Maha (Forecasted), t-2=2024 Yala, t-3=2024 Maha, t-4=2023 Yala", "cpi_used": 305.64, "baseline_extent_ha": 962.8, "baseline_prod_mt": 20360.3, "indicative_price_rs_kg": 148.74, "elasticity_prod_extent": 0.6721, "prod_band_log": 0.6087, "price_band_log": 0.4873, "rev_band_log": 0.624, "corr_qp": -0.368, "sigma_rev_joint": 0.4427, "sigma_rev_naive": 0.7775, "local_shap": [{"feature": "Price Momentum (t-2 YoY)", "shap_log": -0.2635, "pct_effect": -23.2}, {"feature": "Real Price Anchor (t-2)", "shap_log": -0.104, "pct_effect": -9.9}, {"feature": "Wholesale Price (t-2)", "shap_log": -0.1024, "pct_effect": -9.7}, {"feature": "Seasonal Rainfall (t-2)", "shap_log": 0.0828, "pct_effect": 8.6}, {"feature": "Wholesale-Farmgate Spread", "shap_log": -0.0658, "pct_effect": -6.4}, {"feature": "Short-Run Price Change (t-1)", "shap_log": 0.0343, "pct_effect": 3.5}, {"feature": "Lagged Prod Change (t-1)", "shap_log": -0.0176, "pct_effect": -1.7}], "model_info": {"price_model": "Ridge (Vegetable-wise, {'alpha': 10.0})", "prod_model": "Enhanced Log-Log Ridge/Huber (R² = 93.0%–95.3% MT / 98.1% Log, MAE = 2,043.7 MT)", "prod_vars": "Log_Extent, Log_Prod_Lag1, Log_Yield_Lag1, Log_Prod_Lag2, Log_Yield_Lag2 + Vegetable, Season", "mae_nom": 30.62, "rmse_nom": 34.32, "mape_nom": 18.4, "r2_nom": 0.416, "r2_real": 0.338, "u2_nom": 0.566, "dir_acc": 66.7, "xai_model": "Ridge (alpha=0.5) [Vegetable-wise, Observed (2016–2024)]", "xai_vars": "Log_Real_FG_Lag2, FG_Gap_vs_Mean2, HillCountry_FG_Lag2, District_VegBasket_Lag1, Prod_SeasonalChange_Lag1 + District, Season", "xai_r2_real": 0.775, "xai_r2_nom": 0.795, "xai_mae": 14.34, "xai_u2": 0.352, "xai_dir": 66.7, "pure_fg_model": "Ridge (alpha=0.5) (F8_MeanRev2_Plus_Basket)", "pure_fg_r2_nom": 0.795, "pure_fg_mae": 14.34}, "history": [{"label": "2016 Maha", "year": 2016, "season": "Maha", "extent_ha": 892.0, "prod_mt": 26767.0, "price_nom": 39.14, "price_real": 50.63}, {"label": "2016 Yala", "year": 2016, "season": "Yala", "extent_ha": 773.0, "prod_mt": 28385.0, "price_nom": 79.07, "price_real": 102.3}, {"label": "2017 Maha", "year": 2017, "season": "Maha", "extent_ha": 979.0, "prod_mt": 24852.0, "price_nom": 132.1, "price_real": 158.68}, {"label": "2017 Yala", "year": 2017, "season": "Yala", "extent_ha": 878.0, "prod_mt": 26343.0, "price_nom": 42.5, "price_real": 51.05}, {"label": "2018 Maha", "year": 2018, "season": "Maha", "extent_ha": 757.0, "prod_mt": 21596.0, "price_nom": 80.24, "price_real": 94.37}, {"label": "2018 Yala", "year": 2018, "season": "Yala", "extent_ha": 848.0, "prod_mt": 22890.0, "price_nom": 110.42, "price_real": 129.87}, {"label": "2019 Maha", "year": 2019, "season": "Maha", "extent_ha": 933.0, "prod_mt": 12592.0, "price_nom": 153.85, "price_real": 174.77}, {"label": "2019 Yala", "year": 2019, "season": "Yala", "extent_ha": 816.0, "prod_mt": 14734.0, "price_nom": 36.42, "price_real": 41.37}, {"label": "2020 Maha", "year": 2020, "season": "Maha", "extent_ha": 1014.0, "prod_mt": 13732.0, "price_nom": 73.18, "price_real": 78.32}, {"label": "2020 Yala", "year": 2020, "season": "Yala", "extent_ha": 913.0, "prod_mt": 16430.0, "price_nom": 84.7, "price_real": 90.64}, {"label": "2021 Maha", "year": 2021, "season": "Maha", "extent_ha": 1037.3, "prod_mt": 14021.8, "price_nom": 123.88, "price_real": 123.88}, {"label": "2021 Yala", "year": 2021, "season": "Yala", "extent_ha": 1177.2, "prod_mt": 24554.0, "price_nom": 105.41, "price_real": 105.41}, {"label": "2022 Maha", "year": 2022, "season": "Maha", "extent_ha": 1021.4, "prod_mt": 15476.9, "price_nom": 167.32, "price_real": 111.75}, {"label": "2022 Yala", "year": 2022, "season": "Yala", "extent_ha": 1390.1, "prod_mt": 28279.0, "price_nom": 118.28, "price_real": 79.0}, {"label": "2023 Maha", "year": 2023, "season": "Maha", "extent_ha": 952.5, "prod_mt": 17995.2, "price_nom": 211.32, "price_real": 121.11}, {"label": "2023 Yala", "year": 2023, "season": "Yala", "extent_ha": 987.6, "prod_mt": 16064.8, "price_nom": 133.32, "price_real": 76.4}, {"label": "2024 Maha", "year": 2024, "season": "Maha", "extent_ha": 1123.8, "prod_mt": 64807.3, "price_nom": 131.07, "price_real": 75.44}, {"label": "2024 Yala", "year": 2024, "season": "Yala", "extent_ha": 962.8, "prod_mt": 15661.3, "price_nom": 240.05, "price_real": 138.17}]}};
+const GLOBAL_SHAP = [{"feature": "Farmgate YoY Change at t-2 (Momentum)", "category": "Price Momentum", "avg_share": 39.8}, {"feature": "Real Farmgate Price (t-2, Same Season Last Yr)", "category": "Market Memory (Price Anchor)", "avg_share": 25.0}, {"feature": "Lagged Production YoY Change (t-1 vs t-3)", "category": "Supply / Production (Lagged)", "avg_share": 13.0}, {"feature": "Farmgate Short-Run Change (t-1 vs t-2)", "category": "Short-Run Price Momentum", "avg_share": 7.4}, {"feature": "Real Wholesale Price (t-2, Same Season Last Yr)", "category": "Wholesale Market Signal", "avg_share": 4.7}, {"feature": "Wholesale (t-1) vs Farmgate (t-2) Spread", "category": "Wholesale-Farmgate Spread", "avg_share": 4.1}, {"feature": "Current Production YoY Shock (t vs t-2)", "category": "Supply / Production (Current Shock)", "avg_share": 3.0}, {"feature": "Seasonal Rainfall (t-2, Same Season Last Yr)", "category": "Weather / Rainfall", "avg_share": 2.9}];
+
+const CPI_2021_BASE = 206.8;
+let currentRole = "farmer";
+let currentLang = "en";
+let chartProdHist = null;
+let chartPriceHist = null;
+let chartScen = null;
+let chartPriceSens = null;
+let chartGlobalShap = null;
+let chartLocalShap = null;
+
+const CROP_SVGS = {
+  Cabbage: `<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#4ade80" stroke="#166534" stroke-width="1.5"/><path d="M7 10 Q12 6 17 10 M7 15 Q12 18 17 14" fill="none" stroke="#166534" stroke-width="1.3"/></svg>`,
+  Carrot: `<svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 21 L7 8 Q12 6 17 8 Z" fill="#f97316" stroke="#9a3412" stroke-width="1.4"/><path d="M12 7 L9 3 M12 7 L12 2 M12 7 L15 3" stroke="#15803d" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  Knolkhol: `<svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="14" r="7" fill="#bef264" stroke="#3f6212" stroke-width="1.4"/><path d="M12 7 L8 2 M12 7 L16 2" stroke="#15803d" stroke-width="1.8" stroke-linecap="round"/></svg>`,
+  Leeks: `<svg width="24" height="24" viewBox="0 0 24 24"><rect x="10" y="10" width="4" height="11" rx="2" fill="#ecfccb" stroke="#3f6212" stroke-width="1.3"/><path d="M10 11 L6 3 M12 10 L12 2 M14 11 L18 3" stroke="#15803d" stroke-width="2" stroke-linecap="round"/></svg>`
+};
+
+const I18N = {
+  en: {
+    title: "Hill-Country Vegetable Planning Dashboard",
+    subtitle: "Production & Farm-Gate Price Forecasting for Better Seasonal Cultivation Planning (Badulla & Nuwara Eliya)",
+    retro: "Retrospective Planning Demo (Dataset: 2010–2024)",
+    guideTitle: "How to Use This Dashboard",
+    guideSub: "5 quick steps for seasonal planning",
+    lblDistrict: "Choose Your District",
+    lblVegetable: "Choose Vegetable",
+    lblHorizon: "Select Target Season",
+    lblExtent: "Planned Cultivation Area (Ha)",
+    lblPriceCtrl: "Possible Price Change",
+    kpiT1: "Planned Cultivation Area",
+    kpiT2: "Estimated Production",
+    kpiT3: "Indicative Farm-Gate Price",
+    kpiT4: "Estimated Gross Sales Value"
+  },
+  si: {
+    title: "කඳුරට එළවළු වගා සැලසුම් පුවරුව",
+    subtitle: "බදුල්ල සහ නුවරඑළිය දිස්ත්‍රික්ක සඳහා අස්වැන්න හා ගොවිපල මිල පුරෝකථන පද්ධතිය",
+    retro: "පසුගිය දත්ත මත සැලසුම් ආදර්ශනය (2010–2024)",
+    guideTitle: "මෙම පුවරුව භාවිතා කරන ආකාරය",
+    guideSub: "සරල පියවර 5 කින් වගා සැලසුම් බලන්න",
+    lblDistrict: "දිස්ත්‍රික්කය තෝරන්න",
+    lblVegetable: "එළවළු වර්ගය තෝරන්න",
+    lblHorizon: "ඉලක්කගත කන්නය තෝරන්න",
+    lblExtent: "සැලසුම් කළ වගා භූමි ප්‍රමාණය (Ha)",
+    lblPriceCtrl: "විය හැකි මිල වෙනස්වීම",
+    kpiT1: "සැලසුම් කළ වගා ප්‍රමාණය",
+    kpiT2: "ඇස්තමේන්තුගත අස්වැන්න",
+    kpiT3: "අපේක්ෂිත ගොවිපල මිල",
+    kpiT4: "ඇස්තමේන්තුගත දළ විකුණුම් වටිනාකම"
+  },
+  ta: {
+    title: "மலையக காய்கறி சாகுபடி திட்டமிடல் பலகை",
+    subtitle: "பதுளை மற்றும் நுவரெலியா மாவட்டங்களுக்கான உற்பத்தி மற்றும் பண்ணை விலை கணிப்பு",
+    retro: "பின்னோக்கிய திட்டமிடல் மாதிரி (தரவு: 2010–2024)",
+    guideTitle: "இந்த பலகையை பயன்படுத்தும் முறை",
+    guideSub: "5 எளிய படிகளில் திட்டமிடுங்கள்",
+    lblDistrict: "மாவட்டத்தைத் தேர்ந்தெடுக்கவும்",
+    lblVegetable: "காய்கறியைத் தேர்ந்தெடுக்கவும்",
+    lblHorizon: "இலக்கு பருவத்தைத் தேர்ந்தெடுக்கவும்",
+    lblExtent: "திட்டமிட்ட சாகுபடி பரப்பு (Ha)",
+    lblPriceCtrl: "சாத்தியமான விலை மாற்றம்",
+    kpiT1: "திட்டமிட்ட சாகுபடி பரப்பு",
+    kpiT2: "மதிப்பிடப்பட்ட உற்பத்தி",
+    kpiT3: "எதிர்பார்க்கப்படும் பண்ணை விலை",
+    kpiT4: "மதிப்பிடப்பட்ட மொத்த விற்பனை மதிப்பு"
+  }
+};
+
+function setLang(lang) {
+  currentLang = lang;
+  ["en","si","ta"].forEach(l => document.getElementById("lang" + l.charAt(0).toUpperCase() + l.slice(1)).classList.toggle("active", l === lang));
+  const t = I18N[lang];
+  document.getElementById("txtTitle").textContent = t.title;
+  document.getElementById("txtSubtitle").textContent = t.subtitle;
+  document.getElementById("txtRetroBadge").textContent = t.retro;
+  document.getElementById("txtGuideTitle").textContent = t.guideTitle;
+  document.getElementById("txtGuideSub").textContent = t.guideSub;
+  document.getElementById("lblDistrict").textContent = t.lblDistrict;
+  document.getElementById("lblVegetable").textContent = t.lblVegetable;
+  document.getElementById("lblHorizon").textContent = t.lblHorizon;
+  document.getElementById("lblExtent").textContent = t.lblExtent;
+  document.getElementById("lblPriceCtrl").textContent = t.lblPriceCtrl;
+  document.getElementById("kpiT1").textContent = t.kpiT1;
+  document.getElementById("kpiT2").textContent = t.kpiT2;
+  document.getElementById("kpiT3").textContent = t.kpiT3;
+  document.getElementById("kpiT4").textContent = t.kpiT4;
+}
+
+function setRole(role) {
+  currentRole = role;
+  document.body.classList.toggle("officer-mode", role === "officer");
+  document.getElementById("btnFarmer").classList.toggle("active", role === "farmer");
+  document.getElementById("btnOfficer").classList.toggle("active", role === "officer");
+  if (role === "farmer") {
+    document.getElementById("selPriceBasis").value = "nominal";
+  }
+  onSelectionChange(false);
+}
+
+function fmt(n, dec=1) {
+  return Number(n).toLocaleString(undefined, { minimumFractionDigits: dec, maximumFractionDigits: dec });
+}
+
+function getCurrentConfig() {
+  const d = document.getElementById("selDistrict").value;
+  const v = document.getElementById("selVegetable").value;
+  const h = document.getElementById("selHorizon").value;
+  return CONFIGS[`${d}|${v}|${h}`];
+}
+
+function getPriceFactor(cfg) {
+  const basis = (currentRole === "officer") ? document.getElementById("selPriceBasis").value : "nominal";
+  if (basis === "real") {
+    return 1 / (cfg.cpi_used / CPI_2021_BASE);
+  }
+  return 1.0;
+}
+
+function computeScenario(cfg, extentHa, priceShockPct=0) {
+  const minHa = cfg.baseline_extent_ha * 0.60;
+  const maxHa = cfg.baseline_extent_ha * 1.40;
+  const clampedHa = Math.min(Math.max(extentHa, minHa), maxHa);
+  const ratio = clampedHa / cfg.baseline_extent_ha;
+
+  const prodMid = cfg.baseline_prod_mt * Math.pow(ratio, cfg.elasticity_prod_extent);
+  const prodLow = prodMid * Math.exp(-cfg.prod_band_log);
+  const prodHigh = prodMid * Math.exp(cfg.prod_band_log);
+
+  const basisFactor = getPriceFactor(cfg);
+  const shockMult = 1 + (priceShockPct / 100);
+  const priceMid = cfg.indicative_price_rs_kg * basisFactor * shockMult;
+  const priceLow = priceMid * Math.exp(-cfg.price_band_log);
+  const priceHigh = priceMid * Math.exp(cfg.price_band_log);
+
+  const revMid = (prodMid * 1000 * priceMid) / 1e6;
+  const revLow = revMid * Math.exp(-cfg.rev_band_log);
+  const revHigh = revMid * Math.exp(cfg.rev_band_log);
+  const baseRev = (cfg.baseline_prod_mt * 1000 * (cfg.indicative_price_rs_kg * basisFactor)) / 1e6;
+  const revChangePct = ((revMid - baseRev) / baseRev) * 100;
+
+  return {
+    ratio, extentHa: clampedHa, prodMid, prodLow, prodHigh,
+    priceMid, priceLow, priceHigh, revMid, revLow, revHigh, revChangePct
+  };
+}
+
+function initGlobalShapChart() {
+  if (chartGlobalShap) chartGlobalShap.destroy();
+  chartGlobalShap = new Chart(document.getElementById("chartGlobalShap"), {
+    type: "bar",
+    data: {
+      labels: GLOBAL_SHAP.map(x => x.feature),
+      datasets: [{
+        label: "Mean |SHAP| Share (%)",
+        data: GLOBAL_SHAP.map(x => x.avg_share),
+        backgroundColor: GLOBAL_SHAP.map(x => x.feature.includes("Current Production") ? "rgba(220, 38, 38, 0.85)" : "rgba(15, 118, 110, 0.82)"),
+        borderWidth: 1
+      }]
+    },
+    options: {
+      indexAxis: "y",
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { x: { beginAtZero: true, title: { display: true, text: "Share of Explainable Attribution (%)" } } }
+    }
+  });
+}
+
+function onSelectionChange(resetExtent=true) {
+  const cfg = getCurrentConfig();
+  const inp = document.getElementById("inpExtent");
+  const rng = document.getElementById("rngExtent");
+  const minHa = Math.round(cfg.baseline_extent_ha * 0.60);
+  const maxHa = Math.round(cfg.baseline_extent_ha * 1.40);
+  inp.min = minHa;
+  inp.max = maxHa;
+
+  if (resetExtent) {
+    inp.value = cfg.baseline_extent_ha.toFixed(1);
+    rng.value = 100;
+  }
+
+  let extHa = parseFloat(inp.value);
+  if (isNaN(extHa)) extHa = cfg.baseline_extent_ha;
+  extHa = Math.min(Math.max(extHa, minHa), maxHa);
+  const pct = Math.round((extHa / cfg.baseline_extent_ha) * 100);
+  rng.value = Math.min(140, Math.max(60, pct));
+  document.getElementById("lblPct").textContent = `${pct}%`;
+
+  const priceShockPct = parseFloat(document.getElementById("rngPriceShock").value) || 0;
+  const shockSign = priceShockPct > 0 ? "+" : "";
+  document.getElementById("lblPriceShock").textContent = priceShockPct === 0 ? "0% Base" : `${shockSign}${priceShockPct}%`;
+
+  // Crop visual badge
+  document.getElementById("cropPreview").innerHTML = `${CROP_SVGS[cfg.vegetable] || ""} <span>${cfg.vegetable} · ${cfg.district} (${minHa}–${maxHa} Ha allowed)</span>`;
+
+  const cur = computeScenario(cfg, extHa, priceShockPct);
+  const basisLabel = (currentRole === "officer" && document.getElementById("selPriceBasis").value === "real") ? "Real 2021 Rs/kg" : "Rs/kg (Nominal)";
+
+  // Update KPI Cards
+  document.getElementById("kpiExtent").textContent = `${fmt(cur.extentHa, 1)} Ha`;
+  document.getElementById("kpiExtentSub").textContent = `Baseline: ${fmt(cfg.baseline_extent_ha, 1)} Ha (${pct}%)`;
+
+  document.getElementById("kpiProd").textContent = `${fmt(cur.prodMid, 1)} MT`;
+  document.getElementById("kpiProdSub").textContent = `Uncertainty Range: ${fmt(cur.prodLow, 0)} – ${fmt(cur.prodHigh, 0)} MT`;
+
+  document.getElementById("kpiPrice").textContent = `Rs ${fmt(cur.priceMid, 2)}`;
+  document.getElementById("kpiPriceSub").textContent = `${basisLabel} | Range: Rs ${fmt(cur.priceLow, 1)} – ${fmt(cur.priceHigh, 1)}`;
+
+  const sign = cur.revChangePct >= 0 ? "+" : "";
+  document.getElementById("kpiRev").textContent = `Rs ${fmt(cur.revMid, 2)} M`;
+  document.getElementById("kpiRevSub").textContent = `Before cultivation costs | Range: ${fmt(cur.revLow, 1)}–${fmt(cur.revHigh, 1)} M (${sign}${fmt(cur.revChangePct, 1)}%)`;
+
+  // ------------------------------------------------------------------
+  // CHART 1 & 2: EXACT CHRONOLOGICAL PLACEMENT FOR PRODUCTION & PRICE
+  // ------------------------------------------------------------------
+  const horizon = cfg.horizon;
+  const labels = cfg.history.map(h => h.label);
+  const useReal = (currentRole === "officer" && document.getElementById("selPriceBasis").value === "real");
+  document.getElementById("subPriceBasis").textContent = useReal
+    ? "Historical & forecasted prices in Constant 2021 Real Rs/kg (CPI deflated)"
+    : "Historical & forecasted prices on the same Nominal Rs/kg basis";
+
+  const histProd = cfg.history.map(h => h.prod_mt);
+  const histPrice = cfg.history.map(h => useReal ? h.price_real : h.price_nom);
+
+  let fcProd = new Array(labels.length).fill(null);
+  let fcProdLow = new Array(labels.length).fill(null);
+  let fcProdHigh = new Array(labels.length).fill(null);
+
+  let fcPrice = new Array(labels.length).fill(null);
+  let fcPriceLow = new Array(labels.length).fill(null);
+  let fcPriceHigh = new Array(labels.length).fill(null);
+
+  if (horizon.startsWith("2024 Yala")) {
+    // Place forecast AT the 2024 Yala slot (last index), anchored from 2024 Maha (index - 2)
+    const targetIdx = labels.length - 1;
+    const anchorIdx = labels.length - 2;
+    fcProd[anchorIdx] = histProd[anchorIdx];
+    fcProd[targetIdx] = cur.prodMid;
+    fcProdLow[targetIdx] = cur.prodLow;
+    fcProdHigh[targetIdx] = cur.prodHigh;
+
+    fcPrice[anchorIdx] = histPrice[anchorIdx];
+    fcPrice[targetIdx] = cur.priceMid;
+    fcPriceLow[targetIdx] = cur.priceLow;
+    fcPriceHigh[targetIdx] = cur.priceHigh;
+  } else if (horizon.startsWith("2025 Maha")) {
+    labels.push("2025 Maha (Forecast)");
+    histProd.push(null); histPrice.push(null);
+    const anchorIdx = labels.length - 2;
+    fcProd = new Array(labels.length).fill(null);
+    fcProdLow = new Array(labels.length).fill(null);
+    fcProdHigh = new Array(labels.length).fill(null);
+    fcProd[anchorIdx] = histProd[anchorIdx];
+    fcProd[labels.length - 1] = cur.prodMid;
+    fcProdLow[labels.length - 1] = cur.prodLow;
+    fcProdHigh[labels.length - 1] = cur.prodHigh;
+
+    fcPrice = new Array(labels.length).fill(null);
+    fcPriceLow = new Array(labels.length).fill(null);
+    fcPriceHigh = new Array(labels.length).fill(null);
+    fcPrice[anchorIdx] = histPrice[anchorIdx];
+    fcPrice[labels.length - 1] = cur.priceMid;
+    fcPriceLow[labels.length - 1] = cur.priceLow;
+    fcPriceHigh[labels.length - 1] = cur.priceHigh;
+  } else {
+    // 2025 Yala (2-step): include intermediate 2025 Maha forecast from CONFIGS!
+    const mahaCfg = CONFIGS[`${cfg.district}|${cfg.vegetable}|2025 Maha (1-step Retrospective)`];
+    const mahaSc = computeScenario(mahaCfg, mahaCfg.baseline_extent_ha, priceShockPct);
+    labels.push("2025 Maha (Step 1)", "2025 Yala (Step 2)");
+    histProd.push(null, null); histPrice.push(null, null);
+    const anchorIdx = labels.length - 3;
+
+    fcProd = new Array(labels.length).fill(null);
+    fcProdLow = new Array(labels.length).fill(null);
+    fcProdHigh = new Array(labels.length).fill(null);
+    fcProd[anchorIdx] = histProd[anchorIdx];
+    fcProd[labels.length - 2] = mahaSc.prodMid;
+    fcProdLow[labels.length - 2] = mahaSc.prodLow;
+    fcProdHigh[labels.length - 2] = mahaSc.prodHigh;
+    fcProd[labels.length - 1] = cur.prodMid;
+    fcProdLow[labels.length - 1] = cur.prodLow;
+    fcProdHigh[labels.length - 1] = cur.prodHigh;
+
+    fcPrice = new Array(labels.length).fill(null);
+    fcPriceLow = new Array(labels.length).fill(null);
+    fcPriceHigh = new Array(labels.length).fill(null);
+    fcPrice[anchorIdx] = histPrice[anchorIdx];
+    fcPrice[labels.length - 2] = mahaSc.priceMid;
+    fcPriceLow[labels.length - 2] = mahaSc.priceLow;
+    fcPriceHigh[labels.length - 2] = mahaSc.priceHigh;
+    fcPrice[labels.length - 1] = cur.priceMid;
+    fcPriceLow[labels.length - 1] = cur.priceLow;
+    fcPriceHigh[labels.length - 1] = cur.priceHigh;
+  }
+
+  if (chartProdHist) chartProdHist.destroy();
+  chartProdHist = new Chart(document.getElementById("chartProdHistory"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: "Uncertainty High", data: fcProdHigh, borderColor: "transparent", backgroundColor: "rgba(34, 197, 94, 0.20)", fill: "+1", pointRadius: 0 },
+        { label: "Uncertainty Low", data: fcProdLow, borderColor: "transparent", backgroundColor: "rgba(34, 197, 94, 0.20)", fill: false, pointRadius: 0 },
+        { label: "Historical Actual (MT)", data: histProd, borderColor: "#1d4ed8", backgroundColor: "rgba(29,78,216,0.08)", tension: 0.2, pointRadius: 3 },
+        { label: "Forecast (MT)", data: fcProd, borderColor: "#15803d", borderDash: [6, 5], borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: "#15803d" }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { title: { display: true, text: "Production (MT)" } } }
+    }
+  });
+
+  if (chartPriceHist) chartPriceHist.destroy();
+  chartPriceHist = new Chart(document.getElementById("chartPriceHistory"), {
+    type: "line",
+    data: {
+      labels,
+      datasets: [
+        { label: "Uncertainty High", data: fcPriceHigh, borderColor: "transparent", backgroundColor: "rgba(34, 197, 94, 0.20)", fill: "+1", pointRadius: 0 },
+        { label: "Uncertainty Low", data: fcPriceLow, borderColor: "transparent", backgroundColor: "rgba(34, 197, 94, 0.20)", fill: false, pointRadius: 0 },
+        { label: "Historical Price", data: histPrice, borderColor: "#1d4ed8", backgroundColor: "rgba(29,78,216,0.08)", tension: 0.2, pointRadius: 3 },
+        { label: "Forecast Price", data: fcPrice, borderColor: "#15803d", borderDash: [6, 5], borderWidth: 2.5, pointRadius: 5, pointBackgroundColor: "#15803d" }
+      ]
+    },
+    options: {
+      responsive: true,
+      plugins: { legend: { display: false } },
+      scales: { y: { title: { display: true, text: useReal ? "Real 2021 Price (Rs/kg)" : "Farm-Gate Price (Rs/kg)" } } }
+    }
+  });
+
+  // ------------------------------------------------------------------
+  // 05. CULTIVATION EXTENT SCENARIO TABLE + CHART
+  // ------------------------------------------------------------------
+  const mults = [0.8, 0.9, 1.0, 1.1, 1.2];
+  const tbody = document.querySelector("#tblScenarios tbody");
+  tbody.innerHTML = "";
+  const chartLabels = [], chartMid = [], chartLow = [], chartHigh = [];
+  mults.forEach(m => {
+    const sc = computeScenario(cfg, cfg.baseline_extent_ha * m, priceShockPct);
+    const label = m === 1.0 ? "100% Baseline" : `${Math.round(m*100)}% Extent`;
+    chartLabels.push(label);
+    chartMid.push(Number(sc.revMid.toFixed(2)));
+    chartLow.push(Number(sc.revLow.toFixed(2)));
+    chartHigh.push(Number(sc.revHigh.toFixed(2)));
+    const tr = document.createElement("tr");
+    if (Math.abs(sc.ratio - cur.ratio) < 0.01) tr.className = "highlight-row";
+    const sgn = sc.revChangePct >= 0 ? "+" : "";
+    tr.innerHTML = `<td>${label}</td><td>${fmt(sc.extentHa,1)}</td><td>${fmt(sc.prodMid,1)}</td><td>Rs ${fmt(sc.revMid,2)} M</td><td>${fmt(sc.revLow,1)}–${fmt(sc.revHigh,1)}</td><td>${sgn}${fmt(sc.revChangePct,1)}%</td>`;
+    tbody.appendChild(tr);
+  });
+
+  if (chartScen) chartScen.destroy();
+  chartScen = new Chart(document.getElementById("chartScenarios"), {
+    type: "bar",
+    data: {
+      labels: chartLabels,
+      datasets: [
+        { label: "Low Range (M Rs)", data: chartLow, backgroundColor: "rgba(148,163,184,0.45)" },
+        { label: "Expected Gross Sales (M Rs)", data: chartMid, backgroundColor: "rgba(15,118,110,0.85)" },
+        { label: "High Range (M Rs)", data: chartHigh, backgroundColor: "rgba(34,197,94,0.35)" }
+      ]
+    },
+    options: { responsive: true, plugins: { legend: { position: "bottom" } }, scales: { y: { beginAtZero: true, title: { display: true, text: "Gross Sales (Million Rs)" } } } }
+  });
+
+  // ------------------------------------------------------------------
+  // 06. MARKET PRICE SENSITIVITY TABLE + CHART
+  // ------------------------------------------------------------------
+  const priceShocks = [-20, -10, 0, 10, 20];
+  const shockNames = { "-20": "Severe Drop", "-10": "Moderate Drop", "0": "Base Forecast", "10": "Moderate Rise", "20": "Strong Rise" };
+  const psBody = document.querySelector("#tblPriceSensitivity tbody");
+  psBody.innerHTML = "";
+  const psLabels = [], psRevs = [], psColors = [];
+  const baseAtExtent = computeScenario(cfg, extHa, 0);
+  priceShocks.forEach(sh => {
+    const psc = computeScenario(cfg, extHa, sh);
+    const diffPct = ((psc.revMid - baseAtExtent.revMid) / baseAtExtent.revMid) * 100;
+    const sgn = diffPct > 0 ? "+" : "";
+    psLabels.push(`${shockNames[String(sh)]} (${sh > 0 ? "+" : ""}${sh}%)`);
+    psRevs.push(Number(psc.revMid.toFixed(2)));
+    psColors.push(sh < 0 ? "rgba(217, 119, 6, 0.8)" : (sh === 0 ? "rgba(29, 78, 216, 0.85)" : "rgba(21, 128, 61, 0.82)"));
+    const tr = document.createElement("tr");
+    if (sh === priceShockPct) tr.className = "highlight-row";
+    tr.innerHTML = `<td>${shockNames[String(sh)]}</td><td>${sh > 0 ? "+" : ""}${sh}%</td><td>Rs ${fmt(psc.priceMid,2)}</td><td>Rs ${fmt(psc.revMid,2)} M</td><td>${sgn}${fmt(diffPct,1)}%</td>`;
+    psBody.appendChild(tr);
+  });
+
+  if (chartPriceSens) chartPriceSens.destroy();
+  chartPriceSens = new Chart(document.getElementById("chartPriceSensitivity"), {
+    type: "bar",
+    data: {
+      labels: psLabels,
+      datasets: [{ label: "Estimated Gross Sales (M Rs)", data: psRevs, backgroundColor: psColors }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, title: { display: true, text: "Gross Sales (Million Rs)" } } } }
+  });
+
+  // ------------------------------------------------------------------
+  // 07. XAI EXPLANATION (FARMER BULLETS + CHARTS)
+  // ------------------------------------------------------------------
+  const fBullets = document.getElementById("farmerXaiBullets");
+  fBullets.innerHTML = `
+    <li><strong>Previous season prices</strong> had the strongest influence on the price forecast (historical market memory ~72.2%).</li>
+    <li><strong>Recent price movements</strong> and wholesale market spreads shifted the forecast ${cur.priceMid >= (cfg.history[cfg.history.length-1]?.price_nom || 0) ? "upward" : "downward"}.</li>
+    <li><strong>Local production changes</strong> provided supporting context (single-district supply explains only ~3.0% of price shifts).</li>
+    <li><strong>Seasonal rainfall</strong> provided supplementary growing-condition information.</li>
+  `;
+
+  document.getElementById("subLocalShap").textContent = `${cfg.series} (${cfg.horizon.split(" (")[0]}): Directional % contribution from diagnostic XAI model (${cfg.model_info.xai_model.split(" [")[0]})`;
+  if (chartLocalShap) chartLocalShap.destroy();
+  const sVals = cfg.local_shap.map(x => x.pct_effect);
+  chartLocalShap = new Chart(document.getElementById("chartLocalShap"), {
+    type: "bar",
+    data: {
+      labels: cfg.local_shap.map(x => x.feature),
+      datasets: [{ label: "Directional Push (%)", data: sVals, backgroundColor: sVals.map(v => v >= 0 ? "rgba(15,118,110,0.85)" : "rgba(217,119,6,0.85)") }]
+    },
+    options: { indexAxis: "y", responsive: true, plugins: { legend: { display: false } }, scales: { x: { title: { display: true, text: "Directional Feature Contribution (%)" } } } }
+  });
+
+  // ------------------------------------------------------------------
+  // 08 & 09. FORECAST RELIABILITY + OFFICER DETAILS
+  // ------------------------------------------------------------------
+  const mi = cfg.model_info;
+  document.querySelector("#tblReliability tbody").innerHTML = `
+    <tr><th>Typical Price Error (Test MAE)</th><td><strong>Rs ${mi.mae_nom} /kg</strong> (Stage 2) · <strong>Rs ${mi.xai_mae} /kg</strong> (XAI-Enhanced)</td></tr>
+    <tr><th>Large-Error Sensitivity (RMSE)</th><td>Rs ${mi.rmse_nom} /kg (Nominal MAPE: ${mi.mape_nom}%)</td></tr>
+    <tr><th>Forecast Uncertainty Range</th><td>Production: ${fmt(cur.prodLow,0)}–${fmt(cur.prodHigh,0)} MT · Price: Rs ${fmt(cur.priceLow,1)}–${fmt(cur.priceHigh,1)} /kg</td></tr>
+    <tr><th>Evaluation Test Period</th><td>2022 Maha – 2024 Yala (Out-of-Sample Expanding Window)</td></tr>
+    <tr><th>Last Available Actual Data</th><td><strong>2024 Yala</strong> (2010–2024 dataset; 2016–2024 observed price regime)</td></tr>
+  `;
+
+  document.querySelector("#tblOfficer tbody").innerHTML = `
+    <tr><th>Stage-1 Production Model</th><td>${mi.prod_model}</td></tr>
+    <tr><th>Stage-2 Price Forecast Model</th><td>${mi.price_model} (R² Nom: +${mi.r2_nom}, R² Real: +${mi.r2_real}, U2: ${mi.u2_nom}, Dir: ${mi.dir_acc}%)</td></tr>
+    <tr><th>Diagnostic XAI Model</th><td>${mi.xai_model} (R² Nom: +${mi.xai_r2_nom}, Dir: ${mi.xai_dir}%)</td></tr>
+    <tr><th>Joint Uncertainty Parameters</th><td><code>σ_rev_joint = ${cfg.sigma_rev_joint}</code> vs. <code>σ_rev_naive = ${cfg.sigma_rev_naive}</code> · <code>corr(e_Q, e_P) = ${cfg.corr_qp}</code></td></tr>
+    <tr><th>Lag Origin &amp; CPI Audit</th><td><code>${cfg.lag_audit}</code> · <code>CPI = ${cfg.cpi_used}</code> (2021 Base = ${CPI_2021_BASE})</td></tr>
+    <tr><th>Methodology &amp; Limitation</th><td>Stored log-band intervals approximate 80% coverage from 2022–2024 residuals; verify held-out empirical coverage before policy mandates.</td></tr>
+  `;
+}
+
+// Event listeners
+document.getElementById("selDistrict").addEventListener("change", () => onSelectionChange(true));
+document.getElementById("selVegetable").addEventListener("change", () => onSelectionChange(true));
+document.getElementById("selHorizon").addEventListener("change", () => onSelectionChange(true));
+document.getElementById("selPriceBasis").addEventListener("change", () => onSelectionChange(false));
+
+document.getElementById("rngExtent").addEventListener("input", (e) => {
+  const cfg = getCurrentConfig();
+  const pct = parseFloat(e.target.value);
+  document.getElementById("inpExtent").value = ((cfg.baseline_extent_ha * pct) / 100).toFixed(1);
+  onSelectionChange(false);
+});
+document.getElementById("inpExtent").addEventListener("change", () => onSelectionChange(false));
+
+document.getElementById("selPriceShock").addEventListener("change", (e) => {
+  document.getElementById("rngPriceShock").value = e.target.value;
+  onSelectionChange(false);
+});
+document.getElementById("rngPriceShock").addEventListener("input", (e) => {
+  const val = e.target.value;
+  const sel = document.getElementById("selPriceShock");
+  if ([...sel.options].some(o => o.value === val)) sel.value = val;
+  onSelectionChange(false);
+});
+
+initGlobalShapChart();
+onSelectionChange(true);
+</script>
+</body>
+</html>

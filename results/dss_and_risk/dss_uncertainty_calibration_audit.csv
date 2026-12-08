@@ -1,0 +1,9 @@
+Series,District,Sigma_LogProd,Sigma_LogPrice,Corr_eQ_eP,Joint_Sigma_LogRev,NaiveMult_Sigma_LogRev,Prod_80_Band_HalfWidth,Price_80_Band_HalfWidth,Rev_Joint80_Band_HalfWidth,OOS_Prod_Coverage_pct,OOS_Price_Coverage_pct,OOS_Rev_Joint_Coverage_pct,OOS_Rev_NaiveMult_Coverage_pct
+Cabbage × Badulla,Badulla,0.2891,0.4809,-0.077,0.5417,0.77,0.3705,0.6163,0.6942,83.3,83.3,66.7,83.3
+Cabbage × Nuwara Eliya,Nuwara Eliya,0.2085,0.4216,-0.368,0.3955,0.6301,0.2673,0.5403,0.5069,100.0,66.7,66.7,83.3
+Carrot × Badulla,Badulla,0.3081,0.4835,-0.077,0.553,0.7917,0.3949,0.6197,0.7087,50.0,66.7,66.7,100.0
+Carrot × Nuwara Eliya,Nuwara Eliya,0.2576,0.444,-0.368,0.4234,0.7016,0.3301,0.569,0.5426,83.3,66.7,83.3,100.0
+Knolkhol × Badulla,Badulla,0.3677,0.2854,-0.077,0.4478,0.6531,0.4712,0.3658,0.5738,66.7,100.0,50.0,83.3
+Knolkhol × Nuwara Eliya,Nuwara Eliya,0.2321,0.2501,-0.368,0.2714,0.4822,0.2975,0.3205,0.3478,100.0,83.3,83.3,100.0
+Leeks × Badulla,Badulla,0.3431,0.3669,-0.077,0.4827,0.71,0.4398,0.4702,0.6186,83.3,83.3,100.0,100.0
+Leeks × Nuwara Eliya,Nuwara Eliya,0.4318,0.3457,-0.368,0.4427,0.7775,0.5534,0.443,0.5673,83.3,83.3,83.3,100.0

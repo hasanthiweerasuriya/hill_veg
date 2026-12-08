@@ -1,0 +1,45 @@
+============================================================ 
+STEP 1: LOAD CLEANED FILES
+============================================================
+Loaded farmgate     864 rows  <- C:\Users\User\OneDrive\KDU\3yr6sem\GPDS\GroupProject\Data\processed\farmgate_clean.csv
+Loaded wholesale    480 rows  <- C:\Users\User\OneDrive\KDU\3yr6sem\GPDS\GroupProject\Data\processed\wholesale_clean.csv
+Loaded rainfall     288 rows  <- C:\Users\User\OneDrive\KDU\3yr6sem\GPDS\GroupProject\Data\processed\rainfall_1_clean.csv
+Loaded production   400 rows  <- C:\Users\User\OneDrive\KDU\3yr6sem\GPDS\GroupProject\Data\processed\production_clean.csv
+cpi.csv not found -> real (inflation-adjusted) prices will be SKIPPED. Add cpi.csv (year, month_num, cpi) and re-run.
+
+============================================================ 
+STEP 2-3: BUILD MONTHLY PANEL
+============================================================
+Rows after merging: 864 (expected 864)  | series: 8 | 2016-01 to 2024-12
+Unmatched rows after merge (should all be 0):
+  no wholesale : 0
+  no rainfall  : 0
+  no production: 0
+Crisis dummy = 1 from Maha 2021 to Yala 2023 (192 rows). Justify these dates with a source.
+
+============================================================ 
+STEP 4: BUILD SEASONAL PANEL
+============================================================
+Gaps in the season sequence per series (must all be 0): {'Badulla_Cabbage': 0, 'Badulla_Carrot': 0, 'Badulla_Knolkhol': 0, 'Badulla_Leeks': 0, 'Nuwara Eliya_Cabbage': 0, 'Nuwara Eliya_Carrot': 0, 'Nuwara Eliya_Knolkhol': 0, 'Nuwara Eliya_Leeks': 0}
+Seasonal rows: 400 | rows with a price: 152 | complete 6-month seasons with price: 136
+Seasons with production but NO price data (before 2015/16 and after 2024): 248
+
+============================================================ 
+STEP 5: FINAL CHECKS
+============================================================
+Monthly panel : duplicates 0 | missing price 0 | missing production 0 | missing rain 0
+Seasonal panel: duplicates 0
+
+Share of imputed farm-gate prices by year (treat high-share years with caution):
+year
+2016    14.6
+2017    19.8
+2018    27.1
+2019     1.0
+2020    70.8
+2021    33.3
+2022    33.3
+2023     0.0
+2024     8.3
+
+Production repeated consistently within each season: True

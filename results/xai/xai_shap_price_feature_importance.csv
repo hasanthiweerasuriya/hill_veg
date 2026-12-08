@@ -1,0 +1,9 @@
+Feature_Code,Feature_Description,Category,RF_Mean_Abs_SHAP,RF_Share_pct,GB_Mean_Abs_SHAP,GB_Share_pct,Ridge_Mean_Abs_SHAP,Ridge_Share_pct,Avg_Share_pct
+FG_SeasonalChange_Lag2,Farmgate YoY Change at t-2 (Momentum),Price Momentum,0.2264,47.0,0.1881,36.1,0.1626,36.2,39.8
+Log_Real_FG_Lag2,"Real Farmgate Price (t-2, Same Season Last Yr)",Market Memory (Price Anchor),0.1081,22.4,0.1133,21.8,0.1387,30.9,25.0
+Prod_SeasonalChange_Lag1,Lagged Production YoY Change (t-1 vs t-3),Supply / Production (Lagged),0.0417,8.6,0.0751,14.4,0.0714,15.9,13.0
+FG_Lag1_vs_Lag2,Farmgate Short-Run Change (t-1 vs t-2),Short-Run Price Momentum,0.0376,7.8,0.0306,5.9,0.0379,8.4,7.4
+Log_Real_WS_Lag2,"Real Wholesale Price (t-2, Same Season Last Yr)",Wholesale Market Signal,0.0316,6.6,0.0286,5.5,0.0092,2.1,4.7
+WS_Lag1_vs_FG_Lag2,Wholesale (t-1) vs Farmgate (t-2) Spread,Wholesale-Farmgate Spread,0.0147,3.0,0.0413,7.9,0.0065,1.5,4.1
+Current_Prod_SeasonalChange,Current Production YoY Shock (t vs t-2),Supply / Production (Current Shock),0.0102,2.1,0.015,2.9,0.0186,4.1,3.0
+Rainfall_Lag2,"Seasonal Rainfall (t-2, Same Season Last Yr)",Weather / Rainfall,0.0116,2.4,0.0289,5.5,0.0038,0.8,2.9

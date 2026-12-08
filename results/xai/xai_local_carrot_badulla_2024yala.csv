@@ -1,0 +1,8 @@
+Series,Feature,Raw_Value,SHAP_LogRatio_Contribution,Approx_Price_Multiplier
+Carrot × Badulla (2024 Yala),Farmgate YoY Change at t-2 (Momentum),0.1049,-0.1409,0.8686
+Carrot × Badulla (2024 Yala),"Real Farmgate Price (t-2, Same Season Last Yr)",4.6942,-0.0841,0.9194
+Carrot × Badulla (2024 Yala),Lagged Production YoY Change (t-1 vs t-3),-0.0265,0.0387,1.0395
+Carrot × Badulla (2024 Yala),Farmgate Short-Run Change (t-1 vs t-2),-1.1329,-0.0198,0.9804
+Carrot × Badulla (2024 Yala),"Seasonal Rainfall (t-2, Same Season Last Yr)",1095.5106,0.0105,1.0106
+Carrot × Badulla (2024 Yala),Wholesale (t-1) vs Farmgate (t-2) Spread,-0.5379,-0.0083,0.9917
+Carrot × Badulla (2024 Yala),"Real Wholesale Price (t-2, Same Season Last Yr)",4.9597,-0.0048,0.9952

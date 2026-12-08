@@ -1,0 +1,5 @@
+District,Production_Model,N_Test,MAE_MT,RMSE_MT,MAPE_pct,R2_Production,Scenario_Response
+Badulla,Random Forest,24,2041.66,2840.2,53.4,0.284,Step-function (non-smooth)
+Badulla,Ridge,24,1575.81,2024.47,41.84,0.636,Smooth log-linear elasticity
+Nuwara Eliya,Random Forest,24,5003.45,10143.42,18.72,0.58,Step-function (non-smooth)
+Nuwara Eliya,Ridge,24,4983.99,10772.69,15.99,0.527,Smooth log-linear elasticity

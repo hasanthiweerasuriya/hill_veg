@@ -1,0 +1,43 @@
+Strategy,Model_Group,Model,N_Train_Rows,N_Train_Periods,CV_RMSE_LogRatio,Naive_CV_RMSE_LogRatio,Beats_Naive_on_CV,Best_Hyperparameters
+1. District-wise (2 models),Badulla,Ridge,88,22,0.3715,0.4874,True,{'alpha': 10.0}
+1. District-wise (2 models),Badulla,Gradient Boosting,88,22,0.4043,0.4874,True,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+1. District-wise (2 models),Badulla,Random Forest,88,22,0.4153,0.4874,True,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200}"
+1. District-wise (2 models),Nuwara Eliya,Random Forest,88,22,0.4419,0.5143,True,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200}"
+1. District-wise (2 models),Nuwara Eliya,Gradient Boosting,88,22,0.4664,0.5143,True,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+1. District-wise (2 models),Nuwara Eliya,Ridge,88,22,0.4932,0.5143,True,{'alpha': 1.0}
+2. Vegetable-wise (4 models),Cabbage,Random Forest,44,22,0.5272,0.5304,True,"{'max_depth': 3, 'max_features': 'sqrt', 'min_samples_leaf': 4, 'n_estimators': 200}"
+2. Vegetable-wise (4 models),Cabbage,Gradient Boosting,44,22,0.8575,0.5304,False,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+2. Vegetable-wise (4 models),Cabbage,Ridge,44,22,2.5629,0.5304,False,{'alpha': 10.0}
+2. Vegetable-wise (4 models),Carrot,Gradient Boosting,44,22,0.2742,0.341,True,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+2. Vegetable-wise (4 models),Carrot,Random Forest,44,22,0.3018,0.341,True,"{'max_depth': None, 'max_features': 'sqrt', 'min_samples_leaf': 2, 'n_estimators': 200}"
+2. Vegetable-wise (4 models),Carrot,Ridge,44,22,0.3943,0.341,False,{'alpha': 10.0}
+2. Vegetable-wise (4 models),Knolkhol,Gradient Boosting,44,22,0.2281,0.2476,True,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+2. Vegetable-wise (4 models),Knolkhol,Ridge,44,22,0.2322,0.2476,True,{'alpha': 10.0}
+2. Vegetable-wise (4 models),Knolkhol,Random Forest,44,22,0.2365,0.2476,True,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200}"
+2. Vegetable-wise (4 models),Leeks,Random Forest,44,22,0.6045,0.7304,True,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200}"
+2. Vegetable-wise (4 models),Leeks,Ridge,44,22,0.61,0.7304,True,{'alpha': 10.0}
+2. Vegetable-wise (4 models),Leeks,Gradient Boosting,44,22,0.6473,0.7304,True,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+3. District × Vegetable (8 models),Cabbage × Badulla,Random Forest,22,22,0.5598,0.5143,False,"{'max_depth': 3, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200}"
+3. District × Vegetable (8 models),Cabbage × Badulla,Gradient Boosting,22,22,0.6437,0.5143,False,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+3. District × Vegetable (8 models),Cabbage × Badulla,Ridge,22,22,0.8862,0.5143,False,{'alpha': 1.0}
+3. District × Vegetable (8 models),Cabbage × Nuwara Eliya,Random Forest,22,22,0.5382,0.546,True,"{'max_depth': 3, 'max_features': 'sqrt', 'min_samples_leaf': 2, 'n_estimators': 200}"
+3. District × Vegetable (8 models),Cabbage × Nuwara Eliya,Gradient Boosting,22,22,0.6005,0.546,False,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+3. District × Vegetable (8 models),Cabbage × Nuwara Eliya,Ridge,22,22,2.5608,0.546,False,{'alpha': 10.0}
+3. District × Vegetable (8 models),Carrot × Badulla,Ridge,22,22,0.2659,0.3739,True,{'alpha': 2.5}
+3. District × Vegetable (8 models),Carrot × Badulla,Random Forest,22,22,0.32,0.3739,True,"{'max_depth': 3, 'max_features': 1.0, 'min_samples_leaf': 2, 'n_estimators': 200}"
+3. District × Vegetable (8 models),Carrot × Badulla,Gradient Boosting,22,22,0.3273,0.3739,True,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+3. District × Vegetable (8 models),Carrot × Nuwara Eliya,Random Forest,22,22,0.2993,0.3016,True,"{'max_depth': 3, 'max_features': 1.0, 'min_samples_leaf': 4, 'n_estimators': 200}"
+3. District × Vegetable (8 models),Carrot × Nuwara Eliya,Gradient Boosting,22,22,0.3256,0.3016,False,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+3. District × Vegetable (8 models),Carrot × Nuwara Eliya,Ridge,22,22,0.4089,0.3016,False,{'alpha': 10.0}
+3. District × Vegetable (8 models),Knolkhol × Badulla,Random Forest,22,22,0.2931,0.2923,False,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 2, 'n_estimators': 200}"
+3. District × Vegetable (8 models),Knolkhol × Badulla,Gradient Boosting,22,22,0.3122,0.2923,False,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+3. District × Vegetable (8 models),Knolkhol × Badulla,Ridge,22,22,0.3641,0.2923,False,{'alpha': 10.0}
+3. District × Vegetable (8 models),Knolkhol × Nuwara Eliya,Ridge,22,22,0.1481,0.1903,True,{'alpha': 2.5}
+3. District × Vegetable (8 models),Knolkhol × Nuwara Eliya,Random Forest,22,22,0.1738,0.1903,True,"{'max_depth': 3, 'max_features': 1.0, 'min_samples_leaf': 2, 'n_estimators': 200}"
+3. District × Vegetable (8 models),Knolkhol × Nuwara Eliya,Gradient Boosting,22,22,0.1975,0.1903,False,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+3. District × Vegetable (8 models),Leeks × Badulla,Gradient Boosting,22,22,0.5338,0.6664,True,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"
+3. District × Vegetable (8 models),Leeks × Badulla,Ridge,22,22,0.5378,0.6664,True,{'alpha': 10.0}
+3. District × Vegetable (8 models),Leeks × Badulla,Random Forest,22,22,0.5465,0.6664,True,"{'max_depth': None, 'max_features': 1.0, 'min_samples_leaf': 2, 'n_estimators': 200}"
+3. District × Vegetable (8 models),Leeks × Nuwara Eliya,Random Forest,22,22,0.6808,0.7876,True,"{'max_depth': 3, 'max_features': 'sqrt', 'min_samples_leaf': 2, 'n_estimators': 200}"
+3. District × Vegetable (8 models),Leeks × Nuwara Eliya,Ridge,22,22,0.7451,0.7876,True,{'alpha': 10.0}
+3. District × Vegetable (8 models),Leeks × Nuwara Eliya,Gradient Boosting,22,22,0.7466,0.7876,True,"{'learning_rate': 0.05, 'max_depth': 2, 'min_samples_leaf': 2, 'n_estimators': 80}"

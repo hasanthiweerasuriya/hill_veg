@@ -1,0 +1,289 @@
+district,year,month,month_num,rain_raw,rain_mm,imputed,outlier_flag
+Badulla,2013,January,1,410.2,410.2,0,0
+Badulla,2013,February,2,158.7,158.7,0,0
+Badulla,2013,March,3,98.7,98.7,0,0
+Badulla,2013,April,4,243.2,243.2,0,0
+Badulla,2013,May,5,100.4,100.4,0,0
+Badulla,2013,June,6,42.2,42.2,0,0
+Badulla,2013,July,7,59.9,59.9,0,0
+Badulla,2013,August,8,70.1,70.1,0,0
+Badulla,2013,September,9,77.2,77.2,0,0
+Badulla,2013,October,10,171.1,171.1,0,0
+Badulla,2013,November,11,201.1,201.1,0,0
+Badulla,2013,December,12,232.3,232.3,0,0
+Badulla,2014,January,1,72.9,72.9,0,0
+Badulla,2014,February,2,39.9,39.9,0,0
+Badulla,2014,March,3,65.3,65.3,0,0
+Badulla,2014,April,4,118.9,118.9,0,0
+Badulla,2014,May,5,212.8,212.8,0,0
+Badulla,2014,June,6,2.7,2.7,0,0
+Badulla,2014,July,7,15.9,15.9,0,0
+Badulla,2014,August,8,65.2,65.2,0,0
+Badulla,2014,September,9,131.6,131.6,0,0
+Badulla,2014,October,10,491.3,491.3,0,0
+Badulla,2014,November,11,278.4,278.4,0,0
+Badulla,2014,December,12,669.5,669.5,0,0
+Badulla,2015,January,1,24.7,24.7,0,0
+Badulla,2015,February,2,248.7,248.7,0,0
+Badulla,2015,March,3,114.4,114.4,0,0
+Badulla,2015,April,4,406.4,406.4,0,0
+Badulla,2015,May,5,97.8,97.8,0,0
+Badulla,2015,June,6,188.8,188.8,0,0
+Badulla,2015,July,7,37.8,37.8,0,0
+Badulla,2015,August,8,25.8,25.8,0,0
+Badulla,2015,September,9,200.6,200.6,0,0
+Badulla,2015,October,10,390.0,390.0,0,0
+Badulla,2015,November,11,426.2,426.2,0,0
+Badulla,2015,December,12,272.5,272.5,0,0
+Badulla,2016,January,1,64.9,64.9,0,0
+Badulla,2016,February,2,80.9,80.9,0,0
+Badulla,2016,March,3,47.0,47.0,0,0
+Badulla,2016,April,4,35.7,35.7,0,0
+Badulla,2016,May,5,276.7,276.7,0,0
+Badulla,2016,June,6,5.2,5.2,0,0
+Badulla,2016,July,7,162.6,162.6,0,0
+Badulla,2016,August,8,51.3,51.3,0,0
+Badulla,2016,September,9,0.5,0.5,0,0
+Badulla,2016,October,10,68.2,68.2,0,0
+Badulla,2016,November,11,137.1,137.1,0,0
+Badulla,2016,December,12,104.6,104.6,0,0
+Badulla,2017,January,1,177.3,177.3,0,0
+Badulla,2017,February,2,122.3,122.3,0,0
+Badulla,2017,March,3,282.9,282.9,0,0
+Badulla,2017,April,4,59.5,59.5,0,0
+Badulla,2017,May,5,95.0,95.0,0,0
+Badulla,2017,June,6,64.1,64.1,0,0
+Badulla,2017,July,7,28.2,28.2,0,0
+Badulla,2017,August,8,88.9,88.9,0,0
+Badulla,2017,September,9,133.3,133.3,0,0
+Badulla,2017,October,10,262.4,262.4,0,0
+Badulla,2017,November,11,264.5,264.5,0,0
+Badulla,2017,December,12,346.1,346.1,0,0
+Badulla,2018,January,1,85.5,85.5,0,0
+Badulla,2018,February,2,72.3,72.3,0,0
+Badulla,2018,March,3,122.3,122.3,0,0
+Badulla,2018,April,4,250.4,250.4,0,0
+Badulla,2018,May,5,309.4,309.4,0,0
+Badulla,2018,June,6,17.0,17.0,0,0
+Badulla,2018,July,7,74.2,74.2,0,0
+Badulla,2018,August,8,20.4,20.4,0,0
+Badulla,2018,September,9,137.4,137.4,0,0
+Badulla,2018,October,10,401.8,401.8,0,0
+Badulla,2018,November,11,238.2,238.2,0,0
+Badulla,2018,December,12,99.0,99.0,0,0
+Badulla,2019,January,1,64.2,64.2,0,0
+Badulla,2019,February,2,166.5,166.5,0,0
+Badulla,2019,March,3,10.1,10.1,0,0
+Badulla,2019,April,4,42.3,42.3,0,0
+Badulla,2019,May,5,90.0,90.0,0,0
+Badulla,2019,June,6,29.3,29.3,0,0
+Badulla,2019,July,7,111.6,111.6,0,0
+Badulla,2019,August,8,53.4,53.4,0,0
+Badulla,2019,September,9,219.5,219.5,0,0
+Badulla,2019,October,10,362.0,362.0,0,0
+Badulla,2019,November,11,268.2,268.2,0,0
+Badulla,2019,December,12,372.8,372.8,0,0
+Badulla,2020,January,1,68.8,68.8,0,0
+Badulla,2020,February,2,45.5,45.5,0,0
+Badulla,2020,March,3,11.7,11.7,0,0
+Badulla,2020,April,4,93.1,93.1,0,0
+Badulla,2020,May,5,198.5,198.5,0,0
+Badulla,2020,June,6,144.0,144.0,0,0
+Badulla,2020,July,7,99.5,99.5,0,0
+Badulla,2020,August,8,159.0,159.0,0,0
+Badulla,2020,September,9,129.4,129.4,0,0
+Badulla,2020,October,10,41.4,41.4,0,0
+Badulla,2020,November,11,289.3,289.3,0,0
+Badulla,2020,December,12,187.4,187.4,0,0
+Badulla,2021,January,1,112.6,112.6,0,0
+Badulla,2021,February,2,67.6,67.6,0,0
+Badulla,2021,March,3,162.4,162.4,0,0
+Badulla,2021,April,4,136.5,136.5,0,0
+Badulla,2021,May,5,224.0,224.0,0,0
+Badulla,2021,June,6,61.5,61.5,0,0
+Badulla,2021,July,7,70.9,70.9,0,0
+Badulla,2021,August,8,235.7,235.7,0,0
+Badulla,2021,September,9,104.8,104.8,0,0
+Badulla,2021,October,10,322.8,322.8,0,0
+Badulla,2021,November,11,251.6,251.6,0,0
+Badulla,2021,December,12,209.8,209.8,0,0
+Badulla,2022,January,1,99.0,99.0,0,0
+Badulla,2022,February,2,66.9,66.9,0,0
+Badulla,2022,March,3,104.5,104.5,0,0
+Badulla,2022,April,4,436.1,436.1,0,0
+Badulla,2022,May,5,62.0,62.0,0,0
+Badulla,2022,June,6,53.4,53.4,0,0
+Badulla,2022,July,7,145.3,145.3,0,0
+Badulla,2022,August,8,126.2,126.2,0,0
+Badulla,2022,September,9,76.9,76.9,0,0
+Badulla,2022,October,10,183.0,183.0,0,0
+Badulla,2022,November,11,291.5,291.5,0,0
+Badulla,2022,December,12,173.1,173.1,0,0
+Badulla,2023,January,1,92.8,92.8,0,0
+Badulla,2023,February,2,129.4,129.4,0,0
+Badulla,2023,March,3,71.7,71.7,0,0
+Badulla,2023,April,4,132.3,132.3,0,0
+Badulla,2023,May,5,213.3,213.3,0,0
+Badulla,2023,June,6,22.9,22.9,0,0
+Badulla,2023,July,7,17.8,17.8,0,0
+Badulla,2023,August,8,125.3,125.3,0,0
+Badulla,2023,September,9,165.9,165.9,0,0
+Badulla,2023,October,10,370.3,370.3,0,0
+Badulla,2023,November,11,359.6,359.6,0,0
+Badulla,2023,December,12,451.7,451.7,0,0
+Badulla,2024,January,1,380.99,380.99,0,0
+Badulla,2024,February,2,35.4,35.4,0,0
+Badulla,2024,March,3,46.14,46.14,0,0
+Badulla,2024,April,4,120.36,120.36,0,0
+Badulla,2024,May,5,197.2,197.2,0,0
+Badulla,2024,June,6,45.56,45.56,0,0
+Badulla,2024,July,7,46.27,46.27,0,0
+Badulla,2024,August,8,120.15,120.15,0,0
+Badulla,2024,September,9,81.53,81.53,0,0
+Badulla,2024,October,10,342.56,342.56,0,0
+Badulla,2024,November,11,467.22,467.22,0,0
+Badulla,2024,December,12,228.16,228.16,0,0
+Nuwara Eliya,2013,January,1,203.2,203.2,0,0
+Nuwara Eliya,2013,February,2,146.9,146.9,0,0
+Nuwara Eliya,2013,March,3,133.6,133.6,0,0
+Nuwara Eliya,2013,April,4,128.7,128.7,0,0
+Nuwara Eliya,2013,May,5,172.6,172.6,0,0
+Nuwara Eliya,2013,June,6,452.1,452.1,0,0
+Nuwara Eliya,2013,July,7,159.3,159.3,0,0
+Nuwara Eliya,2013,August,8,175.0,175.0,0,0
+Nuwara Eliya,2013,September,9,181.2,181.2,0,0
+Nuwara Eliya,2013,October,10,176.6,176.6,0,0
+Nuwara Eliya,2013,November,11,161.9,161.9,0,0
+Nuwara Eliya,2013,December,12,66.7,66.7,0,0
+Nuwara Eliya,2014,January,1,48.4,48.4,0,0
+Nuwara Eliya,2014,February,2,8.1,8.1,0,0
+Nuwara Eliya,2014,March,3,46.6,46.6,0,0
+Nuwara Eliya,2014,April,4,145.4,145.4,0,0
+Nuwara Eliya,2014,May,5,151.1,151.1,0,0
+Nuwara Eliya,2014,June,6,173.3,173.3,0,0
+Nuwara Eliya,2014,July,7,79.8,79.8,0,0
+Nuwara Eliya,2014,August,8,121.8,121.8,0,0
+Nuwara Eliya,2014,September,9,187.4,187.4,0,0
+Nuwara Eliya,2014,October,10,260.0,260.0,0,0
+Nuwara Eliya,2014,November,11,197.4,197.4,0,0
+Nuwara Eliya,2014,December,12,438.4,438.4,0,0
+Nuwara Eliya,2015,January,1,1.9,1.9,0,0
+Nuwara Eliya,2015,February,2,248.1,248.1,0,0
+Nuwara Eliya,2015,March,3,42.7,42.7,0,0
+Nuwara Eliya,2015,April,4,123.9,123.9,0,0
+Nuwara Eliya,2015,May,5,203.9,203.9,0,0
+Nuwara Eliya,2015,June,6,130.0,130.0,0,0
+Nuwara Eliya,2015,July,7,96.9,96.9,0,0
+Nuwara Eliya,2015,August,8,75.3,75.3,0,0
+Nuwara Eliya,2015,September,9,234.5,234.5,0,0
+Nuwara Eliya,2015,October,10,318.4,318.4,0,0
+Nuwara Eliya,2015,November,11,280.2,280.2,0,0
+Nuwara Eliya,2015,December,12,265.4,265.4,0,0
+Nuwara Eliya,2016,January,1,34.8,34.8,0,0
+Nuwara Eliya,2016,February,2,67.9,67.9,0,0
+Nuwara Eliya,2016,March,3,67.8,67.8,0,0
+Nuwara Eliya,2016,April,4,56.3,56.3,0,0
+Nuwara Eliya,2016,May,5,385.8,385.8,0,0
+Nuwara Eliya,2016,June,6,84.1,84.1,0,0
+Nuwara Eliya,2016,July,7,117.5,117.5,0,0
+Nuwara Eliya,2016,August,8,55.2,55.2,0,0
+Nuwara Eliya,2016,September,9,35.2,35.2,0,0
+Nuwara Eliya,2016,October,10,69.7,69.7,0,0
+Nuwara Eliya,2016,November,11,111.2,111.2,0,0
+Nuwara Eliya,2016,December,12,52.7,52.7,0,0
+Nuwara Eliya,2017,January,1,143.6,143.6,0,0
+Nuwara Eliya,2017,February,2,81.9,81.9,0,0
+Nuwara Eliya,2017,March,3,204.3,204.3,0,0
+Nuwara Eliya,2017,April,4,71.5,71.5,0,0
+Nuwara Eliya,2017,May,5,167.7,167.7,0,0
+Nuwara Eliya,2017,June,6,56.4,56.4,0,0
+Nuwara Eliya,2017,July,7,39.2,39.2,0,0
+Nuwara Eliya,2017,August,8,127.8,127.8,0,0
+Nuwara Eliya,2017,September,9,161.8,161.8,0,0
+Nuwara Eliya,2017,October,10,207.5,207.5,0,0
+Nuwara Eliya,2017,November,11,289.6,289.6,0,0
+Nuwara Eliya,2017,December,12,156.3,156.3,0,0
+Nuwara Eliya,2018,January,1,95.4,95.4,0,0
+Nuwara Eliya,2018,February,2,57.2,57.2,0,0
+Nuwara Eliya,2018,March,3,79.1,79.1,0,0
+Nuwara Eliya,2018,April,4,216.1,216.1,0,0
+Nuwara Eliya,2018,May,5,363.1,363.1,0,0
+Nuwara Eliya,2018,June,6,125.5,125.5,0,0
+Nuwara Eliya,2018,July,7,171.5,171.5,0,0
+Nuwara Eliya,2018,August,8,264.9,264.9,0,0
+Nuwara Eliya,2018,September,9,157.3,157.3,0,0
+Nuwara Eliya,2018,October,10,402.7,402.7,0,0
+Nuwara Eliya,2018,November,11,179.2,179.2,0,0
+Nuwara Eliya,2018,December,12,61.1,61.1,0,0
+Nuwara Eliya,2019,January,1,55.0,55.0,0,0
+Nuwara Eliya,2019,February,2,50.1,50.1,0,0
+Nuwara Eliya,2019,March,3,9.4,9.4,0,0
+Nuwara Eliya,2019,April,4,112.9,112.9,0,0
+Nuwara Eliya,2019,May,5,63.9,63.9,0,0
+Nuwara Eliya,2019,June,6,91.1,91.1,0,0
+Nuwara Eliya,2019,July,7,224.9,224.9,0,0
+Nuwara Eliya,2019,August,8,188.2,188.2,0,0
+Nuwara Eliya,2019,September,9,225.2,225.2,0,0
+Nuwara Eliya,2019,October,10,348.2,348.2,0,0
+Nuwara Eliya,2019,November,11,343.8,343.8,0,0
+Nuwara Eliya,2019,December,12,241.8,241.8,0,0
+Nuwara Eliya,2020,January,1,34.0,34.0,0,0
+Nuwara Eliya,2020,February,2,39.6,39.6,0,0
+Nuwara Eliya,2020,March,3,13.3,13.3,0,0
+Nuwara Eliya,2020,April,4,72.8,72.8,0,0
+Nuwara Eliya,2020,May,5,287.8,287.8,0,0
+Nuwara Eliya,2020,June,6,103.5,103.5,0,0
+Nuwara Eliya,2020,July,7,93.4,93.4,0,0
+Nuwara Eliya,2020,August,8,308.7,308.7,0,0
+Nuwara Eliya,2020,September,9,191.6,191.6,0,0
+Nuwara Eliya,2020,October,10,107.5,107.5,0,0
+Nuwara Eliya,2020,November,11,110.6,110.6,0,0
+Nuwara Eliya,2020,December,12,203.2,203.2,0,0
+Nuwara Eliya,2021,January,1,91.4,91.4,0,0
+Nuwara Eliya,2021,February,2,59.2,59.2,0,0
+Nuwara Eliya,2021,March,3,108.7,108.7,0,0
+Nuwara Eliya,2021,April,4,107.2,107.2,0,0
+Nuwara Eliya,2021,May,5,273.2,273.2,0,0
+Nuwara Eliya,2021,June,6,111.3,111.3,0,0
+Nuwara Eliya,2021,July,7,199.6,199.6,0,0
+Nuwara Eliya,2021,August,8,119.2,119.2,0,0
+Nuwara Eliya,2021,September,9,158.5,158.5,0,0
+Nuwara Eliya,2021,October,10,387.5,387.5,0,0
+Nuwara Eliya,2021,November,11,241.4,241.4,0,0
+Nuwara Eliya,2021,December,12,78.6,78.6,0,0
+Nuwara Eliya,2022,January,1,36.8,36.8,0,0
+Nuwara Eliya,2022,February,2,35.9,35.9,0,0
+Nuwara Eliya,2022,March,3,47.3,47.3,0,0
+Nuwara Eliya,2022,April,4,242.7,242.7,0,0
+Nuwara Eliya,2022,May,5,243.2,243.2,0,0
+Nuwara Eliya,2022,June,6,47.3,47.3,0,0
+Nuwara Eliya,2022,July,7,193.8,193.8,0,0
+Nuwara Eliya,2022,August,8,293.4,293.4,0,0
+Nuwara Eliya,2022,September,9,71.0,71.0,0,0
+Nuwara Eliya,2022,October,10,385.3,385.3,0,0
+Nuwara Eliya,2022,November,11,89.6,89.6,0,0
+Nuwara Eliya,2022,December,12,141.4,141.4,0,0
+Nuwara Eliya,2023,January,1,60.5,60.5,0,0
+Nuwara Eliya,2023,February,2,57.8,57.8,0,0
+Nuwara Eliya,2023,March,3,70.6,70.6,0,0
+Nuwara Eliya,2023,April,4,112.3,112.3,0,0
+Nuwara Eliya,2023,May,5,121.0,121.0,0,0
+Nuwara Eliya,2023,June,6,57.9,57.9,0,0
+Nuwara Eliya,2023,July,7,167.7,167.7,0,0
+Nuwara Eliya,2023,August,8,58.7,58.7,0,0
+Nuwara Eliya,2023,September,9,242.7,242.7,0,0
+Nuwara Eliya,2023,October,10,377.4,377.4,0,0
+Nuwara Eliya,2023,November,11,453.3,453.3,0,0
+Nuwara Eliya,2023,December,12,377.0,377.0,0,0
+Nuwara Eliya,2024,January,1,242.88,242.88,0,0
+Nuwara Eliya,2024,February,2,30.79,30.79,0,0
+Nuwara Eliya,2024,March,3,44.72,44.72,0,0
+Nuwara Eliya,2024,April,4,166.67,166.67,0,0
+Nuwara Eliya,2024,May,5,239.55,239.55,0,0
+Nuwara Eliya,2024,June,6,113.47,113.47,0,0
+Nuwara Eliya,2024,July,7,95.12,95.12,0,0
+Nuwara Eliya,2024,August,8,209.33,209.33,0,0
+Nuwara Eliya,2024,September,9,124.17,124.17,0,0
+Nuwara Eliya,2024,October,10,372.26,372.26,0,0
+Nuwara Eliya,2024,November,11,437.67,437.67,0,0
+Nuwara Eliya,2024,December,12,200.76,200.76,0,0

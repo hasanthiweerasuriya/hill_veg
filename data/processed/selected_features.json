@@ -1,0 +1,25 @@
+{
+  "production": [
+    "log_ext",
+    "log_prod_lag1",
+    "log_prod_lag2",
+    "rainfall_mm",
+    "season_Yala",
+    "district_Nuwara Eliya",
+    "vegetable_Carrot",
+    "vegetable_Knolkhol",
+    "vegetable_Leeks"
+  ],
+  "price": [
+    "log_farm_lag1",
+    "log_farm_lag2",
+    "log_whole_lag1",
+    "rainfall_mm",
+    "log_prod",
+    "season_Yala",
+    "district_Nuwara Eliya",
+    "vegetable_Carrot",
+    "vegetable_Knolkhol",
+    "vegetable_Leeks"
+  ]
+}

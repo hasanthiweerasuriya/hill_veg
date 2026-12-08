@@ -1,0 +1,769 @@
+Target,District,Vegetable,Approach,Model,Period,Actual,Predicted
+Production,Badulla,Cabbage,Baseline,Seasonal Naive,4044,7343.0,9588.9
+Production,Badulla,Cabbage,Baseline,Seasonal Naive,4045,14477.5,15419.2
+Production,Badulla,Cabbage,Baseline,Seasonal Naive,4046,5540.2,7343.0
+Production,Badulla,Cabbage,Baseline,Seasonal Naive,4047,10155.7,14477.5
+Production,Badulla,Cabbage,Baseline,Seasonal Naive,4048,5646.4,5540.2
+Production,Badulla,Cabbage,Baseline,Seasonal Naive,4049,7877.2,10155.7
+Production,Badulla,Cabbage,Baseline,Naive,4044,7343.0,15419.2
+Production,Badulla,Cabbage,Baseline,Naive,4045,14477.5,7343.0
+Production,Badulla,Cabbage,Baseline,Naive,4046,5540.2,14477.5
+Production,Badulla,Cabbage,Baseline,Naive,4047,10155.7,5540.2
+Production,Badulla,Cabbage,Baseline,Naive,4048,5646.4,10155.7
+Production,Badulla,Cabbage,Baseline,Naive,4049,7877.2,5646.4
+Production,Badulla,Cabbage,Local,Ridge,4044,7343.0,11888.345213917402
+Production,Badulla,Cabbage,Local,Ridge,4045,14477.5,14568.271282994274
+Production,Badulla,Cabbage,Local,Ridge,4046,5540.2,6372.869687448923
+Production,Badulla,Cabbage,Local,Ridge,4047,10155.7,14858.113243416148
+Production,Badulla,Cabbage,Local,Ridge,4048,5646.4,7330.613300281915
+Production,Badulla,Cabbage,Local,Ridge,4049,7877.2,6921.938070825513
+Production,Badulla,Cabbage,Local,Random Forest,4044,7343.0,13275.427538095239
+Production,Badulla,Cabbage,Local,Random Forest,4045,14477.5,16593.350968253973
+Production,Badulla,Cabbage,Local,Random Forest,4046,5540.2,13107.339395238092
+Production,Badulla,Cabbage,Local,Random Forest,4047,10155.7,14814.932742857154
+Production,Badulla,Cabbage,Local,Random Forest,4048,5646.4,10174.750203174608
+Production,Badulla,Cabbage,Local,Random Forest,4049,7877.2,9654.08032777778
+Production,Badulla,Cabbage,Local,XGBoost,4044,7343.0,16029.9033203125
+Production,Badulla,Cabbage,Local,XGBoost,4045,14477.5,16899.181640625
+Production,Badulla,Cabbage,Local,XGBoost,4046,5540.2,14855.4345703125
+Production,Badulla,Cabbage,Local,XGBoost,4047,10155.7,14400.7646484375
+Production,Badulla,Cabbage,Local,XGBoost,4048,5646.4,9388.048828125
+Production,Badulla,Cabbage,Local,XGBoost,4049,7877.2,9142.384765625
+Production,Badulla,Cabbage,Global,Ridge,4044,7343.0,12936.506887290354
+Production,Badulla,Cabbage,Global,Ridge,4045,14477.5,16401.59959073465
+Production,Badulla,Cabbage,Global,Ridge,4046,5540.2,9841.060662274871
+Production,Badulla,Cabbage,Global,Ridge,4047,10155.7,12271.846115160868
+Production,Badulla,Cabbage,Global,Ridge,4048,5646.4,7659.21029652806
+Production,Badulla,Cabbage,Global,Ridge,4049,7877.2,6886.969241591142
+Production,Badulla,Cabbage,Global,Random Forest,4044,7343.0,10748.925779882598
+Production,Badulla,Cabbage,Global,Random Forest,4045,14477.5,15888.35509155718
+Production,Badulla,Cabbage,Global,Random Forest,4046,5540.2,9166.973039606635
+Production,Badulla,Cabbage,Global,Random Forest,4047,10155.7,13818.865590261365
+Production,Badulla,Cabbage,Global,Random Forest,4048,5646.4,7628.944337370397
+Production,Badulla,Cabbage,Global,Random Forest,4049,7877.2,8922.193314121763
+Production,Badulla,Cabbage,Global,XGBoost,4044,7343.0,11094.9638671875
+Production,Badulla,Cabbage,Global,XGBoost,4045,14477.5,14185.3349609375
+Production,Badulla,Cabbage,Global,XGBoost,4046,5540.2,7755.47265625
+Production,Badulla,Cabbage,Global,XGBoost,4047,10155.7,12672.35546875
+Production,Badulla,Cabbage,Global,XGBoost,4048,5646.4,7608.1044921875
+Production,Badulla,Cabbage,Global,XGBoost,4049,7877.2,6608.79296875
+Production,Badulla,Carrot,Baseline,Seasonal Naive,4044,6573.1,7707.1
+Production,Badulla,Carrot,Baseline,Seasonal Naive,4045,5490.7,18266.6
+Production,Badulla,Carrot,Baseline,Seasonal Naive,4046,3958.3,6573.1
+Production,Badulla,Carrot,Baseline,Seasonal Naive,4047,9269.6,5490.7
+Production,Badulla,Carrot,Baseline,Seasonal Naive,4048,3998.3,3958.3
+Production,Badulla,Carrot,Baseline,Seasonal Naive,4049,9027.3,9269.6
+Production,Badulla,Carrot,Baseline,Naive,4044,6573.1,18266.6
+Production,Badulla,Carrot,Baseline,Naive,4045,5490.7,6573.1
+Production,Badulla,Carrot,Baseline,Naive,4046,3958.3,5490.7
+Production,Badulla,Carrot,Baseline,Naive,4047,9269.6,3958.3
+Production,Badulla,Carrot,Baseline,Naive,4048,3998.3,9269.6
+Production,Badulla,Carrot,Baseline,Naive,4049,9027.3,3998.3
+Production,Badulla,Carrot,Local,Ridge,4044,6573.1,8853.893721470718
+Production,Badulla,Carrot,Local,Ridge,4045,5490.7,11636.447692801243
+Production,Badulla,Carrot,Local,Ridge,4046,3958.3,6174.8464930407545
+Production,Badulla,Carrot,Local,Ridge,4047,9269.6,5268.680955874692
+Production,Badulla,Carrot,Local,Ridge,4048,3998.3,0.0
+Production,Badulla,Carrot,Local,Ridge,4049,9027.3,2804.8528025627893
+Production,Badulla,Carrot,Local,Random Forest,4044,6573.1,9404.505411640213
+Production,Badulla,Carrot,Local,Random Forest,4045,5490.7,11980.241439682544
+Production,Badulla,Carrot,Local,Random Forest,4046,3958.3,7157.862211111112
+Production,Badulla,Carrot,Local,Random Forest,4047,9269.6,5798.794563492064
+Production,Badulla,Carrot,Local,Random Forest,4048,3998.3,7502.594597907651
+Production,Badulla,Carrot,Local,Random Forest,4049,9027.3,7023.357543650797
+Production,Badulla,Carrot,Local,XGBoost,4044,6573.1,12969.6865234375
+Production,Badulla,Carrot,Local,XGBoost,4045,5490.7,14941.6806640625
+Production,Badulla,Carrot,Local,XGBoost,4046,3958.3,4354.04833984375
+Production,Badulla,Carrot,Local,XGBoost,4047,9269.6,5051.68212890625
+Production,Badulla,Carrot,Local,XGBoost,4048,3998.3,5917.3896484375
+Production,Badulla,Carrot,Local,XGBoost,4049,9027.3,5902.7333984375
+Production,Badulla,Carrot,Global,Ridge,4044,6573.1,13085.359308287821
+Production,Badulla,Carrot,Global,Ridge,4045,5490.7,16938.278888300265
+Production,Badulla,Carrot,Global,Ridge,4046,3958.3,6794.9563580197155
+Production,Badulla,Carrot,Global,Ridge,4047,9269.6,5825.983523157775
+Production,Badulla,Carrot,Global,Ridge,4048,3998.3,4655.758595345424
+Production,Badulla,Carrot,Global,Ridge,4049,9027.3,3990.053506885899
+Production,Badulla,Carrot,Global,Random Forest,4044,6573.1,11872.200254411648
+Production,Badulla,Carrot,Global,Random Forest,4045,5490.7,20507.530865239813
+Production,Badulla,Carrot,Global,Random Forest,4046,3958.3,6587.583840827371
+Production,Badulla,Carrot,Global,Random Forest,4047,9269.6,4864.812095009206
+Production,Badulla,Carrot,Global,Random Forest,4048,3998.3,7608.233153722513
+Production,Badulla,Carrot,Global,Random Forest,4049,9027.3,8256.79269080004
+Production,Badulla,Carrot,Global,XGBoost,4044,6573.1,10877.5517578125
+Production,Badulla,Carrot,Global,XGBoost,4045,5490.7,16802.84765625
+Production,Badulla,Carrot,Global,XGBoost,4046,3958.3,2457.108154296875
+Production,Badulla,Carrot,Global,XGBoost,4047,9269.6,2988.155029296875
+Production,Badulla,Carrot,Global,XGBoost,4048,3998.3,5164.10205078125
+Production,Badulla,Carrot,Global,XGBoost,4049,9027.3,6263.5400390625
+Production,Badulla,Knolkhol,Baseline,Seasonal Naive,4044,1716.9,1280.8
+Production,Badulla,Knolkhol,Baseline,Seasonal Naive,4045,2000.7,1665.4
+Production,Badulla,Knolkhol,Baseline,Seasonal Naive,4046,1181.6,1716.9
+Production,Badulla,Knolkhol,Baseline,Seasonal Naive,4047,2105.7,2000.7
+Production,Badulla,Knolkhol,Baseline,Seasonal Naive,4048,1195.6,1181.6
+Production,Badulla,Knolkhol,Baseline,Seasonal Naive,4049,1710.0,2105.7
+Production,Badulla,Knolkhol,Baseline,Naive,4044,1716.9,1665.4
+Production,Badulla,Knolkhol,Baseline,Naive,4045,2000.7,1716.9
+Production,Badulla,Knolkhol,Baseline,Naive,4046,1181.6,2000.7
+Production,Badulla,Knolkhol,Baseline,Naive,4047,2105.7,1181.6
+Production,Badulla,Knolkhol,Baseline,Naive,4048,1195.6,2105.7
+Production,Badulla,Knolkhol,Baseline,Naive,4049,1710.0,1195.6
+Production,Badulla,Knolkhol,Local,Ridge,4044,1716.9,1511.1511361351536
+Production,Badulla,Knolkhol,Local,Ridge,4045,2000.7,2112.230080054424
+Production,Badulla,Knolkhol,Local,Ridge,4046,1181.6,1851.9903552927994
+Production,Badulla,Knolkhol,Local,Ridge,4047,2105.7,1677.5914083386626
+Production,Badulla,Knolkhol,Local,Ridge,4048,1195.6,1489.972948995847
+Production,Badulla,Knolkhol,Local,Ridge,4049,1710.0,1848.3315644562658
+Production,Badulla,Knolkhol,Local,Random Forest,4044,1716.9,1545.3274253968254
+Production,Badulla,Knolkhol,Local,Random Forest,4045,2000.7,2078.2863673160177
+Production,Badulla,Knolkhol,Local,Random Forest,4046,1181.6,1847.516410990861
+Production,Badulla,Knolkhol,Local,Random Forest,4047,2105.7,1881.058927513228
+Production,Badulla,Knolkhol,Local,Random Forest,4048,1195.6,1436.435204761905
+Production,Badulla,Knolkhol,Local,Random Forest,4049,1710.0,1921.7600246031739
+Production,Badulla,Knolkhol,Local,XGBoost,4044,1716.9,1575.2490234375
+Production,Badulla,Knolkhol,Local,XGBoost,4045,2000.7,2086.8271484375
+Production,Badulla,Knolkhol,Local,XGBoost,4046,1181.6,1683.905517578125
+Production,Badulla,Knolkhol,Local,XGBoost,4047,2105.7,1649.276611328125
+Production,Badulla,Knolkhol,Local,XGBoost,4048,1195.6,1407.17138671875
+Production,Badulla,Knolkhol,Local,XGBoost,4049,1710.0,2042.98193359375
+Production,Badulla,Knolkhol,Global,Ridge,4044,1716.9,1793.9340058913094
+Production,Badulla,Knolkhol,Global,Ridge,4045,2000.7,3387.730322009502
+Production,Badulla,Knolkhol,Global,Ridge,4046,1181.6,634.6275638532697
+Production,Badulla,Knolkhol,Global,Ridge,4047,2105.7,0.8648410073055857
+Production,Badulla,Knolkhol,Global,Ridge,4048,1195.6,63.36101595313994
+Production,Badulla,Knolkhol,Global,Ridge,4049,1710.0,0.0
+Production,Badulla,Knolkhol,Global,Random Forest,4044,1716.9,1664.1845400702337
+Production,Badulla,Knolkhol,Global,Random Forest,4045,2000.7,1900.2337363856775
+Production,Badulla,Knolkhol,Global,Random Forest,4046,1181.6,1981.546704230676
+Production,Badulla,Knolkhol,Global,Random Forest,4047,2105.7,2347.4959942507467
+Production,Badulla,Knolkhol,Global,Random Forest,4048,1195.6,1676.8378717904527
+Production,Badulla,Knolkhol,Global,Random Forest,4049,1710.0,2258.90473221264
+Production,Badulla,Knolkhol,Global,XGBoost,4044,1716.9,2158.3642578125
+Production,Badulla,Knolkhol,Global,XGBoost,4045,2000.7,1733.689453125
+Production,Badulla,Knolkhol,Global,XGBoost,4046,1181.6,1585.519775390625
+Production,Badulla,Knolkhol,Global,XGBoost,4047,2105.7,1920.5235595703125
+Production,Badulla,Knolkhol,Global,XGBoost,4048,1195.6,1987.263427734375
+Production,Badulla,Knolkhol,Global,XGBoost,4049,1710.0,1498.35791015625
+Production,Badulla,Leeks,Baseline,Seasonal Naive,4044,2574.2,2529.3
+Production,Badulla,Leeks,Baseline,Seasonal Naive,4045,4471.4,2254.5
+Production,Badulla,Leeks,Baseline,Seasonal Naive,4046,1426.2,2574.2
+Production,Badulla,Leeks,Baseline,Seasonal Naive,4047,4471.1,4471.4
+Production,Badulla,Leeks,Baseline,Seasonal Naive,4048,1435.8,1426.2
+Production,Badulla,Leeks,Baseline,Seasonal Naive,4049,4396.5,4471.1
+Production,Badulla,Leeks,Baseline,Naive,4044,2574.2,2254.5
+Production,Badulla,Leeks,Baseline,Naive,4045,4471.4,2574.2
+Production,Badulla,Leeks,Baseline,Naive,4046,1426.2,4471.4
+Production,Badulla,Leeks,Baseline,Naive,4047,4471.1,1426.2
+Production,Badulla,Leeks,Baseline,Naive,4048,1435.8,4471.1
+Production,Badulla,Leeks,Baseline,Naive,4049,4396.5,1435.8
+Production,Badulla,Leeks,Local,Ridge,4044,2574.2,2135.0822232215523
+Production,Badulla,Leeks,Local,Ridge,4045,4471.4,2636.3725949526693
+Production,Badulla,Leeks,Local,Ridge,4046,1426.2,2814.5207019622494
+Production,Badulla,Leeks,Local,Ridge,4047,4471.1,3572.986217325097
+Production,Badulla,Leeks,Local,Ridge,4048,1435.8,2288.293612597678
+Production,Badulla,Leeks,Local,Ridge,4049,4396.5,4225.123573246733
+Production,Badulla,Leeks,Local,Random Forest,4044,2574.2,2559.759881746032
+Production,Badulla,Leeks,Local,Random Forest,4045,4471.4,2914.079285714287
+Production,Badulla,Leeks,Local,Random Forest,4046,1426.2,3422.199531746033
+Production,Badulla,Leeks,Local,Random Forest,4047,4471.1,3172.4340253968253
+Production,Badulla,Leeks,Local,Random Forest,4048,1435.8,2913.78875
+Production,Badulla,Leeks,Local,Random Forest,4049,4396.5,3730.9738182539695
+Production,Badulla,Leeks,Local,XGBoost,4044,2574.2,2345.741943359375
+Production,Badulla,Leeks,Local,XGBoost,4045,4471.4,2695.7666015625
+Production,Badulla,Leeks,Local,XGBoost,4046,1426.2,3551.54736328125
+Production,Badulla,Leeks,Local,XGBoost,4047,4471.1,3137.261962890625
+Production,Badulla,Leeks,Local,XGBoost,4048,1435.8,3115.15869140625
+Production,Badulla,Leeks,Local,XGBoost,4049,4396.5,4150.373046875
+Production,Badulla,Leeks,Global,Ridge,4044,2574.2,3613.3603862668206
+Production,Badulla,Leeks,Global,Ridge,4045,4471.4,4553.218687888317
+Production,Badulla,Leeks,Global,Ridge,4046,1426.2,3180.0125211960694
+Production,Badulla,Leeks,Global,Ridge,4047,4471.1,2517.0892085760024
+Production,Badulla,Leeks,Global,Ridge,4048,1435.8,2001.0537029308343
+Production,Badulla,Leeks,Global,Ridge,4049,4396.5,2928.0833257472386
+Production,Badulla,Leeks,Global,Random Forest,4044,2574.2,2307.196687399936
+Production,Badulla,Leeks,Global,Random Forest,4045,4471.4,2193.442518519657
+Production,Badulla,Leeks,Global,Random Forest,4046,1426.2,2561.664843327871
+Production,Badulla,Leeks,Global,Random Forest,4047,4471.1,4481.841939534249
+Production,Badulla,Leeks,Global,Random Forest,4048,1435.8,1827.8812410182704
+Production,Badulla,Leeks,Global,Random Forest,4049,4396.5,5183.117421381916
+Production,Badulla,Leeks,Global,XGBoost,4044,2574.2,1102.83740234375
+Production,Badulla,Leeks,Global,XGBoost,4045,4471.4,1906.767822265625
+Production,Badulla,Leeks,Global,XGBoost,4046,1426.2,1325.3177490234375
+Production,Badulla,Leeks,Global,XGBoost,4047,4471.1,1809.4552001953125
+Production,Badulla,Leeks,Global,XGBoost,4048,1435.8,1808.130126953125
+Production,Badulla,Leeks,Global,XGBoost,4049,4396.5,3137.27734375
+Production,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4044,50758.4,44215.6
+Production,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4045,26934.8,32235.3
+Production,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4046,33473.5,50758.4
+Production,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4047,27313.8,26934.8
+Production,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4048,33703.1,33473.5
+Production,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4049,35264.6,27313.8
+Production,Nuwara Eliya,Cabbage,Baseline,Naive,4044,50758.4,32235.3
+Production,Nuwara Eliya,Cabbage,Baseline,Naive,4045,26934.8,50758.4
+Production,Nuwara Eliya,Cabbage,Baseline,Naive,4046,33473.5,26934.8
+Production,Nuwara Eliya,Cabbage,Baseline,Naive,4047,27313.8,33473.5
+Production,Nuwara Eliya,Cabbage,Baseline,Naive,4048,33703.1,27313.8
+Production,Nuwara Eliya,Cabbage,Baseline,Naive,4049,35264.6,33703.1
+Production,Nuwara Eliya,Cabbage,Local,Ridge,4044,50758.4,38087.026231607655
+Production,Nuwara Eliya,Cabbage,Local,Ridge,4045,26934.8,46231.68017800197
+Production,Nuwara Eliya,Cabbage,Local,Ridge,4046,33473.5,44611.5284687684
+Production,Nuwara Eliya,Cabbage,Local,Ridge,4047,27313.8,32608.761962198056
+Production,Nuwara Eliya,Cabbage,Local,Ridge,4048,33703.1,30882.75227580931
+Production,Nuwara Eliya,Cabbage,Local,Ridge,4049,35264.6,28330.920902740323
+Production,Nuwara Eliya,Cabbage,Local,Random Forest,4044,50758.4,35640.25399206349
+Production,Nuwara Eliya,Cabbage,Local,Random Forest,4045,26934.8,39074.806110052945
+Production,Nuwara Eliya,Cabbage,Local,Random Forest,4046,33473.5,40663.03853174604
+Production,Nuwara Eliya,Cabbage,Local,Random Forest,4047,27313.8,34911.063417460326
+Production,Nuwara Eliya,Cabbage,Local,Random Forest,4048,33703.1,35838.565706878304
+Production,Nuwara Eliya,Cabbage,Local,Random Forest,4049,35264.6,30088.322955868196
+Production,Nuwara Eliya,Cabbage,Local,XGBoost,4044,50758.4,34955.3984375
+Production,Nuwara Eliya,Cabbage,Local,XGBoost,4045,26934.8,39330.61328125
+Production,Nuwara Eliya,Cabbage,Local,XGBoost,4046,33473.5,46240.3046875
+Production,Nuwara Eliya,Cabbage,Local,XGBoost,4047,27313.8,30122.021484375
+Production,Nuwara Eliya,Cabbage,Local,XGBoost,4048,33703.1,32228.091796875
+Production,Nuwara Eliya,Cabbage,Local,XGBoost,4049,35264.6,28154.30078125
+Production,Nuwara Eliya,Cabbage,Global,Ridge,4044,50758.4,39299.51124366597
+Production,Nuwara Eliya,Cabbage,Global,Ridge,4045,26934.8,40432.663231429935
+Production,Nuwara Eliya,Cabbage,Global,Ridge,4046,33473.5,40951.00415794246
+Production,Nuwara Eliya,Cabbage,Global,Ridge,4047,27313.8,28859.35544147822
+Production,Nuwara Eliya,Cabbage,Global,Ridge,4048,33703.1,29798.38891357185
+Production,Nuwara Eliya,Cabbage,Global,Ridge,4049,35264.6,25744.096990975995
+Production,Nuwara Eliya,Cabbage,Global,Random Forest,4044,50758.4,36007.15621166122
+Production,Nuwara Eliya,Cabbage,Global,Random Forest,4045,26934.8,35632.0436153932
+Production,Nuwara Eliya,Cabbage,Global,Random Forest,4046,33473.5,37684.99696679141
+Production,Nuwara Eliya,Cabbage,Global,Random Forest,4047,27313.8,30260.83145450037
+Production,Nuwara Eliya,Cabbage,Global,Random Forest,4048,33703.1,30503.70362576403
+Production,Nuwara Eliya,Cabbage,Global,Random Forest,4049,35264.6,29864.424441128176
+Production,Nuwara Eliya,Cabbage,Global,XGBoost,4044,50758.4,37022.23828125
+Production,Nuwara Eliya,Cabbage,Global,XGBoost,4045,26934.8,34109.20703125
+Production,Nuwara Eliya,Cabbage,Global,XGBoost,4046,33473.5,39379.5
+Production,Nuwara Eliya,Cabbage,Global,XGBoost,4047,27313.8,30774.44140625
+Production,Nuwara Eliya,Cabbage,Global,XGBoost,4048,33703.1,28111.962890625
+Production,Nuwara Eliya,Cabbage,Global,XGBoost,4049,35264.6,28216.431640625
+Production,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4044,32633.8,35666.9
+Production,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4045,29906.7,38166.4
+Production,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4046,19937.8,32633.8
+Production,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4047,29487.7,29906.7
+Production,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4048,19038.7,19937.8
+Production,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4049,38844.8,29487.7
+Production,Nuwara Eliya,Carrot,Baseline,Naive,4044,32633.8,38166.4
+Production,Nuwara Eliya,Carrot,Baseline,Naive,4045,29906.7,32633.8
+Production,Nuwara Eliya,Carrot,Baseline,Naive,4046,19937.8,29906.7
+Production,Nuwara Eliya,Carrot,Baseline,Naive,4047,29487.7,19937.8
+Production,Nuwara Eliya,Carrot,Baseline,Naive,4048,19038.7,29487.7
+Production,Nuwara Eliya,Carrot,Baseline,Naive,4049,38844.8,19038.7
+Production,Nuwara Eliya,Carrot,Local,Ridge,4044,32633.8,37697.44695832454
+Production,Nuwara Eliya,Carrot,Local,Ridge,4045,29906.7,38881.57658385114
+Production,Nuwara Eliya,Carrot,Local,Ridge,4046,19937.8,31581.666931711145
+Production,Nuwara Eliya,Carrot,Local,Ridge,4047,29487.7,28433.475784549453
+Production,Nuwara Eliya,Carrot,Local,Ridge,4048,19038.7,20653.235518594163
+Production,Nuwara Eliya,Carrot,Local,Ridge,4049,38844.8,17701.672719684662
+Production,Nuwara Eliya,Carrot,Local,Random Forest,4044,32633.8,33097.23303571431
+Production,Nuwara Eliya,Carrot,Local,Random Forest,4045,29906.7,35337.65880476193
+Production,Nuwara Eliya,Carrot,Local,Random Forest,4046,19937.8,32154.805121957674
+Production,Nuwara Eliya,Carrot,Local,Random Forest,4047,29487.7,29143.725280952385
+Production,Nuwara Eliya,Carrot,Local,Random Forest,4048,19038.7,24578.049884126976
+Production,Nuwara Eliya,Carrot,Local,Random Forest,4049,38844.8,26561.82282433863
+Production,Nuwara Eliya,Carrot,Local,XGBoost,4044,32633.8,34130.5078125
+Production,Nuwara Eliya,Carrot,Local,XGBoost,4045,29906.7,35978.62890625
+Production,Nuwara Eliya,Carrot,Local,XGBoost,4046,19937.8,29994.17578125
+Production,Nuwara Eliya,Carrot,Local,XGBoost,4047,29487.7,25471.732421875
+Production,Nuwara Eliya,Carrot,Local,XGBoost,4048,19038.7,21897.853515625
+Production,Nuwara Eliya,Carrot,Local,XGBoost,4049,38844.8,24396.96484375
+Production,Nuwara Eliya,Carrot,Global,Ridge,4044,32633.8,36406.6043740385
+Production,Nuwara Eliya,Carrot,Global,Ridge,4045,29906.7,38074.3730236812
+Production,Nuwara Eliya,Carrot,Global,Ridge,4046,19937.8,30430.236225518434
+Production,Nuwara Eliya,Carrot,Global,Ridge,4047,29487.7,25519.927251244364
+Production,Nuwara Eliya,Carrot,Global,Ridge,4048,19038.7,20878.558021636807
+Production,Nuwara Eliya,Carrot,Global,Ridge,4049,38844.8,20756.34816567036
+Production,Nuwara Eliya,Carrot,Global,Random Forest,4044,32633.8,35358.05464766411
+Production,Nuwara Eliya,Carrot,Global,Random Forest,4045,29906.7,38152.50348415748
+Production,Nuwara Eliya,Carrot,Global,Random Forest,4046,19937.8,34872.5206106655
+Production,Nuwara Eliya,Carrot,Global,Random Forest,4047,29487.7,26852.14972804663
+Production,Nuwara Eliya,Carrot,Global,Random Forest,4048,19038.7,22871.19845756735
+Production,Nuwara Eliya,Carrot,Global,Random Forest,4049,38844.8,28387.700003524093
+Production,Nuwara Eliya,Carrot,Global,XGBoost,4044,32633.8,35036.5078125
+Production,Nuwara Eliya,Carrot,Global,XGBoost,4045,29906.7,36453.0546875
+Production,Nuwara Eliya,Carrot,Global,XGBoost,4046,19937.8,32013.666015625
+Production,Nuwara Eliya,Carrot,Global,XGBoost,4047,29487.7,23676.349609375
+Production,Nuwara Eliya,Carrot,Global,XGBoost,4048,19038.7,20533.185546875
+Production,Nuwara Eliya,Carrot,Global,XGBoost,4049,38844.8,24860.4609375
+Production,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4044,4671.9,4928.0
+Production,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4045,2363.2,2697.2
+Production,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4046,3542.8,4671.9
+Production,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4047,2707.5,2363.2
+Production,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4048,3450.8,3542.8
+Production,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4049,4241.0,2707.5
+Production,Nuwara Eliya,Knolkhol,Baseline,Naive,4044,4671.9,2697.2
+Production,Nuwara Eliya,Knolkhol,Baseline,Naive,4045,2363.2,4671.9
+Production,Nuwara Eliya,Knolkhol,Baseline,Naive,4046,3542.8,2363.2
+Production,Nuwara Eliya,Knolkhol,Baseline,Naive,4047,2707.5,3542.8
+Production,Nuwara Eliya,Knolkhol,Baseline,Naive,4048,3450.8,2707.5
+Production,Nuwara Eliya,Knolkhol,Baseline,Naive,4049,4241.0,3450.8
+Production,Nuwara Eliya,Knolkhol,Local,Ridge,4044,4671.9,4343.597022646237
+Production,Nuwara Eliya,Knolkhol,Local,Ridge,4045,2363.2,3649.056530842468
+Production,Nuwara Eliya,Knolkhol,Local,Ridge,4046,3542.8,3474.086790955577
+Production,Nuwara Eliya,Knolkhol,Local,Ridge,4047,2707.5,2676.6065638567247
+Production,Nuwara Eliya,Knolkhol,Local,Ridge,4048,3450.8,3284.2147663769338
+Production,Nuwara Eliya,Knolkhol,Local,Ridge,4049,4241.0,2496.5541712881186
+Production,Nuwara Eliya,Knolkhol,Local,Random Forest,4044,4671.9,4635.899514285713
+Production,Nuwara Eliya,Knolkhol,Local,Random Forest,4045,2363.2,3420.335598412696
+Production,Nuwara Eliya,Knolkhol,Local,Random Forest,4046,3542.8,4501.191045767195
+Production,Nuwara Eliya,Knolkhol,Local,Random Forest,4047,2707.5,3127.7143936507914
+Production,Nuwara Eliya,Knolkhol,Local,Random Forest,4048,3450.8,3571.5003015873012
+Production,Nuwara Eliya,Knolkhol,Local,Random Forest,4049,4241.0,2877.5188888888874
+Production,Nuwara Eliya,Knolkhol,Local,XGBoost,4044,4671.9,4418.4052734375
+Production,Nuwara Eliya,Knolkhol,Local,XGBoost,4045,2363.2,3013.107666015625
+Production,Nuwara Eliya,Knolkhol,Local,XGBoost,4046,3542.8,4478.2607421875
+Production,Nuwara Eliya,Knolkhol,Local,XGBoost,4047,2707.5,3089.109375
+Production,Nuwara Eliya,Knolkhol,Local,XGBoost,4048,3450.8,3261.3564453125
+Production,Nuwara Eliya,Knolkhol,Local,XGBoost,4049,4241.0,2930.713134765625
+Production,Nuwara Eliya,Knolkhol,Global,Ridge,4044,4671.9,6659.549282679936
+Production,Nuwara Eliya,Knolkhol,Global,Ridge,4045,2363.2,7245.812704652029
+Production,Nuwara Eliya,Knolkhol,Global,Ridge,4046,3542.8,5104.9469325064765
+Production,Nuwara Eliya,Knolkhol,Global,Ridge,4047,2707.5,3278.141863216819
+Production,Nuwara Eliya,Knolkhol,Global,Ridge,4048,3450.8,3963.4739686720404
+Production,Nuwara Eliya,Knolkhol,Global,Ridge,4049,4241.0,2839.3449973255047
+Production,Nuwara Eliya,Knolkhol,Global,Random Forest,4044,4671.9,4957.192466804984
+Production,Nuwara Eliya,Knolkhol,Global,Random Forest,4045,2363.2,3002.7688512824075
+Production,Nuwara Eliya,Knolkhol,Global,Random Forest,4046,3542.8,5062.053634976673
+Production,Nuwara Eliya,Knolkhol,Global,Random Forest,4047,2707.5,2652.716296547166
+Production,Nuwara Eliya,Knolkhol,Global,Random Forest,4048,3450.8,3380.276823417805
+Production,Nuwara Eliya,Knolkhol,Global,Random Forest,4049,4241.0,2583.109940158035
+Production,Nuwara Eliya,Knolkhol,Global,XGBoost,4044,4671.9,4572.0947265625
+Production,Nuwara Eliya,Knolkhol,Global,XGBoost,4045,2363.2,3202.872802734375
+Production,Nuwara Eliya,Knolkhol,Global,XGBoost,4046,3542.8,4423.5615234375
+Production,Nuwara Eliya,Knolkhol,Global,XGBoost,4047,2707.5,2325.004638671875
+Production,Nuwara Eliya,Knolkhol,Global,XGBoost,4048,3450.8,3274.282958984375
+Production,Nuwara Eliya,Knolkhol,Global,XGBoost,4049,4241.0,2026.6484375
+Production,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4044,28279.0,24554.0
+Production,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4045,15476.9,14021.8
+Production,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4046,16064.8,28279.0
+Production,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4047,17995.2,15476.9
+Production,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4048,15661.3,16064.8
+Production,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4049,64807.3,17995.2
+Production,Nuwara Eliya,Leeks,Baseline,Naive,4044,28279.0,14021.8
+Production,Nuwara Eliya,Leeks,Baseline,Naive,4045,15476.9,28279.0
+Production,Nuwara Eliya,Leeks,Baseline,Naive,4046,16064.8,15476.9
+Production,Nuwara Eliya,Leeks,Baseline,Naive,4047,17995.2,16064.8
+Production,Nuwara Eliya,Leeks,Baseline,Naive,4048,15661.3,17995.2
+Production,Nuwara Eliya,Leeks,Baseline,Naive,4049,64807.3,15661.3
+Production,Nuwara Eliya,Leeks,Local,Ridge,4044,28279.0,17722.631592378617
+Production,Nuwara Eliya,Leeks,Local,Ridge,4045,15476.9,19345.63144019831
+Production,Nuwara Eliya,Leeks,Local,Ridge,4046,16064.8,20634.53710254817
+Production,Nuwara Eliya,Leeks,Local,Ridge,4047,17995.2,14804.801971339468
+Production,Nuwara Eliya,Leeks,Local,Ridge,4048,15661.3,16382.577861636128
+Production,Nuwara Eliya,Leeks,Local,Ridge,4049,64807.3,13318.432894020989
+Production,Nuwara Eliya,Leeks,Local,Random Forest,4044,28279.0,16397.21451904762
+Production,Nuwara Eliya,Leeks,Local,Random Forest,4045,15476.9,17155.8332005291
+Production,Nuwara Eliya,Leeks,Local,Random Forest,4046,16064.8,21587.044176190477
+Production,Nuwara Eliya,Leeks,Local,Random Forest,4047,17995.2,16145.281377032225
+Production,Nuwara Eliya,Leeks,Local,Random Forest,4048,15661.3,15840.528301322753
+Production,Nuwara Eliya,Leeks,Local,Random Forest,4049,64807.3,16508.182332010587
+Production,Nuwara Eliya,Leeks,Local,XGBoost,4044,28279.0,17796.466796875
+Production,Nuwara Eliya,Leeks,Local,XGBoost,4045,15476.9,16718.599609375
+Production,Nuwara Eliya,Leeks,Local,XGBoost,4046,16064.8,17653.462890625
+Production,Nuwara Eliya,Leeks,Local,XGBoost,4047,17995.2,14439.806640625
+Production,Nuwara Eliya,Leeks,Local,XGBoost,4048,15661.3,15997.2822265625
+Production,Nuwara Eliya,Leeks,Local,XGBoost,4049,64807.3,15075.0078125
+Production,Nuwara Eliya,Leeks,Global,Ridge,4044,28279.0,21386.14631343847
+Production,Nuwara Eliya,Leeks,Global,Ridge,4045,15476.9,20701.47271259293
+Production,Nuwara Eliya,Leeks,Global,Ridge,4046,16064.8,23544.684353626402
+Production,Nuwara Eliya,Leeks,Global,Ridge,4047,17995.2,14855.454102452934
+Production,Nuwara Eliya,Leeks,Global,Ridge,4048,15661.3,15973.687857698518
+Production,Nuwara Eliya,Leeks,Global,Ridge,4049,64807.3,15787.311050280674
+Production,Nuwara Eliya,Leeks,Global,Random Forest,4044,28279.0,27321.442926114236
+Production,Nuwara Eliya,Leeks,Global,Random Forest,4045,15476.9,22541.527466669664
+Production,Nuwara Eliya,Leeks,Global,Random Forest,4046,16064.8,26619.821363399937
+Production,Nuwara Eliya,Leeks,Global,Random Forest,4047,17995.2,14871.216481325155
+Production,Nuwara Eliya,Leeks,Global,Random Forest,4048,15661.3,16399.964275416965
+Production,Nuwara Eliya,Leeks,Global,Random Forest,4049,64807.3,17237.802492550534
+Production,Nuwara Eliya,Leeks,Global,XGBoost,4044,28279.0,21942.2265625
+Production,Nuwara Eliya,Leeks,Global,XGBoost,4045,15476.9,20019.646484375
+Production,Nuwara Eliya,Leeks,Global,XGBoost,4046,16064.8,23554.525390625
+Production,Nuwara Eliya,Leeks,Global,XGBoost,4047,17995.2,12157.4609375
+Production,Nuwara Eliya,Leeks,Global,XGBoost,4048,15661.3,17194.19140625
+Production,Nuwara Eliya,Leeks,Global,XGBoost,4049,64807.3,15106.71875
+Farmgate Price,Badulla,Cabbage,Baseline,Seasonal Naive,4044,162.5408333333333,72.01333333333334
+Farmgate Price,Badulla,Cabbage,Baseline,Seasonal Naive,4045,80.68333333333332,87.61833333333333
+Farmgate Price,Badulla,Cabbage,Baseline,Seasonal Naive,4046,98.62666666666667,162.5408333333333
+Farmgate Price,Badulla,Cabbage,Baseline,Seasonal Naive,4047,238.875,80.68333333333332
+Farmgate Price,Badulla,Cabbage,Baseline,Seasonal Naive,4048,87.67083333333333,98.62666666666667
+Farmgate Price,Badulla,Cabbage,Baseline,Seasonal Naive,4049,53.58333333333334,238.875
+Farmgate Price,Badulla,Cabbage,Baseline,Naive,4044,162.5408333333333,87.61833333333333
+Farmgate Price,Badulla,Cabbage,Baseline,Naive,4045,80.68333333333332,162.5408333333333
+Farmgate Price,Badulla,Cabbage,Baseline,Naive,4046,98.62666666666667,80.68333333333332
+Farmgate Price,Badulla,Cabbage,Baseline,Naive,4047,238.875,98.62666666666667
+Farmgate Price,Badulla,Cabbage,Baseline,Naive,4048,87.67083333333333,238.875
+Farmgate Price,Badulla,Cabbage,Baseline,Naive,4049,53.58333333333334,87.67083333333333
+Farmgate Price,Badulla,Cabbage,Local,Ridge,4044,162.5408333333333,60.62237015221667
+Farmgate Price,Badulla,Cabbage,Local,Ridge,4045,80.68333333333332,123.65303419835152
+Farmgate Price,Badulla,Cabbage,Local,Ridge,4046,98.62666666666667,110.59337868355269
+Farmgate Price,Badulla,Cabbage,Local,Ridge,4047,238.875,76.04642689881533
+Farmgate Price,Badulla,Cabbage,Local,Ridge,4048,87.67083333333333,160.75290140996913
+Farmgate Price,Badulla,Cabbage,Local,Ridge,4049,53.58333333333334,150.07213634569734
+Farmgate Price,Badulla,Cabbage,Local,Random Forest,4044,162.5408333333333,66.03089258614396
+Farmgate Price,Badulla,Cabbage,Local,Random Forest,4045,80.68333333333332,96.40842998925909
+Farmgate Price,Badulla,Cabbage,Local,Random Forest,4046,98.62666666666667,104.82117507672307
+Farmgate Price,Badulla,Cabbage,Local,Random Forest,4047,238.875,102.8509430941229
+Farmgate Price,Badulla,Cabbage,Local,Random Forest,4048,87.67083333333333,149.99063165096803
+Farmgate Price,Badulla,Cabbage,Local,Random Forest,4049,53.58333333333334,135.52683714734727
+Farmgate Price,Badulla,Cabbage,Local,XGBoost,4044,162.5408333333333,80.32354736328125
+Farmgate Price,Badulla,Cabbage,Local,XGBoost,4045,80.68333333333332,123.44811248779297
+Farmgate Price,Badulla,Cabbage,Local,XGBoost,4046,98.62666666666667,145.35711669921875
+Farmgate Price,Badulla,Cabbage,Local,XGBoost,4047,238.875,69.16006469726562
+Farmgate Price,Badulla,Cabbage,Local,XGBoost,4048,87.67083333333333,204.09613037109375
+Farmgate Price,Badulla,Cabbage,Local,XGBoost,4049,53.58333333333334,202.1837921142578
+Farmgate Price,Badulla,Cabbage,Global,Ridge,4044,162.5408333333333,72.73031482823409
+Farmgate Price,Badulla,Cabbage,Global,Ridge,4045,80.68333333333332,113.27872223824625
+Farmgate Price,Badulla,Cabbage,Global,Ridge,4046,98.62666666666667,107.82493185316044
+Farmgate Price,Badulla,Cabbage,Global,Ridge,4047,238.875,96.05407161316828
+Farmgate Price,Badulla,Cabbage,Global,Ridge,4048,87.67083333333333,193.1354524248689
+Farmgate Price,Badulla,Cabbage,Global,Ridge,4049,53.58333333333334,168.557081709228
+Farmgate Price,Badulla,Cabbage,Global,Random Forest,4044,162.5408333333333,100.53312607259339
+Farmgate Price,Badulla,Cabbage,Global,Random Forest,4045,80.68333333333332,131.13842400403547
+Farmgate Price,Badulla,Cabbage,Global,Random Forest,4046,98.62666666666667,119.36727352799673
+Farmgate Price,Badulla,Cabbage,Global,Random Forest,4047,238.875,112.28473068001486
+Farmgate Price,Badulla,Cabbage,Global,Random Forest,4048,87.67083333333333,269.2559500176367
+Farmgate Price,Badulla,Cabbage,Global,Random Forest,4049,53.58333333333334,188.8947355464521
+Farmgate Price,Badulla,Cabbage,Global,XGBoost,4044,162.5408333333333,106.7947998046875
+Farmgate Price,Badulla,Cabbage,Global,XGBoost,4045,80.68333333333332,132.0803680419922
+Farmgate Price,Badulla,Cabbage,Global,XGBoost,4046,98.62666666666667,114.71180725097656
+Farmgate Price,Badulla,Cabbage,Global,XGBoost,4047,238.875,122.26593017578125
+Farmgate Price,Badulla,Cabbage,Global,XGBoost,4048,87.67083333333333,295.39849853515625
+Farmgate Price,Badulla,Cabbage,Global,XGBoost,4049,53.58333333333334,167.14454650878906
+Farmgate Price,Badulla,Carrot,Baseline,Seasonal Naive,4044,147.3558333333333,67.625
+Farmgate Price,Badulla,Carrot,Baseline,Seasonal Naive,4045,110.125,143.35
+Farmgate Price,Badulla,Carrot,Baseline,Seasonal Naive,4046,190.7333333333333,147.3558333333333
+Farmgate Price,Badulla,Carrot,Baseline,Seasonal Naive,4047,326.2583333333333,110.125
+Farmgate Price,Badulla,Carrot,Baseline,Seasonal Naive,4048,135.0791666666667,190.7333333333333
+Farmgate Price,Badulla,Carrot,Baseline,Seasonal Naive,4049,61.16999999999999,326.2583333333333
+Farmgate Price,Badulla,Carrot,Baseline,Naive,4044,147.3558333333333,143.35
+Farmgate Price,Badulla,Carrot,Baseline,Naive,4045,110.125,147.3558333333333
+Farmgate Price,Badulla,Carrot,Baseline,Naive,4046,190.7333333333333,110.125
+Farmgate Price,Badulla,Carrot,Baseline,Naive,4047,326.2583333333333,190.7333333333333
+Farmgate Price,Badulla,Carrot,Baseline,Naive,4048,135.0791666666667,326.2583333333333
+Farmgate Price,Badulla,Carrot,Baseline,Naive,4049,61.16999999999999,135.0791666666667
+Farmgate Price,Badulla,Carrot,Local,Ridge,4044,147.3558333333333,72.29578869072007
+Farmgate Price,Badulla,Carrot,Local,Ridge,4045,110.125,84.03415575377721
+Farmgate Price,Badulla,Carrot,Local,Ridge,4046,190.7333333333333,89.18633972861959
+Farmgate Price,Badulla,Carrot,Local,Ridge,4047,326.2583333333333,163.09287709289623
+Farmgate Price,Badulla,Carrot,Local,Ridge,4048,135.0791666666667,346.5694120830454
+Farmgate Price,Badulla,Carrot,Local,Ridge,4049,61.16999999999999,158.5890416954286
+Farmgate Price,Badulla,Carrot,Local,Random Forest,4044,147.3558333333333,92.91720361111109
+Farmgate Price,Badulla,Carrot,Local,Random Forest,4045,110.125,112.00918796957671
+Farmgate Price,Badulla,Carrot,Local,Random Forest,4046,190.7333333333333,115.44575976851861
+Farmgate Price,Badulla,Carrot,Local,Random Forest,4047,326.2583333333333,140.46236238816738
+Farmgate Price,Badulla,Carrot,Local,Random Forest,4048,135.0791666666667,193.14986789021157
+Farmgate Price,Badulla,Carrot,Local,Random Forest,4049,61.16999999999999,201.2232901455026
+Farmgate Price,Badulla,Carrot,Local,XGBoost,4044,147.3558333333333,129.2988739013672
+Farmgate Price,Badulla,Carrot,Local,XGBoost,4045,110.125,133.58694458007812
+Farmgate Price,Badulla,Carrot,Local,XGBoost,4046,190.7333333333333,106.12612915039062
+Farmgate Price,Badulla,Carrot,Local,XGBoost,4047,326.2583333333333,163.61724853515625
+Farmgate Price,Badulla,Carrot,Local,XGBoost,4048,135.0791666666667,285.572998046875
+Farmgate Price,Badulla,Carrot,Local,XGBoost,4049,61.16999999999999,292.4021301269531
+Farmgate Price,Badulla,Carrot,Global,Ridge,4044,147.3558333333333,96.0635639113539
+Farmgate Price,Badulla,Carrot,Global,Ridge,4045,110.125,130.16081133211162
+Farmgate Price,Badulla,Carrot,Global,Ridge,4046,190.7333333333333,121.0121364418308
+Farmgate Price,Badulla,Carrot,Global,Ridge,4047,326.2583333333333,140.05483337982656
+Farmgate Price,Badulla,Carrot,Global,Ridge,4048,135.0791666666667,273.52938359653945
+Farmgate Price,Badulla,Carrot,Global,Ridge,4049,61.16999999999999,219.29674214139555
+Farmgate Price,Badulla,Carrot,Global,Random Forest,4044,147.3558333333333,97.60802649697692
+Farmgate Price,Badulla,Carrot,Global,Random Forest,4045,110.125,132.3164077370908
+Farmgate Price,Badulla,Carrot,Global,Random Forest,4046,190.7333333333333,133.9834515925893
+Farmgate Price,Badulla,Carrot,Global,Random Forest,4047,326.2583333333333,129.32796439505702
+Farmgate Price,Badulla,Carrot,Global,Random Forest,4048,135.0791666666667,273.0709608862434
+Farmgate Price,Badulla,Carrot,Global,Random Forest,4049,61.16999999999999,208.02341849015238
+Farmgate Price,Badulla,Carrot,Global,XGBoost,4044,147.3558333333333,110.67428588867188
+Farmgate Price,Badulla,Carrot,Global,XGBoost,4045,110.125,122.41944122314453
+Farmgate Price,Badulla,Carrot,Global,XGBoost,4046,190.7333333333333,123.9168701171875
+Farmgate Price,Badulla,Carrot,Global,XGBoost,4047,326.2583333333333,131.15328979492188
+Farmgate Price,Badulla,Carrot,Global,XGBoost,4048,135.0791666666667,313.8380432128906
+Farmgate Price,Badulla,Carrot,Global,XGBoost,4049,61.16999999999999,197.79335021972656
+Farmgate Price,Badulla,Knolkhol,Baseline,Seasonal Naive,4044,115.21,52.88333333333333
+Farmgate Price,Badulla,Knolkhol,Baseline,Seasonal Naive,4045,126.775,97.075
+Farmgate Price,Badulla,Knolkhol,Baseline,Seasonal Naive,4046,87.75,115.21
+Farmgate Price,Badulla,Knolkhol,Baseline,Seasonal Naive,4047,175.56,126.775
+Farmgate Price,Badulla,Knolkhol,Baseline,Seasonal Naive,4048,101.8458333333333,87.75
+Farmgate Price,Badulla,Knolkhol,Baseline,Seasonal Naive,4049,128.0666666666667,175.56
+Farmgate Price,Badulla,Knolkhol,Baseline,Naive,4044,115.21,97.075
+Farmgate Price,Badulla,Knolkhol,Baseline,Naive,4045,126.775,115.21
+Farmgate Price,Badulla,Knolkhol,Baseline,Naive,4046,87.75,126.775
+Farmgate Price,Badulla,Knolkhol,Baseline,Naive,4047,175.56,87.75
+Farmgate Price,Badulla,Knolkhol,Baseline,Naive,4048,101.8458333333333,175.56
+Farmgate Price,Badulla,Knolkhol,Baseline,Naive,4049,128.0666666666667,101.8458333333333
+Farmgate Price,Badulla,Knolkhol,Local,Ridge,4044,115.21,58.39034420233444
+Farmgate Price,Badulla,Knolkhol,Local,Ridge,4045,126.775,95.46502388182691
+Farmgate Price,Badulla,Knolkhol,Local,Ridge,4046,87.75,117.57852854724135
+Farmgate Price,Badulla,Knolkhol,Local,Ridge,4047,175.56,96.96048373676568
+Farmgate Price,Badulla,Knolkhol,Local,Ridge,4048,101.8458333333333,118.17689739044027
+Farmgate Price,Badulla,Knolkhol,Local,Ridge,4049,128.0666666666667,153.40818914505644
+Farmgate Price,Badulla,Knolkhol,Local,Random Forest,4044,115.21,65.06418083621638
+Farmgate Price,Badulla,Knolkhol,Local,Random Forest,4045,126.775,85.61378377079114
+Farmgate Price,Badulla,Knolkhol,Local,Random Forest,4046,87.75,102.12128922676058
+Farmgate Price,Badulla,Knolkhol,Local,Random Forest,4047,175.56,98.98257457956933
+Farmgate Price,Badulla,Knolkhol,Local,Random Forest,4048,101.8458333333333,113.40970828042329
+Farmgate Price,Badulla,Knolkhol,Local,Random Forest,4049,128.0666666666667,127.51515306216932
+Farmgate Price,Badulla,Knolkhol,Local,XGBoost,4044,115.21,69.49729919433594
+Farmgate Price,Badulla,Knolkhol,Local,XGBoost,4045,126.775,100.96932983398438
+Farmgate Price,Badulla,Knolkhol,Local,XGBoost,4046,87.75,119.98204040527344
+Farmgate Price,Badulla,Knolkhol,Local,XGBoost,4047,175.56,95.48942565917969
+Farmgate Price,Badulla,Knolkhol,Local,XGBoost,4048,101.8458333333333,124.68492889404297
+Farmgate Price,Badulla,Knolkhol,Local,XGBoost,4049,128.0666666666667,167.14076232910156
+Farmgate Price,Badulla,Knolkhol,Global,Ridge,4044,115.21,64.28624789481606
+Farmgate Price,Badulla,Knolkhol,Global,Ridge,4045,126.775,98.3378355763758
+Farmgate Price,Badulla,Knolkhol,Global,Ridge,4046,87.75,103.96808445283389
+Farmgate Price,Badulla,Knolkhol,Global,Ridge,4047,175.56,105.23923194666861
+Farmgate Price,Badulla,Knolkhol,Global,Ridge,4048,101.8458333333333,150.9392113455575
+Farmgate Price,Badulla,Knolkhol,Global,Ridge,4049,128.0666666666667,145.09483276042
+Farmgate Price,Badulla,Knolkhol,Global,Random Forest,4044,115.21,82.28132175843936
+Farmgate Price,Badulla,Knolkhol,Global,Random Forest,4045,126.775,122.83996132023785
+Farmgate Price,Badulla,Knolkhol,Global,Random Forest,4046,87.75,129.43815431928223
+Farmgate Price,Badulla,Knolkhol,Global,Random Forest,4047,175.56,125.80720562950364
+Farmgate Price,Badulla,Knolkhol,Global,Random Forest,4048,101.8458333333333,224.45401682241217
+Farmgate Price,Badulla,Knolkhol,Global,Random Forest,4049,128.0666666666667,173.15792676063177
+Farmgate Price,Badulla,Knolkhol,Global,XGBoost,4044,115.21,84.10527801513672
+Farmgate Price,Badulla,Knolkhol,Global,XGBoost,4045,126.775,122.5484619140625
+Farmgate Price,Badulla,Knolkhol,Global,XGBoost,4046,87.75,123.90666198730469
+Farmgate Price,Badulla,Knolkhol,Global,XGBoost,4047,175.56,125.38619232177734
+Farmgate Price,Badulla,Knolkhol,Global,XGBoost,4048,101.8458333333333,178.40267944335938
+Farmgate Price,Badulla,Knolkhol,Global,XGBoost,4049,128.0666666666667,137.51731872558594
+Farmgate Price,Badulla,Leeks,Baseline,Seasonal Naive,4044,117.3216666666667,98.76666666666667
+Farmgate Price,Badulla,Leeks,Baseline,Seasonal Naive,4045,162.3083333333333,118.0
+Farmgate Price,Badulla,Leeks,Baseline,Seasonal Naive,4046,121.3333333333333,117.3216666666667
+Farmgate Price,Badulla,Leeks,Baseline,Seasonal Naive,4047,166.495,162.3083333333333
+Farmgate Price,Badulla,Leeks,Baseline,Seasonal Naive,4048,224.0625,121.3333333333333
+Farmgate Price,Badulla,Leeks,Baseline,Seasonal Naive,4049,110.6,166.495
+Farmgate Price,Badulla,Leeks,Baseline,Naive,4044,117.3216666666667,118.0
+Farmgate Price,Badulla,Leeks,Baseline,Naive,4045,162.3083333333333,117.3216666666667
+Farmgate Price,Badulla,Leeks,Baseline,Naive,4046,121.3333333333333,162.3083333333333
+Farmgate Price,Badulla,Leeks,Baseline,Naive,4047,166.495,121.3333333333333
+Farmgate Price,Badulla,Leeks,Baseline,Naive,4048,224.0625,166.495
+Farmgate Price,Badulla,Leeks,Baseline,Naive,4049,110.6,224.0625
+Farmgate Price,Badulla,Leeks,Local,Ridge,4044,117.3216666666667,88.0206534347703
+Farmgate Price,Badulla,Leeks,Local,Ridge,4045,162.3083333333333,87.76461719893489
+Farmgate Price,Badulla,Leeks,Local,Ridge,4046,121.3333333333333,97.77138788463299
+Farmgate Price,Badulla,Leeks,Local,Ridge,4047,166.495,143.6998760770645
+Farmgate Price,Badulla,Leeks,Local,Ridge,4048,224.0625,95.35476949677789
+Farmgate Price,Badulla,Leeks,Local,Ridge,4049,110.6,198.3235058589231
+Farmgate Price,Badulla,Leeks,Local,Random Forest,4044,117.3216666666667,111.1914293553355
+Farmgate Price,Badulla,Leeks,Local,Random Forest,4045,162.3083333333333,112.77674274329513
+Farmgate Price,Badulla,Leeks,Local,Random Forest,4046,121.3333333333333,127.07820436348993
+Farmgate Price,Badulla,Leeks,Local,Random Forest,4047,166.495,132.2145894994146
+Farmgate Price,Badulla,Leeks,Local,Random Forest,4048,224.0625,73.53327560518501
+Farmgate Price,Badulla,Leeks,Local,Random Forest,4049,110.6,173.64526519555952
+Farmgate Price,Badulla,Leeks,Local,XGBoost,4044,117.3216666666667,113.07624053955078
+Farmgate Price,Badulla,Leeks,Local,XGBoost,4045,162.3083333333333,104.1829605102539
+Farmgate Price,Badulla,Leeks,Local,XGBoost,4046,121.3333333333333,132.54129028320312
+Farmgate Price,Badulla,Leeks,Local,XGBoost,4047,166.495,133.65338134765625
+Farmgate Price,Badulla,Leeks,Local,XGBoost,4048,224.0625,77.7712173461914
+Farmgate Price,Badulla,Leeks,Local,XGBoost,4049,110.6,213.95223999023438
+Farmgate Price,Badulla,Leeks,Global,Ridge,4044,117.3216666666667,94.87306037571022
+Farmgate Price,Badulla,Leeks,Global,Ridge,4045,162.3083333333333,116.387243457752
+Farmgate Price,Badulla,Leeks,Global,Ridge,4046,121.3333333333333,128.33972818305267
+Farmgate Price,Badulla,Leeks,Global,Ridge,4047,166.495,136.4832952144379
+Farmgate Price,Badulla,Leeks,Global,Ridge,4048,224.0625,162.72203954208658
+Farmgate Price,Badulla,Leeks,Global,Ridge,4049,110.6,187.2588443929659
+Farmgate Price,Badulla,Leeks,Global,Random Forest,4044,117.3216666666667,110.82923749408079
+Farmgate Price,Badulla,Leeks,Global,Random Forest,4045,162.3083333333333,123.44166401903124
+Farmgate Price,Badulla,Leeks,Global,Random Forest,4046,121.3333333333333,117.92794013771085
+Farmgate Price,Badulla,Leeks,Global,Random Forest,4047,166.495,138.10442431616605
+Farmgate Price,Badulla,Leeks,Global,Random Forest,4048,224.0625,217.72984782643908
+Farmgate Price,Badulla,Leeks,Global,Random Forest,4049,110.6,180.27310491306537
+Farmgate Price,Badulla,Leeks,Global,XGBoost,4044,117.3216666666667,119.73878479003906
+Farmgate Price,Badulla,Leeks,Global,XGBoost,4045,162.3083333333333,121.36520385742188
+Farmgate Price,Badulla,Leeks,Global,XGBoost,4046,121.3333333333333,113.60538482666016
+Farmgate Price,Badulla,Leeks,Global,XGBoost,4047,166.495,135.45034790039062
+Farmgate Price,Badulla,Leeks,Global,XGBoost,4048,224.0625,221.88265991210938
+Farmgate Price,Badulla,Leeks,Global,XGBoost,4049,110.6,195.7806854248047
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4044,173.4833333333333,85.97833333333334
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4045,89.12333333333333,110.9083333333333
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4046,111.8016666666667,173.4833333333333
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4047,264.2566666666667,89.12333333333333
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4048,114.2716666666667,111.8016666666667
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Seasonal Naive,4049,80.91666666666667,264.2566666666667
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Naive,4044,173.4833333333333,110.9083333333333
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Naive,4045,89.12333333333333,173.4833333333333
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Naive,4046,111.8016666666667,89.12333333333333
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Naive,4047,264.2566666666667,111.8016666666667
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Naive,4048,114.2716666666667,264.2566666666667
+Farmgate Price,Nuwara Eliya,Cabbage,Baseline,Naive,4049,80.91666666666667,114.2716666666667
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Ridge,4044,173.4833333333333,76.20945130608261
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Ridge,4045,89.12333333333333,156.73530196216484
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Ridge,4046,111.8016666666667,121.42833675552191
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Ridge,4047,264.2566666666667,91.77280462312044
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Ridge,4048,114.2716666666667,193.18108078814214
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Ridge,4049,80.91666666666667,175.80413507241428
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Random Forest,4044,173.4833333333333,78.45108565342284
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Random Forest,4045,89.12333333333333,118.72386737974945
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Random Forest,4046,111.8016666666667,112.40666265167827
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Random Forest,4047,264.2566666666667,106.77917957465223
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Random Forest,4048,114.2716666666667,160.32201879705795
+Farmgate Price,Nuwara Eliya,Cabbage,Local,Random Forest,4049,80.91666666666667,155.31790520109118
+Farmgate Price,Nuwara Eliya,Cabbage,Local,XGBoost,4044,173.4833333333333,63.454349517822266
+Farmgate Price,Nuwara Eliya,Cabbage,Local,XGBoost,4045,89.12333333333333,157.82054138183594
+Farmgate Price,Nuwara Eliya,Cabbage,Local,XGBoost,4046,111.8016666666667,158.63414001464844
+Farmgate Price,Nuwara Eliya,Cabbage,Local,XGBoost,4047,264.2566666666667,99.02569580078125
+Farmgate Price,Nuwara Eliya,Cabbage,Local,XGBoost,4048,114.2716666666667,231.97903442382812
+Farmgate Price,Nuwara Eliya,Cabbage,Local,XGBoost,4049,80.91666666666667,169.01260375976562
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Ridge,4044,173.4833333333333,74.36906844780552
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Ridge,4045,89.12333333333333,128.5774550902895
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Ridge,4046,111.8016666666667,105.30091758081309
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Ridge,4047,264.2566666666667,105.40496284869026
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Ridge,4048,114.2716666666667,206.2141642413909
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Ridge,4049,80.91666666666667,180.13751287092907
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Random Forest,4044,173.4833333333333,113.06211743251595
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Random Forest,4045,89.12333333333333,141.57002757154842
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Random Forest,4046,111.8016666666667,148.22819386425553
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Random Forest,4047,264.2566666666667,132.20221047769726
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Random Forest,4048,114.2716666666667,286.04667977513225
+Farmgate Price,Nuwara Eliya,Cabbage,Global,Random Forest,4049,80.91666666666667,211.98386453169513
+Farmgate Price,Nuwara Eliya,Cabbage,Global,XGBoost,4044,173.4833333333333,107.72850799560547
+Farmgate Price,Nuwara Eliya,Cabbage,Global,XGBoost,4045,89.12333333333333,139.8639678955078
+Farmgate Price,Nuwara Eliya,Cabbage,Global,XGBoost,4046,111.8016666666667,142.80435180664062
+Farmgate Price,Nuwara Eliya,Cabbage,Global,XGBoost,4047,264.2566666666667,133.43804931640625
+Farmgate Price,Nuwara Eliya,Cabbage,Global,XGBoost,4048,114.2716666666667,313.17718505859375
+Farmgate Price,Nuwara Eliya,Cabbage,Global,XGBoost,4049,80.91666666666667,189.78627014160156
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4044,156.2216666666667,85.355
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4045,129.1033333333333,147.8833333333333
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4046,214.63,156.2216666666667
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4047,372.0316666666667,129.1033333333333
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4048,154.4091666666667,214.63
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Seasonal Naive,4049,79.74333333333334,372.0316666666667
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Naive,4044,156.2216666666667,147.8833333333333
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Naive,4045,129.1033333333333,156.2216666666667
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Naive,4046,214.63,129.1033333333333
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Naive,4047,372.0316666666667,214.63
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Naive,4048,154.4091666666667,372.0316666666667
+Farmgate Price,Nuwara Eliya,Carrot,Baseline,Naive,4049,79.74333333333334,154.4091666666667
+Farmgate Price,Nuwara Eliya,Carrot,Local,Ridge,4044,156.2216666666667,87.14306959164922
+Farmgate Price,Nuwara Eliya,Carrot,Local,Ridge,4045,129.1033333333333,115.26470438569226
+Farmgate Price,Nuwara Eliya,Carrot,Local,Ridge,4046,214.63,119.49070377284868
+Farmgate Price,Nuwara Eliya,Carrot,Local,Ridge,4047,372.0316666666667,140.5871617195594
+Farmgate Price,Nuwara Eliya,Carrot,Local,Ridge,4048,154.4091666666667,392.0167293193865
+Farmgate Price,Nuwara Eliya,Carrot,Local,Ridge,4049,79.74333333333334,230.3051179995824
+Farmgate Price,Nuwara Eliya,Carrot,Local,Random Forest,4044,156.2216666666667,99.3437101455026
+Farmgate Price,Nuwara Eliya,Carrot,Local,Random Forest,4045,129.1033333333333,129.56313591269853
+Farmgate Price,Nuwara Eliya,Carrot,Local,Random Forest,4046,214.63,109.35525958333334
+Farmgate Price,Nuwara Eliya,Carrot,Local,Random Forest,4047,372.0316666666667,134.05901188712522
+Farmgate Price,Nuwara Eliya,Carrot,Local,Random Forest,4048,154.4091666666667,229.65435023809516
+Farmgate Price,Nuwara Eliya,Carrot,Local,Random Forest,4049,79.74333333333334,214.76030180114643
+Farmgate Price,Nuwara Eliya,Carrot,Local,XGBoost,4044,156.2216666666667,107.47811889648438
+Farmgate Price,Nuwara Eliya,Carrot,Local,XGBoost,4045,129.1033333333333,122.37142944335938
+Farmgate Price,Nuwara Eliya,Carrot,Local,XGBoost,4046,214.63,80.06990814208984
+Farmgate Price,Nuwara Eliya,Carrot,Local,XGBoost,4047,372.0316666666667,125.26537322998047
+Farmgate Price,Nuwara Eliya,Carrot,Local,XGBoost,4048,154.4091666666667,356.1253662109375
+Farmgate Price,Nuwara Eliya,Carrot,Local,XGBoost,4049,79.74333333333334,270.8750305175781
+Farmgate Price,Nuwara Eliya,Carrot,Global,Ridge,4044,156.2216666666667,98.85326563815784
+Farmgate Price,Nuwara Eliya,Carrot,Global,Ridge,4045,129.1033333333333,136.91836799627353
+Farmgate Price,Nuwara Eliya,Carrot,Global,Ridge,4046,214.63,127.75532530917823
+Farmgate Price,Nuwara Eliya,Carrot,Global,Ridge,4047,372.0316666666667,151.1332571172561
+Farmgate Price,Nuwara Eliya,Carrot,Global,Ridge,4048,154.4091666666667,303.31260323644835
+Farmgate Price,Nuwara Eliya,Carrot,Global,Ridge,4049,79.74333333333334,238.17966035971614
+Farmgate Price,Nuwara Eliya,Carrot,Global,Random Forest,4044,156.2216666666667,118.9987122579534
+Farmgate Price,Nuwara Eliya,Carrot,Global,Random Forest,4045,129.1033333333333,149.20151407186958
+Farmgate Price,Nuwara Eliya,Carrot,Global,Random Forest,4046,214.63,139.61577114397699
+Farmgate Price,Nuwara Eliya,Carrot,Global,Random Forest,4047,372.0316666666667,142.51615841090057
+Farmgate Price,Nuwara Eliya,Carrot,Global,Random Forest,4048,154.4091666666667,287.86495539682545
+Farmgate Price,Nuwara Eliya,Carrot,Global,Random Forest,4049,79.74333333333334,230.17653665604797
+Farmgate Price,Nuwara Eliya,Carrot,Global,XGBoost,4044,156.2216666666667,131.46694946289062
+Farmgate Price,Nuwara Eliya,Carrot,Global,XGBoost,4045,129.1033333333333,147.27769470214844
+Farmgate Price,Nuwara Eliya,Carrot,Global,XGBoost,4046,214.63,142.20574951171875
+Farmgate Price,Nuwara Eliya,Carrot,Global,XGBoost,4047,372.0316666666667,145.87985229492188
+Farmgate Price,Nuwara Eliya,Carrot,Global,XGBoost,4048,154.4091666666667,333.70263671875
+Farmgate Price,Nuwara Eliya,Carrot,Global,XGBoost,4049,79.74333333333334,215.126708984375
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4044,108.8516666666667,56.28416666666666
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4045,131.1441666666667,106.0966666666666
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4046,95.42666666666668,108.8516666666667
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4047,178.38,131.1441666666667
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4048,106.8425,95.42666666666668
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Seasonal Naive,4049,138.2666666666667,178.38
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Naive,4044,108.8516666666667,106.0966666666666
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Naive,4045,131.1441666666667,108.8516666666667
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Naive,4046,95.42666666666668,131.1441666666667
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Naive,4047,178.38,95.42666666666668
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Naive,4048,106.8425,178.38
+Farmgate Price,Nuwara Eliya,Knolkhol,Baseline,Naive,4049,138.2666666666667,106.8425
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Ridge,4044,108.8516666666667,63.524955247798744
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Ridge,4045,131.1441666666667,116.81284094258723
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Ridge,4046,95.42666666666668,117.48693884491672
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Ridge,4047,178.38,120.14595422489876
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Ridge,4048,106.8425,128.67607308222426
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Ridge,4049,138.2666666666667,160.26242453880727
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Random Forest,4044,108.8516666666667,71.44973777280596
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Random Forest,4045,131.1441666666667,90.43913866402116
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Random Forest,4046,95.42666666666668,103.82690147156084
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Random Forest,4047,178.38,104.01408000000004
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Random Forest,4048,106.8425,117.29126254629628
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,Random Forest,4049,138.2666666666667,132.30142192460323
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,XGBoost,4044,108.8516666666667,86.68345642089844
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,XGBoost,4045,131.1441666666667,102.45304107666016
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,XGBoost,4046,95.42666666666668,123.18872833251953
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,XGBoost,4047,178.38,114.66849517822266
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,XGBoost,4048,106.8425,141.8994598388672
+Farmgate Price,Nuwara Eliya,Knolkhol,Local,XGBoost,4049,138.2666666666667,142.3701629638672
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Ridge,4044,108.8516666666667,65.82891050136642
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Ridge,4045,131.1441666666667,98.60948641584129
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Ridge,4046,95.42666666666668,104.12031949743209
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Ridge,4047,178.38,109.87893912951023
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Ridge,4048,106.8425,159.76504318840375
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Ridge,4049,138.2666666666667,152.15384561963978
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Random Forest,4044,108.8516666666667,79.59935544170602
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Random Forest,4045,131.1441666666667,122.70644288192115
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Random Forest,4046,95.42666666666668,122.50293067410146
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Random Forest,4047,178.38,127.10263738395282
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Random Forest,4048,106.8425,232.84325993969614
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,Random Forest,4049,138.2666666666667,176.00252279695664
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,XGBoost,4044,108.8516666666667,82.89674377441406
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,XGBoost,4045,131.1441666666667,122.8965835571289
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,XGBoost,4046,95.42666666666668,127.15289306640625
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,XGBoost,4047,178.38,124.79125213623047
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,XGBoost,4048,106.8425,180.0061492919922
+Farmgate Price,Nuwara Eliya,Knolkhol,Global,XGBoost,4049,138.2666666666667,142.40884399414062
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4044,118.2791666666667,105.4058333333333
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4045,167.3208333333333,123.875
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4046,133.3166666666667,118.2791666666667
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4047,211.325,167.3208333333333
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4048,240.0458333333333,133.3166666666667
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Seasonal Naive,4049,131.0666666666667,211.325
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Naive,4044,118.2791666666667,123.875
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Naive,4045,167.3208333333333,118.2791666666667
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Naive,4046,133.3166666666667,167.3208333333333
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Naive,4047,211.325,133.3166666666667
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Naive,4048,240.0458333333333,211.325
+Farmgate Price,Nuwara Eliya,Leeks,Baseline,Naive,4049,131.0666666666667,240.0458333333333
+Farmgate Price,Nuwara Eliya,Leeks,Local,Ridge,4044,118.2791666666667,81.2061685641821
+Farmgate Price,Nuwara Eliya,Leeks,Local,Ridge,4045,167.3208333333333,82.0839330595447
+Farmgate Price,Nuwara Eliya,Leeks,Local,Ridge,4046,133.3166666666667,96.98152224477695
+Farmgate Price,Nuwara Eliya,Leeks,Local,Ridge,4047,211.325,114.20411200381426
+Farmgate Price,Nuwara Eliya,Leeks,Local,Ridge,4048,240.0458333333333,139.84173952951843
+Farmgate Price,Nuwara Eliya,Leeks,Local,Ridge,4049,131.0666666666667,201.3698393894
+Farmgate Price,Nuwara Eliya,Leeks,Local,Random Forest,4044,118.2791666666667,82.98900419497026
+Farmgate Price,Nuwara Eliya,Leeks,Local,Random Forest,4045,167.3208333333333,90.44179448424464
+Farmgate Price,Nuwara Eliya,Leeks,Local,Random Forest,4046,133.3166666666667,116.38512689912888
+Farmgate Price,Nuwara Eliya,Leeks,Local,Random Forest,4047,211.325,127.13606853600868
+Farmgate Price,Nuwara Eliya,Leeks,Local,Random Forest,4048,240.0458333333333,154.9594454292648
+Farmgate Price,Nuwara Eliya,Leeks,Local,Random Forest,4049,131.0666666666667,193.07654132506266
+Farmgate Price,Nuwara Eliya,Leeks,Local,XGBoost,4044,118.2791666666667,98.93956756591797
+Farmgate Price,Nuwara Eliya,Leeks,Local,XGBoost,4045,167.3208333333333,70.21885681152344
+Farmgate Price,Nuwara Eliya,Leeks,Local,XGBoost,4046,133.3166666666667,130.58621215820312
+Farmgate Price,Nuwara Eliya,Leeks,Local,XGBoost,4047,211.325,133.59909057617188
+Farmgate Price,Nuwara Eliya,Leeks,Local,XGBoost,4048,240.0458333333333,167.2775421142578
+Farmgate Price,Nuwara Eliya,Leeks,Local,XGBoost,4049,131.0666666666667,205.77699279785156
+Farmgate Price,Nuwara Eliya,Leeks,Global,Ridge,4044,118.2791666666667,94.96047161848024
+Farmgate Price,Nuwara Eliya,Leeks,Global,Ridge,4045,167.3208333333333,121.9735205180649
+Farmgate Price,Nuwara Eliya,Leeks,Global,Ridge,4046,133.3166666666667,126.89565847239925
+Farmgate Price,Nuwara Eliya,Leeks,Global,Ridge,4047,211.325,142.65305503889533
+Farmgate Price,Nuwara Eliya,Leeks,Global,Ridge,4048,240.0458333333333,189.43542413758942
+Farmgate Price,Nuwara Eliya,Leeks,Global,Ridge,4049,131.0666666666667,205.90751151797812
+Farmgate Price,Nuwara Eliya,Leeks,Global,Random Forest,4044,118.2791666666667,110.86519632005938
+Farmgate Price,Nuwara Eliya,Leeks,Global,Random Forest,4045,167.3208333333333,135.86461624480458
+Farmgate Price,Nuwara Eliya,Leeks,Global,Random Forest,4046,133.3166666666667,123.18057057521631
+Farmgate Price,Nuwara Eliya,Leeks,Global,Random Forest,4047,211.325,141.20653028114876
+Farmgate Price,Nuwara Eliya,Leeks,Global,Random Forest,4048,240.0458333333333,261.7778708730159
+Farmgate Price,Nuwara Eliya,Leeks,Global,Random Forest,4049,131.0666666666667,181.03631933302336
+Farmgate Price,Nuwara Eliya,Leeks,Global,XGBoost,4044,118.2791666666667,122.28951263427734
+Farmgate Price,Nuwara Eliya,Leeks,Global,XGBoost,4045,167.3208333333333,129.57025146484375
+Farmgate Price,Nuwara Eliya,Leeks,Global,XGBoost,4046,133.3166666666667,116.78959655761719
+Farmgate Price,Nuwara Eliya,Leeks,Global,XGBoost,4047,211.325,129.05731201171875
+Farmgate Price,Nuwara Eliya,Leeks,Global,XGBoost,4048,240.0458333333333,314.1801452636719
+Farmgate Price,Nuwara Eliya,Leeks,Global,XGBoost,4049,131.0666666666667,129.560302734375

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Data Preprocessing Slide — DS3993</title>
+<style>
+  :root {
+    --bg: #1e293b;
+    --slide-bg: #ffffff;
+    --primary: #1b4332;
+    --primary-dark: #081c15;
+    --accent: #0f766e;
+    --accent-light: #d8f3dc;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .toolbar {
+    position: sticky; top: 0; z-index: 100;
+    background: #0f172a; color: #fff;
+    padding: 10px 24px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 2px solid #14b8a6;
+  }
+  .toolbar .title { font-weight: 700; font-size: 0.95rem; }
+  .toolbar .btns button {
+    background: #0f766e; color: #fff; border: none;
+    padding: 7px 14px; border-radius: 6px; font-weight: 600;
+    cursor: pointer; margin-left: 8px;
+  }
+  .toolbar .btns button:hover { background: #14b8a6; }
+  .deck {
+    max-width: 1180px; margin: 24px auto;
+    display: flex; flex-direction: column; gap: 28px;
+    padding: 0 16px 48px;
+  }
+  .slide {
+    background: var(--slide-bg); width: 100%; min-height: 660px;
+    border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    display: flex; flex-direction: column; justify-content: space-between;
+    overflow: hidden; position: relative;
+    page-break-after: always; break-after: page;
+  }
+  .slide-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: #fff; padding: 15px 28px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-bottom: 4px solid #2d6a4f;
+  }
+  .slide-header h2 { margin: 0; font-size: 1.25rem; font-weight: 700; }
+  .speaker-pill {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #ecfdf5; padding: 4px 12px; border-radius: 99px;
+    font-size: 0.76rem; font-weight: 600; white-space: nowrap;
+  }
+  .slide-body {
+    padding: 16px 28px; flex: 1;
+    display: flex; flex-direction: column; justify-content: flex-start; gap: 10px;
+  }
+  .slide-footer {
+    background: #e2e8f0; color: #334155; padding: 8px 28px;
+    font-size: 0.76rem; font-weight: 600;
+    display: flex; justify-content: space-between;
+    border-top: 1px solid #cbd5e1;
+  }
+  /* ── Step icon bar ── */
+  .step-bar {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+  }
+  .step-box {
+    background: #f0fdf4;
+    border: 1.5px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 10px 8px 8px;
+    text-align: center;
+    position: relative;
+  }
+  .step-box .s-icon { font-size: 1.5rem; display: block; margin-bottom: 4px; }
+  .step-box .s-title { font-size: 0.78rem; font-weight: 700; color: #14532d; display: block; }
+  .step-box .s-sub   { font-size: 0.68rem; color: #166534; margin-top: 3px; display: block; line-height: 1.3; }
+  .step-arrow {
+    display: flex; align-items: center; justify-content: center;
+    color: #15803d; font-size: 1.1rem; font-weight: 900;
+  }
+  .step-bar-wrap {
+    display: grid;
+    grid-template-columns: 1fr 18px 1fr 18px 1fr 18px 1fr 18px 1fr;
+    gap: 0; align-items: stretch;
+  }
+  /* ── Two-col layout: code + detail ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1.3fr 0.7fr;
+    gap: 14px;
+    align-items: start;
+  }
+  .code-fig {
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+  }
+  .code-fig img { width: 100%; display: block; }
+  .code-fig .code-label {
+    background: #1e1e2e;
+    color: #b4befe;
+    font-size: 0.69rem;
+    font-family: Consolas, monospace;
+    padding: 4px 10px;
+    border-top: 1px solid #313244;
+  }
+  /* ── Outcome table ── */
+  .outcome-table { width: 100%; border-collapse: collapse; font-size: 0.74rem; }
+  .outcome-table th {
+    background: var(--primary); color: #fff;
+    padding: 5px 7px; text-align: left;
+    font-size: 0.70rem; text-transform: uppercase; font-weight: 700;
+  }
+  .outcome-table td { padding: 5px 7px; border: 1px solid #e2e8f0; }
+  .outcome-table tr:nth-child(even) { background: #f8fafc; }
+  .outcome-table .ok { color: #15803d; font-weight: 700; }
+  /* ── Summary banner ── */
+  .summary-banner {
+    background: linear-gradient(90deg, #064e3b 0%, #065f46 50%, #0f766e 100%);
+    color: #ecfdf5; border-radius: 8px;
+    padding: 9px 18px;
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 20px;
+  }
+  .summary-banner .s-stat {
+    text-align: center;
+  }
+  .summary-banner .s-num { font-size: 1.3rem; font-weight: 800; color: #6ee7b7; display: block; }
+  .summary-banner .s-lbl { font-size: 0.68rem; font-weight: 700; text-transform: uppercase; color: #d1fae5; }
+  .summary-banner .s-divider { color: #34d399; font-size: 1.3rem; }
+  .summary-banner .s-note { font-size: 0.75rem; color: #d1fae5; line-height: 1.4; max-width: 320px; }
+  /* ── Detail card ── */
+  .detail-card {
+    background: #f8fafc; border: 1px solid var(--border);
+    border-left: 5px solid var(--primary); border-radius: 8px; padding: 10px 12px;
+  }
+  .detail-card h4 { margin: 0 0 6px 0; font-size: 0.84rem; color: var(--primary-dark); }
+  .detail-card ul { margin: 0; padding-left: 16px; font-size: 0.76rem; line-height: 1.5; }
+  .detail-card li { margin-bottom: 3px; }
+  .detail-card .highlight { color: #0f766e; font-weight: 700; }
+  .amber-card {
+    background: var(--amber-bg); border: 1px solid #fcd34d;
+    border-left: 5px solid var(--amber); border-radius: 8px; padding: 9px 12px;
+  }
+  .amber-card h4 { margin: 0 0 5px 0; font-size: 0.82rem; color: #92400e; }
+  .amber-card p  { margin: 0; font-size: 0.74rem; color: #78350f; line-height: 1.4; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .deck { margin: 0; padding: 0; max-width: 100%; gap: 0; }
+    .slide { box-shadow: none; border-radius: 0; height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <span class="title">DS3993 — Data Preprocessing Slide</span>
+  <div class="btns">
+    <button onclick="window.print()">🖨️ Print / Save PDF</button>
+  </div>
+</div>
+
+<div class="deck">
+  <section class="slide">
+
+    <!-- HEADER -->
+    <div class="slide-header">
+      <h2>4. Data Preprocessing Pipeline — From Raw Records to Clean Panel</h2>
+      <span class="speaker-pill">Presenter: E.J. Wijethilaka (Module 1)</span>
+    </div>
+
+    <!-- BODY -->
+    <div class="slide-body">
+
+      <!-- ── STEP ICON BAR ── -->
+      <div class="step-bar-wrap">
+        <div class="step-box">
+          <span class="s-icon">🔍</span>
+          <span class="s-title">Missing Data</span>
+          <span class="s-sub">Group-median imputation on Extent (Ha)</span>
+        </div>
+        <div class="step-arrow">▶</div>
+        <div class="step-box">
+          <span class="s-icon">🕐</span>
+          <span class="s-title">Backcasting</span>
+          <span class="s-sub">Price 2010–2015 constant-anchored from 2016 HARTI</span>
+        </div>
+        <div class="step-arrow">▶</div>
+        <div class="step-box">
+          <span class="s-icon">⚠️</span>
+          <span class="s-title">Anomaly Detection</span>
+          <span class="s-sub">MAD &gt; 4σ rule — 2 typo rows corrected</span>
+        </div>
+        <div class="step-arrow">▶</div>
+        <div class="step-box">
+          <span class="s-icon">📅</span>
+          <span class="s-title">Time Ordering</span>
+          <span class="s-sub">Season index + t-2 lag feature engineering</span>
+        </div>
+        <div class="step-arrow">▶</div>
+        <div class="step-box">
+          <span class="s-icon">✅</span>
+          <span class="s-title">Validation</span>
+          <span class="s-sub">Coverage audit — 240 rows, 0 nulls confirmed</span>
+        </div>
+      </div>
+
+      <!-- ── MAIN TWO-COL: Code screenshot + Detail table ── -->
+      <div class="two-col">
+
+        <!-- LEFT: code screenshots stacked -->
+        <div style="display:flex; flex-direction:column; gap:8px;">
+          <div class="code-fig">
+            <img src="slide_assets/code_anomaly_mad.png"
+                 alt="MAD Anomaly Detection Code" />
+            <div class="code-label">vegetable_model_prep.ipynb · Cell 7 — Robust MAD Z-Score (Threshold &gt; 4)</div>
+          </div>
+          <div class="code-fig">
+            <img src="slide_assets/code_time_ordering.png"
+                 alt="Time Ordering and t-2 Lag Code" />
+            <div class="code-label">vegetable_model_prep.ipynb · Cell 18 — Season Index + t-2 Lag Construction</div>
+          </div>
+        </div>
+
+        <!-- RIGHT: outcome table + detail card -->
+        <div style="display:flex; flex-direction:column; gap:9px;">
+          <table class="outcome-table">
+            <thead>
+              <tr>
+                <th>Step</th>
+                <th>What Was Done</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Missing Data</strong></td>
+                <td>Group-median per [Veg × District × Season]</td>
+                <td class="ok">0 nulls ✓</td>
+              </tr>
+              <tr>
+                <td><strong>Backcasting</strong></td>
+                <td>2010–2015 price: constant anchor from 2016</td>
+                <td class="ok">Identified ✓</td>
+              </tr>
+              <tr>
+                <td><strong>MAD &gt; 4</strong></td>
+                <td>NE Leeks 64,807 MT typo + Badulla KK extent</td>
+                <td class="ok">2 fixed ✓</td>
+              </tr>
+              <tr>
+                <td><strong>Time Order</strong></td>
+                <td>Season index + t-2 lags built per series</td>
+                <td class="ok">30 periods ✓</td>
+              </tr>
+              <tr>
+                <td><strong>Validation</strong></td>
+                <td>240 rows × 9 cols, 8 series coverage audit</td>
+                <td class="ok">PASS ✓</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="detail-card">
+            <h4>🔑 Key Decision: Why Start at 2010?</h4>
+            <ul>
+              <li>DOA production records exist from 2001</li>
+              <li>HARTI farmgate prices: <span class="highlight">reliable only from 2016</span></li>
+              <li>Going back to 2001 → 75% synthetic prices → invalid price model</li>
+              <li>2010 start gives <span class="highlight">t-2 lags from 2012</span> onwards (12 real training years)</li>
+            </ul>
+          </div>
+
+          <div class="amber-card">
+            <h4>⚠️ Price Model Restriction</h4>
+            <p>Farmgate &amp; Wholesale price models trained <strong>strictly on 2016–2024</strong> (real observed HARTI data). 2010–2015 backcast rows excluded from all price training, CV, and test evaluation.</p>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- ── SUMMARY BANNER ── -->
+      <div class="summary-banner">
+        <div class="s-stat">
+          <span class="s-num">240</span>
+          <span class="s-lbl">Total Observations</span>
+        </div>
+        <span class="s-divider">|</span>
+        <div class="s-stat">
+          <span class="s-num">2010–2024</span>
+          <span class="s-lbl">Production Data</span>
+        </div>
+        <span class="s-divider">|</span>
+        <div class="s-stat">
+          <span class="s-num">2016–2024</span>
+          <span class="s-lbl">Real Price Data (HARTI)</span>
+        </div>
+        <span class="s-divider">|</span>
+        <div class="s-stat">
+          <span class="s-num">0</span>
+          <span class="s-lbl">Null Values After Pipeline</span>
+        </div>
+        <span class="s-divider">|</span>
+        <div class="s-stat">
+          <span class="s-num">2</span>
+          <span class="s-lbl">Typos Corrected (MAD)</span>
+        </div>
+        <span class="s-divider">|</span>
+        <div class="s-note">
+          Prepared seasonal panel dataset for two-stage production &amp; farm-gate price forecasting.<br/>
+          <strong>8 crop-district series × 30 seasonal periods each.</strong>
+        </div>
+      </div>
+
+    </div><!-- end slide-body -->
+
+    <div class="slide-footer">
+      <span>DS3993 Final Project Presentation — KDU</span>
+      <span>Slide 4 of 20 · Data Preprocessing</span>
+    </div>
+
+  </section>
+</div>
+
+</body>
+</html>

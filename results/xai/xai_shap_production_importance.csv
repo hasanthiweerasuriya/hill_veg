@@ -1,0 +1,13 @@
+District,Feature_Code,Feature_Description,Ridge_Mean_Abs_SHAP,Ridge_Share_pct,RF_Mean_Abs_SHAP,RF_Share_pct
+Badulla,Log_Extent,"Proposed Cultivation Extent (Log Ha, t)",0.3569,38.2,0.3368,35.5
+Badulla,Log_Prod_Lag1,"Lagged Production (Log MT, t-1)",0.1978,21.2,0.1064,11.2
+Badulla,Log_Prod_Lag3,"Opposite-Season Production (Log MT, t-3)",0.1585,17.0,0.3721,39.2
+Badulla,Log_Yield_Lag1,"Previous Season Yield (Log MT/Ha, t-1)",0.0151,1.6,0.0314,3.3
+Badulla,Log_Yield_Lag2,"Same-Season Last Yr Yield (Log MT/Ha, t-2)",0.0788,8.4,0.0731,7.7
+Badulla,Rainfall_Lag1,"Previous Season Rainfall (mm, t-1)",0.1268,13.6,0.0293,3.1
+Nuwara Eliya,Log_Extent,"Proposed Cultivation Extent (Log Ha, t)",0.3752,42.7,0.3913,47.2
+Nuwara Eliya,Log_Prod_Lag1,"Lagged Production (Log MT, t-1)",0.1073,12.2,0.1346,16.2
+Nuwara Eliya,Log_Prod_Lag3,"Opposite-Season Production (Log MT, t-3)",0.1129,12.8,0.108,13.0
+Nuwara Eliya,Log_Yield_Lag1,"Previous Season Yield (Log MT/Ha, t-1)",0.028,3.2,0.0256,3.1
+Nuwara Eliya,Log_Yield_Lag2,"Same-Season Last Yr Yield (Log MT/Ha, t-2)",0.1977,22.5,0.1438,17.3
+Nuwara Eliya,Rainfall_Lag1,"Previous Season Rainfall (mm, t-1)",0.0576,6.6,0.0264,3.2

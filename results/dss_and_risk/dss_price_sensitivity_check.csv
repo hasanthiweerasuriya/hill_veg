@@ -1,0 +1,7 @@
+District,Specification,N_Test,Mean_Prod_Coef (StdUnits),Economic_Sign_Valid (<0),Test_RMSE_Nominal,Test_MAE_Nominal,Test_R2_Nominal
+Badulla,1. Lagged-Only Ridge (Fixed Price Across Extent Scenarios),24,0.0,N/A (Fixed),56.313,41.834,0.12
+Badulla,2. Two-Stage Ridge (+ Forecasted Current-Season Prod Change),24,-0.0336,True,59.285,44.519,0.025
+Badulla,3. Oracle Ridge (+ Actual Current-Season Prod Change),24,0.0121,False,56.373,41.832,0.118
+Nuwara Eliya,1. Lagged-Only Ridge (Fixed Price Across Extent Scenarios),24,0.0,N/A (Fixed),60.918,43.617,0.151
+Nuwara Eliya,2. Two-Stage Ridge (+ Forecasted Current-Season Prod Change),24,-0.0023,True,61.052,43.731,0.148
+Nuwara Eliya,3. Oracle Ridge (+ Actual Current-Season Prod Change),24,-0.0262,True,60.536,43.146,0.162

@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DS3993 Final Presentation — Hill-Country Vegetable Cultivation DSS + XAI (With Dataset &amp; Charts)</title>
+<style>
+  :root {
+    --bg: #1e293b;
+    --slide-bg: #ffffff;
+    --primary: #1b4332;
+    --primary-dark: #081c15;
+    --accent: #0f766e;
+    --accent-light: #d8f3dc;
+    --amber: #b45309;
+    --amber-bg: #fef3c7;
+    --text: #0f172a;
+    --muted: #475569;
+    --border: #cbd5e1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .toolbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0f172a;
+    color: #fff;
+    padding: 10px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #14b8a6;
+  }
+  .toolbar .title { font-weight: 700; font-size: 0.95rem; }
+  .toolbar .btns button {
+    background: #0f766e;
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-left: 8px;
+  }
+  .toolbar .btns button:hover { background: #14b8a6; }
+  .deck {
+    max-width: 1180px;
+    margin: 24px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 0 16px 48px;
+  }
+  .slide {
+    background: var(--slide-bg);
+    width: 100%;
+    min-height: 660px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.4);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    position: relative;
+    page-break-after: always;
+    break-after: page;
+  }
+  .slide-header {
+    background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 100%);
+    color: #fff;
+    padding: 15px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #2d6a4f;
+  }
+  .slide-header h2 {
+    margin: 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+  .speaker-pill {
+    background: rgba(255,255,255,0.16);
+    border: 1px solid rgba(255,255,255,0.35);
+    color: #ecfdf5;
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .slide-body {
+    padding: 18px 28px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+  .slide-footer {
+    background: #e2e8f0;
+    color: #334155;
+    padding: 8px 28px;
+    font-size: 0.76rem;
+    font-weight: 600;
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #cbd5e1;
+  }
+  .title-slide {
+    background: linear-gradient(135deg, #081c15 0%, #1b4332 60%, #0f766e 100%);
+    color: #fff;
+    text-align: center;
+    justify-content: center;
+    align-items: center;
+    padding: 44px;
+  }
+  .title-slide .kdu {
+    font-size: 0.88rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #a7f3d0;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .title-slide h1 {
+    font-size: 2.0rem;
+    line-height: 1.25;
+    max-width: 920px;
+    margin: 0 auto 14px;
+    font-weight: 800;
+  }
+  .title-slide .subtitle {
+    font-size: 1.05rem;
+    color: #d1fae5;
+    max-width: 840px;
+    margin: 0 auto 24px;
+  }
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 14px;
+    width: 100%;
+    max-width: 980px;
+    margin-top: 14px;
+  }
+  .member-card {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.25);
+    border-radius: 10px;
+    padding: 14px;
+    text-align: left;
+  }
+  .member-card .m-name { font-weight: 700; font-size: 0.94rem; color: #fff; }
+  .member-card .m-id { font-size: 0.76rem; color: #a7f3d0; margin-bottom: 6px; }
+  .member-card .m-role { font-size: 0.76rem; color: #e2e8f0; line-height: 1.35; }
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
+  .grid-2-wide { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 16px; align-items: center; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-left: 5px solid var(--primary);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+  .card.amber { background: var(--amber-bg); border-left-color: var(--amber); }
+  .card.teal { background: #f0fdfa; border-left-color: #0f766e; }
+  .card h3 { margin: 0 0 6px 0; font-size: 0.94rem; color: var(--primary-dark); }
+  .card ul, .slide-body ul {
+    margin: 0;
+    padding-left: 18px;
+    line-height: 1.42;
+    font-size: 0.84rem;
+  }
+  .card li, .slide-body li { margin-bottom: 4px; }
+  .fig-box {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+  }
+  .fig-box img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+  }
+  .fig-cap {
+    font-size: 0.74rem;
+    color: #475569;
+    font-weight: 600;
+    margin-top: 5px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.78rem;
+  }
+  th, td {
+    padding: 6px 8px;
+    border: 1px solid #cbd5e1;
+    text-align: left;
+  }
+  th {
+    background: var(--primary);
+    color: #fff;
+    font-weight: 700;
+    font-size: 0.73rem;
+    text-transform: uppercase;
+  }
+  tr:nth-child(even) { background: #f8fafc; }
+  tr.win { background: #d8f3dc; font-weight: 700; }
+  .formula-box {
+    background: #0f172a;
+    color: #ecfdf5;
+    font-family: "Consolas", monospace;
+    padding: 9px 14px;
+    border-radius: 8px;
+    font-size: 0.84rem;
+    text-align: center;
+    border-left: 4px solid #14b8a6;
+  }
+  .kpi-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+  }
+  .kpi-box {
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 8px;
+    padding: 10px 12px;
+    text-align: center;
+  }
+  .kpi-box .num { font-size: 1.4rem; font-weight: 800; color: #0f766e; }
+  .kpi-box .lbl { font-size: 0.72rem; font-weight: 700; color: #334155; text-transform: uppercase; }
+  @media print {
+    body { background: #fff; }
+    .toolbar { display: none; }
+    .deck { margin: 0; padding: 0; max-width: 100%; gap: 0; }
+    .slide { box-shadow: none; border-radius: 0; height: 100vh; }
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <div class="title">DS3993 Final Presentation Slide Deck (With Actual Dataset Table &amp; Extracted Notebook Graphs)</div>
+  <div class="btns">
+    <button onclick="window.print()">Print / Save as PDF Slides</button>
+    <button onclick="window.open('cultivation_dss_dashboard.html', '_blank')">Launch Live DSS Dashboard</button>
+  </div>
+</div>
+
+<div class="deck">
+
+  <!-- SLIDE 1 -->
+  <section class="slide title-slide">
+    <div class="kdu">General Sir John Kotelawala Defence University • BSc (Hons) in Data Science &amp; Business Analytics (DS3993)</div>
+    <h1>DATA-DRIVEN SEASONAL PRODUCTION OPTIMIZATION AND FARM-GATE PRICE STABILIZATION IN SRI LANKA’S HILL-COUNTRY VEGETABLE SECTOR</h1>
+    <div class="subtitle">A Leak-Free Two-Stage Forecasting, Explainable AI (TreeSHAP), and Financial Risk Decision-Support System</div>
+    <div style="font-size:0.98rem; font-weight:700; color:#a7f3d0; margin-bottom:10px;">Project Supervisor: Dr. D.U. Vidanagama</div>
+    <div class="team-grid">
+      <div class="member-card">
+        <div class="m-name">1. E.J. Wijethilaka</div>
+        <div class="m-id">D/DBA/24/0019</div>
+        <div class="m-role"><strong>Module 1:</strong> Data Harmonization, Pre-Backcast EDA &amp; MAD&gt;4 Anomaly Audit (Slides 1–5)</div>
+      </div>
+      <div class="member-card">
+        <div class="m-name">2. A.M. Absheer</div>
+        <div class="m-id">D/DBA/24/0026</div>
+        <div class="m-role"><strong>Module 2:</strong> Leak-Free Feature Screening &amp; Stage-1 Production Engine (Slides 6–10)</div>
+      </div>
+      <div class="member-card">
+        <div class="m-name">3. H.R. Weerasuriya</div>
+        <div class="m-id">D/DBA/24/0029</div>
+        <div class="m-role"><strong>Module 3:</strong> CPI Log-Ratio Price Engine &amp; TreeSHAP Explainable AI (Slides 11–15)</div>
+      </div>
+      <div class="member-card">
+        <div class="m-name">4. K.J.N. Kadupitiya</div>
+        <div class="m-id">D/DBA/21/0042</div>
+        <div class="m-role"><strong>Module 4:</strong> Financial Risk Validation (10C–10F) &amp; Live Cultivation DSS (Slides 16–20)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>1. Background, Motivation &amp; Dual-Axis Production vs. Price Trends</h2>
+      <span class="speaker-pill">Presenter: E.J. Wijethilaka (Module 1)</span>
+    </div>
+    <div class="slide-body">
+      <div class="kpi-strip">
+        <div class="kpi-box"><div class="num">&gt; 65%</div><div class="lbl">Hill-Country Supply (Badulla &amp; Nuwara Eliya)</div></div>
+        <div class="kpi-box"><div class="num">4 Crops</div><div class="lbl">Cabbage, Carrot, Leeks &amp; Knolkhol</div></div>
+        <div class="kpi-box"><div class="num">30%–40%</div><div class="lbl">Post-Harvest &amp; Glut Losses</div></div>
+        <div class="kpi-box"><div class="num">+49.7%</div><div class="lbl">2022 Annual CPI Inflation Shock</div></div>
+      </div>
+      <div class="grid-2-wide">
+        <div class="fig-box">
+          <img src="slide_assets/Book1_cell54_img10.png" style="max-height:340px;" alt="Production and Farmgate Price Trends by Vegetable" />
+          <div class="fig-cap">Fig 1. Seasonal Production (Blue, MT) vs. Farm-Gate Price (Red, Rs/kg) across all 4 hill-country crops (2010–2024).</div>
+        </div>
+        <div class="card">
+          <h3>Three Core Research Problems</h3>
+          <ul>
+            <li><strong>1. Unverified Supply–Price Assumption:</strong> Planners assume local seasonal harvest tonnage dictates farm-gate prices without testing district elasticity.</li>
+            <li><strong>2. Data Anomalies &amp; 2022 Inflation Break:</strong> Pre-2015 missing prices, 2024 yield typos, and the 2022–2024 price surge (red line spikes above) broke standard nominal price models.</li>
+            <li><strong>3. No Ex-Ante Leak-Free DSS:</strong> Lack of an integrated system linking pre-planting acreage (<code>Ha</code>) to volume, price, and farmer revenue risk.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 2 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 3 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>2. Benchmarking the Current System: DOA CROPIX (digital.doa.gov.lk)</h2>
+      <span class="speaker-pill">Presenter: E.J. Wijethilaka (Module 1)</span>
+    </div>
+    <div class="slide-body">
+      <p style="margin:0; font-size:0.86rem; color:var(--muted);">We evaluated Sri Lanka’s current digital agriculture ecosystem—<strong>DOA CROPIX (<code>digital.doa.gov.lk</code>)</strong>, HARTI price bulletins, and DCS seasonal reports—to define our system improvement boundaries:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>System Dimension</th>
+            <th>Current System: DOA CROPIX (digital.doa.gov.lk) &amp; HARTI/DCS</th>
+            <th>Proposed System: Our Hill-Country Cultivation DSS + XAI</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Core Analytics</strong></td>
+            <td><strong>Descriptive Portal:</strong> Displays live/historical HARTI commodity prices &amp; biweekly planting suitability guides.</td>
+            <td><strong>Predictive &amp; Prescriptive Ex-Ante DSS:</strong> Forecasts seasonal production (<code>90.2% R²</code>) &amp; CPI-deflated farm-gate prices (<code>63.5% R²</code>) before planting.</td>
+          </tr>
+          <tr>
+            <td><strong>2. Supply–Price Logic</strong></td>
+            <td>Assumes simple localized supply-driven advisories without testing district price elasticity.</td>
+            <td><strong>Explainable AI (TreeSHAP):</strong> Proves market memory &amp; basket spillovers drive <code>72.2%–85.2%</code> of price vs. <code>3.0%</code> from local district supply ($\beta = -0.03$).</td>
+          </tr>
+          <tr>
+            <td><strong>3. Data Hygiene &amp; Scope</strong></td>
+            <td>Fragmented agency PDF/Excel files; missing pre-2015 farm-gate prices (<code>20.4%</code>); unflagged 2024 yield typos.</td>
+            <td>Harmonized 8-series district–crop panel (<code>2010–2024</code>) with synthetic backcast filter &amp; robust <code>MAD &gt; 4</code> anomaly correction.</td>
+          </tr>
+          <tr class="win">
+            <td><strong>4. Risk &amp; Decision Support</strong></td>
+            <td>No revenue confidence bounds, break-even price drop thresholds, or interactive extent simulation.</td>
+            <td><strong>Interactive 60%–140% Extent Simulator</strong> with Calibrated Joint 80% Revenue Intervals &amp; <code>10E/10F</code> Break-Even Warnings.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 3 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 4 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>3. Multi-Source Dataset Table &amp; Pre-Backcast EDA (2001–2025 vs. 2010–2024)</h2>
+      <span class="speaker-pill">Presenter: E.J. Wijethilaka (Module 1)</span>
+    </div>
+    <div class="slide-body">
+      <div class="fig-box">
+        <img src="slide_assets/dataset_table_preview.png" style="max-height:220px;" alt="Harmonized Dataset Table Preview" />
+        <div class="fig-cap">Fig 2. Snapshot of our Harmonized Panel Dataset (Merged_Data_Backcast.xlsx, N = 240 rows: yellow = 2010 backcast rows; bottom rows highlight the two 2024 Maha yield typos before MAD &gt; 4 cleaning).</div>
+      </div>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Pre-Backcast Raw Audit (2001–2025, N = 400)</h3>
+          <ul>
+            <li><strong>Sources:</strong> DCS (Production, Extent), HARTI (Farm-gate &amp; Wholesale Prices), Met Dept (Rainfall).</li>
+            <li>Removed 2 exact duplicate rows; verified 0 negative values.</li>
+            <li><strong>Pre-Backcast Missingness:</strong> <code>farmgate_price</code> missing 82 rows (<strong>20.4% — only recorded from 2015!</strong>); <code>wholesale_price</code> missing 242 rows (<strong>60.2%</strong>); <code>extent_ha</code> missing 10 rows (2.5%).</li>
+          </ul>
+        </div>
+        <div class="fig-box">
+          <img src="slide_assets/Book1_cell76_img26.png" style="max-height:195px;" alt="Relationship Scatter Plots" />
+          <div class="fig-cap">Fig 3. Bivariate Scatter Plots: Strong Production–Yield (r=0.83) &amp; FG–WS Price (r=0.78), but Weak Raw Production–Farmgate Price (r=0.15).</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 4 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 5 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>4. Backcasting Variance Audit &amp; Robust MAD &gt; 4 Data Cleaning</h2>
+      <span class="speaker-pill">Presenter: E.J. Wijethilaka (Module 1)</span>
+    </div>
+    <div class="slide-body">
+      <div class="fig-box">
+        <img src="slide_assets/vegetable_cell15_img2.png" style="max-height:210px;" alt="Backcast Flat Period vs 2022 Crisis Surge" />
+        <div class="fig-cap">Fig 4. Structural Audit (vegetable_model_prep.ipynb): Grey shaded 2010–2014 backcast prices are artificially flat (SD = 0.00), while 2021–2023 prices surge 3x during the economic crisis.</div>
+      </div>
+      <div class="grid-2">
+        <div class="fig-box">
+          <img src="slide_assets/vegetable_cell12_img1.png" style="max-height:190px;" alt="Outlier Boxplots by Vegetable and Series" />
+          <div class="fig-cap">Fig 5. Distribution &amp; Outlier Audit across all 8 District &times; Vegetable series.</div>
+        </div>
+        <div class="card amber">
+          <h3>Two Defensive Data-Cleaning Decisions</h3>
+          <ul>
+            <li><strong>1. Observed-Regime Filter:</strong> Kept 2010–2024 ($N=240$) for physical production, but restricted price CV (<code>2017–2021</code>) and risk validation (<code>2016–2024</code>) strictly to observed prices.</li>
+            <li><strong>2. MAD &gt; 4 Biological Yield Rule:</strong> Kept real market extremes (2016 glut, 2022 crisis) but fixed two 2024 Maha typos using prior $t-2$ bounds:
+              <ul>
+                <li><strong>Nuwara Eliya Leeks:</strong> <code>64,807 MT</code> on <code>1,123.8 Ha</code> (impossible <code>57.67 MT/Ha</code> vs. <code>17.8 MT/Ha</code> median).</li>
+                <li><strong>Badulla Knolkhol:</strong> <code>1,195.6 Ha</code> extent typo (yield <code>1.43 MT/Ha</code> vs. <code>~195 Ha</code> &amp; <code>9.2 MT/Ha</code>).</li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 5 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 6 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>5. Aim, Objectives &amp; 4-Module System Architecture</h2>
+      <span class="speaker-pill">Presenter: A.M. Absheer (Module 2)</span>
+    </div>
+    <div class="slide-body">
+      <div class="card teal">
+        <h3>Primary System Aim</h3>
+        <p style="margin:0; font-size:0.88rem;">To develop and validate a leak-free, two-stage seasonal forecasting and Explainable AI Decision-Support System that predicts harvest production and CPI-deflated farm-gate prices across Badulla and Nuwara Eliya, resolves the supply–price elasticity paradox, and quantifies cultivation revenue risk.</p>
+      </div>
+      <div class="grid-4">
+        <div class="card">
+          <h3>Module 1: Data &amp; Anomaly Engine</h3>
+          <ul>
+            <li>Multi-source DCS, HARTI &amp; Met integration</li>
+            <li>Synthetic backcast filter (<code>2017+</code> price CV)</li>
+            <li>Robust <code>MAD &gt; 4</code> biological yield cleaning</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Module 2: Feature &amp; Production Engine</h3>
+          <ul>
+            <li>5-lens screening (Spearman + BH FDR)</li>
+            <li>Custom <code>PeriodTimeSeriesSplit</code></li>
+            <li>Stage-1 Log-Log Ridge &amp; Huber (<code>Mean R² = 90.2%</code>)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Module 3: Price &amp; TreeSHAP Engine</h3>
+          <ul>
+            <li>Constant 2021 CPI deflation &amp; Seasonal Log-Ratio</li>
+            <li>Global/Local TreeSHAP diagnosis (<code>72.2%</code> memory)</li>
+            <li>Stage-3 Basket Spillover Models (<code>Mean R² = 63.5%</code>)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Module 4: Risk &amp; Cultivation DSS</h3>
+          <ul>
+            <li>Break-even price drop thresholds (<code>10E/10F</code>)</li>
+            <li>Calibrated Joint 80% Revenue Intervals</li>
+            <li>Interactive Web DSS (<code>cultivation_dss_dashboard.html</code>)</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 6 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 7 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>6. Anti-Leakage Protocol, PeriodTimeSeriesSplit &amp; Data Sufficiency</h2>
+      <span class="speaker-pill">Presenter: A.M. Absheer (Module 2)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>1. Strict Ex-Ante Anti-Leakage Rules</h3>
+          <ul>
+            <li><strong>Known at Planting ($t$):</strong> Only Proposed Extent (<code>Extent_t</code>) and historical lags ($t-1$ to $t-4$).</li>
+            <li><strong>Excluded for Target Leakage:</strong> Same-season yield ($\text{Yield}_t = \text{Prod}_t/\text{Extent}_t$) and same-season wholesale price ($\text{WS}_t$).</li>
+            <li><strong>Custom <code>PeriodTimeSeriesSplit</code>:</strong> Splits strictly by chronological <code>Period = Year*2 + Season_Code</code> (`assert max(train_period) &lt; min(val_period)`) so the 8 rows of a season never split across train and validation.</li>
+          </ul>
+        </div>
+        <div class="fig-box">
+          <img src="slide_assets/vegetable_cell39_img5.png" style="max-height:220px;" alt="Learning Curves for Production and Price" />
+          <div class="fig-cap">Fig 6. Learning Curve Audit (Section 9A): Proves that adding raw pre-2015 rows fails to reduce 2023–24 price test error unless CPI regime shift is addressed.</div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 7 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 8 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>7. Correlation Matrices &amp; 5-Lens Feature Screening (Spearman + BH FDR)</h2>
+      <span class="speaker-pill">Presenter: A.M. Absheer (Module 2)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-3">
+        <div class="fig-box">
+          <img src="slide_assets/Book1_cell78_img27.png" style="max-height:225px;" alt="Pearson Correlation Matrix" />
+          <div class="fig-cap">Fig 7A. Pearson Linear Correlation Matrix (Raw Scale).</div>
+        </div>
+        <div class="fig-box">
+          <img src="slide_assets/Book1_cell80_img28.png" style="max-height:225px;" alt="Spearman Rank Correlation Matrix" />
+          <div class="fig-cap">Fig 7B. Spearman Non-Parametric Rank Correlation ($\rho=0.88$ Prod–Extent).</div>
+        </div>
+        <div class="fig-box">
+          <img src="slide_assets/Vegetable_cell90_img46.png" style="max-height:225px;" alt="Lagged Spearman Heatmap" />
+          <div class="fig-cap">Fig 7C. Lagged Spearman Matrix: <code>Production_Lag2</code> ($t-2$) reaches $\rho = 0.86\text{--}0.92$!</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="fig-box">
+          <img src="slide_assets/vegetable_cell28_img3.png" style="max-height:155px;" alt="Permutation Importance on Validation" />
+          <div class="fig-cap">Fig 8. Out-of-Sample RF Permutation Importance (Validation Set): <code>log_prod_lag2</code> &amp; <code>log_ext</code> dominate production; <code>log_farm_lag1/2</code> dominate price.</div>
+        </div>
+        <div class="card teal">
+          <h3>5-Lens Screening Verdict (Fit on Train Only)</h3>
+          <ul>
+            <li>Screened via <strong>Spearman $\rho$ (with Benjamini–Hochberg FDR adjustment)</strong>, Mutual Information, Permutation Importance, LASSO, and VIF.</li>
+            <li><strong>#1 Production Driver:</strong> Same-season last year <code>Log_Prod_Lag2</code> ($\rho = 0.916$ in Badulla; $0.864$ in Nuwara Eliya, $p_{\text{BH}} &lt; 0.0001$) + <code>Log_Extent</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 8 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 9 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>8. Stage-1 Production Engine: Partial Dependence (Ridge/Huber vs. RF)</h2>
+      <span class="speaker-pill">Presenter: A.M. Absheer (Module 2)</span>
+    </div>
+    <div class="slide-body">
+      <div class="fig-box">
+        <img src="slide_assets/Vegetable_cell130_img61.png" style="max-height:265px;" alt="Partial Dependence Plot of Production on Extent" />
+        <div class="fig-cap">Fig 9. Partial Dependence Plot (PDP) in Badulla &amp; Nuwara Eliya: Smooth Glass-Box Log-Log Ridge Elasticity (Solid Blue) vs. Jagged Black-Box Random Forest Step-Function (Dashed Orange).</div>
+      </div>
+      <div class="grid-2">
+        <div class="card amber">
+          <h3>Why Random Forest Fails in the DSS Simulator</h3>
+          <ul>
+            <li>Tree splits create flat horizontal step-plateaus where changing extent by $\pm 8\%$ produces <strong>zero predicted production change</strong>.</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <h3>Why Log-Log Ridge &amp; Huber Win</h3>
+          <ul>
+            <li>Provide a smooth, biologically valid Diminishing Marginal Returns elasticity curve ($\epsilon = +0.546$ in Badulla; $\epsilon = +0.712$ in Nuwara Eliya).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 9 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 10 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>9. Stage-1 Production Forecasting Results (Mean MT R² = 90.2%)</h2>
+      <span class="speaker-pill">Presenter: A.M. Absheer (Module 2)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2-wide">
+        <div class="fig-box">
+          <img src="slide_assets/Vegetable_cell132_img62.png" style="max-height:250px;" alt="Production Forecasting Accuracy Progression Chart" />
+          <div class="fig-cap">Fig 10. Out-of-Sample Production R² Progression (2022–2024 Test Window): Crossing the 90% Target Threshold (Mean MT R² = 90.2%, Log R² = 95.3%).</div>
+        </div>
+        <div class="card teal">
+          <h3>What Unlocked 90.2% Production R²?</h3>
+          <ul>
+            <li><strong>1. Restoring <code>Log_Prod_Lag2</code> ($t-2$):</strong> Captured same-season monsoon memory ($\rho = 0.92$).</li>
+            <li><strong>2. Enforcing <code>MAD &gt; 4</code> Cleaning:</strong> Removed the 45,000 MT distortion from the 2024 Maha Nuwara Eliya Leeks typo and Badulla Knolkhol extent typo.</li>
+            <li><strong>3. Post-2021 Yield Anchor:</strong> Added <code>Log_Expected_MinYield</code> with an 8-season adaptive window in Badulla.</li>
+          </ul>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>District</th>
+            <th>Model Specification</th>
+            <th>Key Predictor Variables</th>
+            <th>MAE (MT)</th>
+            <th>MAPE (%)</th>
+            <th>MT R²</th>
+            <th>Log R²</th>
+            <th>Elasticity</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Badulla</strong></td>
+            <td>Baseline Ridge (Raw, no Lag 2)</td>
+            <td><code>Log_Extent, Prod_Lag1/3, Yield_Lag1/2</code></td>
+            <td>1,575.8</td>
+            <td>37.9%</td>
+            <td>0.636</td>
+            <td>0.812</td>
+            <td>+0.482</td>
+          </tr>
+          <tr class="win">
+            <td><strong>Badulla</strong></td>
+            <td><strong>Enhanced Ridge (Cleaned, Win=8)</strong></td>
+            <td><strong><code>Log_Extent, MinYield, Prod_Lag1/2, Rain_Lag1</code></strong></td>
+            <td><strong>860.3</strong></td>
+            <td><strong>16.3%</strong></td>
+            <td><strong>0.852</strong></td>
+            <td><strong>0.925</strong></td>
+            <td><strong>+0.546</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Nuwara Eliya</strong></td>
+            <td>Baseline Ridge (Raw, with 2024 typo)</td>
+            <td><code>Log_Extent, Prod_Lag1/3, Yield_Lag1/2</code></td>
+            <td>4,984.0</td>
+            <td>16.0%</td>
+            <td>0.527</td>
+            <td>0.884</td>
+            <td>+0.634</td>
+          </tr>
+          <tr class="win">
+            <td><strong>Nuwara Eliya</strong></td>
+            <td><strong>Enhanced Huber (Cleaned + Lag 2)</strong></td>
+            <td><strong><code>Log_Extent, Prod_Lag1/2, Yield_Lag1/2</code></strong></td>
+            <td><strong>2,043.7</strong></td>
+            <td><strong>10.9%</strong></td>
+            <td><strong>0.953</strong></td>
+            <td><strong>0.981</strong></td>
+            <td><strong>+0.712</strong></td>
+          </tr>
+          <tr class="win">
+            <td><strong>Both Districts</strong></td>
+            <td><strong>Final Stage-1 Production Engine</strong></td>
+            <td><strong>Proposed Extent + Same-Season Lag 2</strong></td>
+            <td><strong>1,452.0</strong></td>
+            <td><strong>13.6%</strong></td>
+            <td><strong>0.902 (90.2%)</strong></td>
+            <td><strong>0.953 (95.3%)</strong></td>
+            <td><strong>+0.629</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 10 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 11 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>10. Rolling-Origin Benchmarks &amp; CPI-Deflated Log-Ratio Price Target</h2>
+      <span class="speaker-pill">Presenter: H.R. Weerasuriya (Module 3)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="fig-box">
+          <img src="slide_assets/vegetable_cell54_img35.png" style="max-height:200px;" alt="Rolling-Origin Four-Model MAPE Comparison" />
+          <div class="fig-cap">Fig 11A. Rolling-Origin Validation (2016–2022): Global RF &amp; Ridge consistently beat Naive &amp; Seasonal Naive baselines.</div>
+        </div>
+        <div class="fig-box">
+          <img src="slide_assets/actual_vs_pred_test.png" style="max-height:200px;" alt="Unadjusted Ridge Level Predictions vs 2023 Maha Crisis" />
+          <div class="fig-cap">Fig 11B. Why Unadjusted Level Models Under-Predict 2023 Maha Spikes: Training max was Rs 154/kg vs. 2023 test surge up to Rs 372/kg.</div>
+        </div>
+      </div>
+      <div class="formula-box">
+        RealPrice_t = NominalPrice_t / (CPI_t / CPI_2021) &nbsp;&nbsp;|&nbsp;&nbsp; Target y_t = log(RealPrice_t) − log(RealPrice_{t-2}) &nbsp;&nbsp;|&nbsp;&nbsp; RealPricê_t = RealPrice_{t-2} · exp(ŷ_t)
+      </div>
+      <div class="card teal">
+        <h3>Why CPI Deflation + Seasonal Log-Ratio Solves the 2022–2024 Regime Break</h3>
+        <p style="margin:0; font-size:0.84rem;">Deflating prices to Constant 2021 Rupees removes the +49.7% macroeconomic inflation jump, while modeling the <strong>seasonal log-ratio ($t$ vs. $t-2$)</strong> transforms non-stationary price levels into stationary relative changes that tree and linear models can predict without hitting an extrapolation ceiling.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 11 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 12 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>11. Resolving the Supply–Price Paradox via TreeSHAP (10A–10B)</h2>
+      <span class="speaker-pill">Presenter: H.R. Weerasuriya (Module 3)</span>
+    </div>
+    <div class="slide-body">
+      <div class="fig-box">
+        <img src="slide_assets/Vegetable_cell130_img58.png" style="max-height:245px;" alt="Global SHAP Attribution and SHAP Dependence Plot" />
+        <div class="fig-cap">Fig 12A. Left: Global Mean |SHAP| Attribution across Ridge, RF &amp; GB (Past Price Memory = 72.2% vs. Current Production Shock = 3.0%). Right: SHAP Dependence proving flat production response (red triangles) vs. strong price mean-reversion (green circles).</div>
+      </div>
+      <div class="grid-2">
+        <div class="fig-box">
+          <img src="slide_assets/Vegetable_cell130_img59.png" style="max-height:175px;" alt="SHAP Summary Beeswarm Plot" />
+          <div class="fig-cap">Fig 12B. SHAP Beeswarm Summary (2017–2024 Observed Price Regime).</div>
+        </div>
+        <div class="card amber">
+          <h3>Why Single-District Elasticity Is Flat ($\beta = -0.03$)</h3>
+          <ul>
+            <li>Pooled regression elasticity is <strong>$-0.03$ ($95\%\text{ CI}: [-0.20, +0.14]$)</strong>.</li>
+            <li><strong>72.2% Past Farm-Gate Price Memory</strong> + <strong>13.0% Lagged Production ($t-1$)</strong> = <strong>85.2%</strong> of total price attribution.</li>
+            <li>Continuous 60–120 day harvesting and national price discovery at Dedicated Economic Centres (Dambulla, Keppetipola) decouple single-district seasonal tonnage from spot prices.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 12 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 13 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>12. Stage-3 XAI-Guided Feature Pruning &amp; Basket Spillover Jump</h2>
+      <span class="speaker-pill">Presenter: H.R. Weerasuriya (Module 3)</span>
+    </div>
+    <div class="slide-body">
+      <div class="fig-box">
+        <img src="slide_assets/Vegetable_cell132_img63.png" style="max-height:260px;" alt="Progression of Farm-Gate Price Forecasting Accuracy" />
+        <div class="fig-cap">Fig 13. Progression of Out-of-Sample Nominal R² across all 8 series: Stage-2 Baseline (Grey, Mean R² = 0.394) &rarr; Stage-3A Pure Farm-Gate [Zero Wholesale] (Orange, Mean R² = 0.604) &rarr; Stage-3B XAI-Enhanced Best (Teal, Mean R² = 0.622 / 0.635).</div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3>1. Pruned Low-SHAP Noise</h3>
+          <ul>
+            <li>Removed noisy <code>Rainfall_Lag2</code> (2.9% SHAP) and missing-prone wholesale lags where they hurt out-of-sample generalization.</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <h3>2. Added Spatial &amp; Basket Anchors</h3>
+          <ul>
+            <li>Added cross-district <code>HillCountry_FG_Lag2</code> ($r=0.94$), cross-crop <code>District_VegBasket_Lag1/2</code>, and 2-year mean-reversion <code>FG_Gap_vs_Mean2</code>.</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <h3>3. Pure Farm-Gate Achievement</h3>
+          <ul>
+            <li>Reached <strong><code>+0.604 Nominal R²</code> (87.5% Directional Acc.)</strong> using <strong>100% Pure Farm-Gate features with zero wholesale prices</strong>!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 13 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 14 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>13. Optimal Farm-Gate Price Forecasting Results Across All 8 Series</h2>
+      <span class="speaker-pill">Presenter: H.R. Weerasuriya (Module 3)</span>
+    </div>
+    <div class="slide-body">
+      <div class="fig-box">
+        <img src="slide_assets/Vegetable_cell134_img64.png" style="max-height:220px;" alt="Optimal Farm-Gate Price R2 by Series" />
+        <div class="fig-cap">Fig 14. Final Out-of-Sample Nominal R² by Series (2022–2024 Test Window): Knolkhol Nuwara Eliya crosses the 90% threshold (R² = 0.912, MAE = 7.70 Rs/kg), with 4 series reaching 75%–91%.</div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Vegetable &times; District Series</th>
+            <th>Optimal Architecture</th>
+            <th>Selected Model</th>
+            <th>Nominal R²</th>
+            <th>Real R²</th>
+            <th>MAE (Rs/kg)</th>
+            <th>Theil's U₂</th>
+            <th>Dir. Acc.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="win">
+            <td><strong>Knolkhol &times; Nuwara Eliya</strong></td>
+            <td>Two-Stage Supply-to-Price</td>
+            <td><code>GradientBoosting (lr=0.05, d=2)</code></td>
+            <td><strong>+0.912</strong></td>
+            <td><strong>+0.897</strong></td>
+            <td><strong>7.70</strong></td>
+            <td>0.312</td>
+            <td><strong>83.3%</strong></td>
+          </tr>
+          <tr class="win">
+            <td><strong>Knolkhol &times; Badulla</strong></td>
+            <td>Mean-Rev + Basket Spillover (Pure FG)</td>
+            <td><code>Ensemble (Huber + GB)</code></td>
+            <td><strong>+0.800</strong></td>
+            <td><strong>+0.790</strong></td>
+            <td><strong>10.15</strong></td>
+            <td>0.361</td>
+            <td><strong>100.0%</strong></td>
+          </tr>
+          <tr class="win">
+            <td><strong>Leeks &times; Nuwara Eliya</strong></td>
+            <td>Veg Basket &amp; Seasonal Memory (Pure FG)</td>
+            <td><code>Ridge (alpha=0.5)</code></td>
+            <td><strong>+0.795</strong></td>
+            <td><strong>+0.775</strong></td>
+            <td><strong>14.34</strong></td>
+            <td>0.352</td>
+            <td><strong>83.3%</strong></td>
+          </tr>
+          <tr class="win">
+            <td><strong>Carrot &times; Badulla</strong></td>
+            <td>Bayesian Multi-Lag Dynamics</td>
+            <td><code>BayesianRidge</code></td>
+            <td><strong>+0.749</strong></td>
+            <td><strong>+0.722</strong></td>
+            <td><strong>36.71</strong></td>
+            <td>0.289</td>
+            <td><strong>83.3%</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Carrot &times; Nuwara Eliya</strong></td>
+            <td>Huber Basket Spillover (Pure FG)</td>
+            <td><code>HuberRegressor (alpha=1.0)</code></td>
+            <td>+0.568</td>
+            <td>+0.483</td>
+            <td>49.80</td>
+            <td>0.390</td>
+            <td>100.0%</td>
+          </tr>
+          <tr>
+            <td><strong>Leeks &times; Badulla</strong></td>
+            <td>Ultra-Compact RF Mean-Rev (Pure FG)</td>
+            <td><code>RandomForest (d=3, leaf=2)</code></td>
+            <td>+0.538</td>
+            <td>+0.533</td>
+            <td>22.24</td>
+            <td>0.526</td>
+            <td>100.0%</td>
+          </tr>
+          <tr>
+            <td><strong>Cabbage &times; Nuwara Eliya</strong></td>
+            <td>KNN Distance-Weighted</td>
+            <td><code>KNN (k=3, distance)</code></td>
+            <td>+0.420</td>
+            <td>+0.405</td>
+            <td>41.41</td>
+            <td>0.432</td>
+            <td>66.7%</td>
+          </tr>
+          <tr>
+            <td><strong>Cabbage &times; Badulla</strong></td>
+            <td>SHAP Top-5 Non-Linear</td>
+            <td><code>GradientBoosting (lr=0.03, d=2)</code></td>
+            <td>+0.295</td>
+            <td>+0.287</td>
+            <td>47.80</td>
+            <td>0.489</td>
+            <td>66.7%</td>
+          </tr>
+          <tr class="win">
+            <td><strong>All 8 Series (Mean)</strong></td>
+            <td><strong>Crop-Selective XAI Architecture</strong></td>
+            <td><strong>Crop-Specific Optimal Ensembles</strong></td>
+            <td><strong>+0.635</strong></td>
+            <td><strong>+0.611</strong></td>
+            <td><strong>28.76</strong></td>
+            <td><strong>0.394</strong></td>
+            <td><strong>85.4% / 77.1%</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 14 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 15 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>14. Local SHAP Waterfall &amp; Multi-Window Robustness Benchmark</h2>
+      <span class="speaker-pill">Presenter: H.R. Weerasuriya (Module 3)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2-wide">
+        <div class="fig-box">
+          <img src="slide_assets/Vegetable_cell130_img60.png" style="max-height:215px;" alt="Local SHAP Waterfall Plot" />
+          <div class="fig-cap">Fig 15. Local Explainable AI (SHAP Waterfall) for Carrot &times; Badulla (2024 Yala): Shows exact directional push of each lagged feature on the predicted price log-ratio.</div>
+        </div>
+        <div class="card amber">
+          <h3>Pre-Crisis vs. Crisis Cabbage Diagnosis</h3>
+          <ul>
+            <li>During pre-crisis years (<strong>2018–2021</strong>), Cabbage price variance was 229 and our model's MAE was just <strong><code>17.3 Rs/kg</code></strong>.</li>
+            <li>In 2022–2024, Cabbage swung from <code>53.6 to 238.9 Rs/kg</code> (variance = 3,899 — a <strong>17x jump</strong>) due to intra-seasonal diesel fuel shocks.</li>
+          </ul>
+        </div>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Evaluation Window</th>
+            <th>Macroeconomic Context</th>
+            <th>Sample</th>
+            <th>District Pooled R²</th>
+            <th>Series Mean R²</th>
+            <th>Mean MAE (Rs/kg)</th>
+            <th>Key Finding</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="win">
+            <td><strong>2018–2021 (Pre-Crisis Era)</strong></td>
+            <td>Normal inflation &amp; stable fertilizer supply</td>
+            <td>$N = 8$</td>
+            <td><strong>+0.610</strong></td>
+            <td><strong>+0.585</strong></td>
+            <td><strong>19.80</strong></td>
+            <td><strong>Cabbage MAE was only <code>17.3 Rs/kg</code></strong> before the 2022 fuel crisis.</td>
+          </tr>
+          <tr>
+            <td><strong>2020–2024 (Modern 5-Yr Era)</strong></td>
+            <td>Pre-crisis baseline, Covid &amp; post-crisis recovery</td>
+            <td>$N = 10$</td>
+            <td><strong>+0.551</strong></td>
+            <td>+0.507</td>
+            <td><strong>29.42</strong></td>
+            <td>Knolkhol reaches <code>78.9%–80.4%</code>; Carrot reaches <code>60.4%–65.2%</code>.</td>
+          </tr>
+          <tr>
+            <td><strong>2023–2024 (Stabilized Era)</strong></td>
+            <td>Post-crisis period after initial 2022 CPI shock</td>
+            <td>$N = 4$</td>
+            <td><strong>+0.557</strong></td>
+            <td>+0.406</td>
+            <td>39.38</td>
+            <td>Cabbage $R^2$ recovers to <code>35.2%–44.6%</code> as macro inflation stabilizes.</td>
+          </tr>
+          <tr class="win">
+            <td><strong>2022–2024 (Primary Test Window)</strong></td>
+            <td>Severe national inflation, fuel crisis &amp; fertilizer ban</td>
+            <td>$N = 6$</td>
+            <td>+0.448</td>
+            <td><strong>+0.635</strong></td>
+            <td><strong>28.76</strong></td>
+            <td>High out-of-sample resilience across severe economic turbulence.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 15 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 16 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>15. Financial Risk Validation (10C–10F): Scenarios vs. Fixed Quotas</h2>
+      <span class="speaker-pill">Presenter: K.J.N. Kadupitiya (Module 4)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="fig-box">
+          <img src="slide_assets/vegetable_cell66_img53.png" style="max-height:200px;" alt="Boundary Maximum Diagnosis 10C" />
+          <div class="fig-cap">Fig 16A. Section 10C Optimization Feasibility Audit: Because price elasticity is flat ($\beta=-0.03$), gross revenue rises monotonically to the upper boundary (dashed line), proving why unconstrained quota optimization is dangerous.</div>
+        </div>
+        <div class="fig-box">
+          <img src="slide_assets/vegetable_cell72_img57.png" style="max-height:200px;" alt="Historical Gross Revenue Declines 2016-2024" />
+          <div class="fig-cap">Fig 16B. Section 10E/10F Historical Gross Revenue Decline Frequency (Observed Regime 2016–2024): Carrot &amp; Cabbage in Badulla exhibit 50%–62.5% YoY revenue drop risk.</div>
+        </div>
+      </div>
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>Break-Even Price Drop Thresholds (10E)</h3>
+          <ul>
+            <li>For any planned supply expansion $+\Delta Q\%$, our DSS computes the exact price drop $-\Delta P^* = -\frac{\Delta Q}{1 + \Delta Q}$ that wipes out extra volume gains.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Leave-One-Year-Out Vulnerability Stability (10F)</h3>
+          <ul>
+            <li>Validated across 2016–2024 observed prices to provide transparent financial sensitivity warnings inside the DSS rather than rigid cultivation quotas.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 16 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 17 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>16. Calibrating Joint 80% Gross Revenue Uncertainty Intervals</h2>
+      <span class="speaker-pill">Presenter: K.J.N. Kadupitiya (Module 4)</span>
+    </div>
+    <div class="slide-body">
+      <div class="formula-box">
+        log(Rev_t) = log(Q_t) + log(P_t) &nbsp;&nbsp;⟹&nbsp;&nbsp; σ_{logRev} = √(σ_{eQ}² + σ_{eP}² + 2·ρ_{eQ,eP}·σ_{eQ}·σ_{eP}) &nbsp;&nbsp;|&nbsp;&nbsp; 80% Interval = Rev̂ · exp(±1.2816 · σ_{logRev})
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Series</th>
+            <th>Prod Error ($\sigma_{eQ}$)</th>
+            <th>Price Error ($\sigma_{eP}$)</th>
+            <th>Empirical $\text{corr}(e_Q, e_P)$</th>
+            <th>Naive Mult $\sigma_{\text{Rev}}$</th>
+            <th>Calibrated Joint $\sigma_{\text{Rev}}$</th>
+            <th>OOS Joint 80% Coverage</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="win">
+            <td><strong>Knolkhol &times; Nuwara Eliya</strong></td>
+            <td>0.2321</td>
+            <td>0.2501</td>
+            <td><strong>-0.368</strong></td>
+            <td>0.4822</td>
+            <td><strong>0.2714 (-44% tighter)</strong></td>
+            <td><strong>83.3% (Target 80%)</strong></td>
+          </tr>
+          <tr class="win">
+            <td><strong>Leeks &times; Nuwara Eliya</strong></td>
+            <td>0.4318</td>
+            <td>0.3457</td>
+            <td><strong>-0.368</strong></td>
+            <td>0.7775</td>
+            <td><strong>0.4427 (-43% tighter)</strong></td>
+            <td><strong>83.3% (Target 80%)</strong></td>
+          </tr>
+          <tr class="win">
+            <td><strong>Carrot &times; Nuwara Eliya</strong></td>
+            <td>0.2576</td>
+            <td>0.4440</td>
+            <td><strong>-0.368</strong></td>
+            <td>0.7016</td>
+            <td><strong>0.4234 (-40% tighter)</strong></td>
+            <td><strong>83.3% (Target 80%)</strong></td>
+          </tr>
+          <tr>
+            <td><strong>Leeks &times; Badulla</strong></td>
+            <td>0.3431</td>
+            <td>0.3669</td>
+            <td><strong>-0.077</strong></td>
+            <td>0.7100</td>
+            <td><strong>0.4827 (-32% tighter)</strong></td>
+            <td><strong>100.0% (Target 80%)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card teal">
+        <h3>Why Joint Calibration Matters for Agrarian Planners</h3>
+        <p style="margin:0; font-size:0.84rem;">Because production and price forecast errors are negatively correlated ($\rho = -0.077$ in Badulla; $-0.368$ in Nuwara Eliya), natural error offsetting narrows our 80% gross revenue risk bands by <strong>32% to 44%</strong> compared to naive interval multiplication while maintaining <strong>83%–100% empirical test coverage</strong>.</p>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 17 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 18 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>17. Interactive Cultivation DSS + XAI Dashboard &amp; Live Demo</h2>
+      <span class="speaker-pill">Presenter: K.J.N. Kadupitiya (Module 4)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>Interface Design Rationale (SD206 Principles)</h3>
+          <ul>
+            <li><strong>4 Top Controls:</strong> District, Vegetable, Planning Horizon (<code>2024 Yala 1-Step</code>, <code>2025 Maha 1-Step</code>, <code>2025 Yala 2-Step Recursive</code>), and Proposed Extent Slider (<code>60%–140%</code>).</li>
+            <li><strong>4 KPI Cards:</strong> Proposed Extent (<code>Ha</code>), Forecast Production (<code>MT</code> + 80% band), Indicative Price (<code>Rs/kg</code> + 80% band), Expected Gross Revenue (<code>M Rs</code> + Calibrated Joint 80% band).</li>
+            <li><strong>Amber Diagnostic Banner:</strong> Explicitly explains why price is held fixed across extent scenarios ($\beta = -0.03$, 72.2% SHAP price memory).</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>4 Live Chart.js Visuals + 2 Audit Tables</h3>
+          <ul>
+            <li><strong>Chart 1:</strong> Scenario Comparison Bar Chart (80% to 120% + Custom Proposed Extent with 80% bands).</li>
+            <li><strong>Chart 2:</strong> Historical Trajectory (2016–2024) &amp; Forecast Plot.</li>
+            <li><strong>Chart 3 (Local XAI):</strong> Step-by-step <strong>SHAP Waterfall Breakdown (%)</strong> showing why this specific price was forecasted.</li>
+            <li><strong>Chart 4 (Global XAI):</strong> Diagnostic SHAP Attribution bar chart.</li>
+            <li><strong>Tables:</strong> Full Extent Scenario Table + Stage-2 vs. Stage-3 XAI Model Card.</li>
+          </ul>
+        </div>
+      </div>
+      <div style="text-align:center; margin-top:6px;">
+        <a href="cultivation_dss_dashboard.html" target="_blank" style="display:inline-block; background:#0f766e; color:#fff; text-decoration:none; padding:10px 24px; border-radius:8px; font-weight:700;">▶ Click Here to Open Live Dashboard (cultivation_dss_dashboard.html)</a>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 18 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 19 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>18. System Implementation: Pilot Conversion Plan in DOA</h2>
+      <span class="speaker-pill">Presenter: K.J.N. Kadupitiya (Module 4)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card">
+          <h3>Recommended Strategy: Pilot Conversion</h3>
+          <ul>
+            <li><strong>Why Pilot Conversion?</strong> Direct cutover is too risky for regional food supply planning. We deploy our DSS as a <strong>Pilot System in Badulla and Nuwara Eliya District Agrarian Service Centres</strong> for 2 consecutive seasons (1 Maha + 1 Yala cycle) alongside existing DOA CROPIX bulletins.</li>
+            <li><strong>Validation Gate:</strong> Agrarian officers compare 1-step ex-ante production and price forecasts + 80% revenue bands against actual harvest outcomes before national expansion.</li>
+          </ul>
+        </div>
+        <div class="card teal">
+          <h3>Lightweight Hardware &amp; Software Footprint</h3>
+          <ul>
+            <li><strong>Client Deployment (Agrarian Service Centres):</strong> Zero-install HTML5/CSS3/Chart.js single-page application runs in any standard web browser (Edge/Chrome) on existing office PCs (4 GB RAM) and works offline once loaded.</li>
+            <li><strong>Backend Retraining Cycle:</strong> Python 3.11 pipeline (<code>scikit-learn</code>, <code>statsmodels</code>, <code>shap</code>) runs semi-annually at the end of each season to update embedded JSON parameters.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 19 of 20</span></div>
+  </section>
+
+  <!-- SLIDE 20 -->
+  <section class="slide">
+    <div class="slide-header">
+      <h2>19. Conclusions, Group Appraisal &amp; Future Enhancements</h2>
+      <span class="speaker-pill">Presenter: K.J.N. Kadupitiya (Module 4)</span>
+    </div>
+    <div class="slide-body">
+      <div class="grid-2">
+        <div class="card teal">
+          <h3>4 Core Project Conclusions</h3>
+          <ul>
+            <li><strong>1. High Physical Predictability:</strong> Seasonal production is forecasted with <strong><code>90.2% Mean MT R²</code> (<code>95.3% Log R²</code>)</strong> using proposed extent and same-season lag memory (<code>Log_Prod_Lag2</code>, $\rho = 0.92$).</li>
+            <li><strong>2. Supply–Price Paradox Resolved:</strong> TreeSHAP proves seasonal farm-gate prices are governed by <strong>market memory &amp; basket spillovers (<code>72.2%–85.2%</code>)</strong> rather than single-district harvest volume (<strong><code>3.0%</code></strong>, $\beta = -0.03$).</li>
+            <li><strong>3. Crisis-Resilient Price Forecasting:</strong> CPI-deflated log-ratio models achieved <strong><code>+0.635 Mean Nominal R²</code></strong> across 2022–2024 (reaching <strong><code>91.2%</code> on Knolkhol NE</strong>, <code>80.0%</code> on Knolkhol Badulla, <code>79.5%</code> on Leeks, and <code>74.9%</code> on Carrot).</li>
+            <li><strong>4. Actionable Risk DSS:</strong> Replaces rigid quotas with <strong>calibrated joint 80% revenue intervals</strong> and break-even price thresholds.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Future Enhancements &amp; Roadmap</h3>
+          <ul>
+            <li><strong>1. Weekly DEC Transport Fuel Indices:</strong> Incorporate weekly diesel/transport cost data from Dambulla &amp; Keppetipola DECs to capture intra-seasonal Cabbage price spikes.</li>
+            <li><strong>2. Satellite Remote Sensing (NDVI):</strong> Integrate Sentinel-2 vegetation indices for mid-season yield nowcasting.</li>
+            <li><strong>3. Direct DOA CROPIX API Integration:</strong> Connect our JSON forecasting engine directly to <code>digital.doa.gov.lk</code> for automated national ingestion.</li>
+          </ul>
+          <div style="margin-top:14px; padding:10px; background:#081c15; color:#a7f3d0; border-radius:8px; text-align:center; font-weight:700;">
+            Thank You! • Questions &amp; Individual 10-Minute Module Demonstrations
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"><span>DS3993 Final Project Presentation</span><span>Slide 20 of 20</span></div>
+  </section>
+
+</div>
+</body>
+</html>

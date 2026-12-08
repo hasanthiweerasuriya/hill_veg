@@ -1,0 +1,401 @@
+series,district,crop,season_year,season,extent_raw,extent_clean,production_raw,production_clean,yield_clean,imputed,method,yield_outlier_flag
+Badulla_Cabbage,Badulla,Cabbage,2001,Yala,571.0,571.0,9590.0,9590.0,16.8,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2001,Maha,606.0,606.0,12232.0,12232.0,20.18,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2002,Yala,548.0,548.0,9211.0,9211.0,16.81,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2002,Maha,607.0,607.0,12529.0,12529.0,20.64,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2003,Yala,672.0,672.0,11235.0,11235.0,16.72,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2003,Maha,718.0,718.0,14824.0,14824.0,20.65,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2004,Yala,593.0,593.0,9766.0,9766.0,16.47,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2004,Maha,718.0,718.0,12903.0,12903.0,17.97,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2005,Yala,573.0,573.0,9635.0,9635.0,16.82,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2005,Maha,642.0,642.0,11379.0,11379.0,17.72,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2006,Yala,531.0,531.0,8957.0,8957.0,16.87,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2006,Maha,665.0,665.0,11889.0,11889.0,17.88,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2007,Yala,550.0,550.0,9246.0,9246.0,16.81,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2007,Maha,747.0,747.0,13167.0,13167.0,17.63,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2008,Yala,528.0,528.0,11802.0,11802.0,22.35,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2008,Maha,844.0,844.0,14895.0,14895.0,17.65,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2009,Yala,,484.2,,11569.3,23.89,1,3_both_interpolated,0
+Badulla_Cabbage,Badulla,Cabbage,2009,Maha,665.0,665.0,11762.0,11762.0,17.69,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2010,Yala,444.0,444.0,11294.0,11294.0,25.44,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2010,Maha,638.0,638.0,12649.0,12649.0,19.83,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2011,Yala,454.0,454.0,9618.0,9618.0,21.19,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2011,Maha,633.0,633.0,15574.0,15574.0,24.6,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2012,Yala,410.0,410.0,8521.0,8521.0,20.78,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2012,Maha,626.0,626.0,13630.0,13630.0,21.77,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2013,Yala,614.0,614.0,18271.0,18271.0,29.76,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2013,Maha,705.0,705.0,15374.0,15374.0,21.81,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2014,Yala,672.0,672.0,15215.0,15215.0,22.64,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2014,Maha,776.0,776.0,16912.0,16912.0,21.79,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2015,Yala,,895.4,12332.0,12332.0,13.77,1,1_extent_from_yield,0
+Badulla_Cabbage,Badulla,Cabbage,2015,Maha,690.0,690.0,15784.0,15784.0,22.88,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2016,Yala,1373.0,1373.0,6734.0,6734.0,4.9,0,observed,1
+Badulla_Cabbage,Badulla,Cabbage,2016,Maha,6734.0,6734.0,19398.0,19398.0,2.88,0,observed,1
+Badulla_Cabbage,Badulla,Cabbage,2017,Yala,507.0,507.0,7829.0,7829.0,15.44,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2017,Maha,863.0,863.0,18781.0,18781.0,21.76,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2018,Yala,512.0,512.0,10021.0,10021.0,19.57,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2018,Maha,776.0,776.0,16912.0,16912.0,21.79,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2019,Yala,488.0,488.0,9756.0,9756.0,19.99,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2019,Maha,771.0,771.0,17345.0,17345.0,22.5,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2020,Yala,673.2,673.2,13210.0,13210.0,19.62,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2020,Maha,763.0,763.0,17161.0,17161.0,22.49,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2021,Yala,563.3,563.3,9588.9,9588.9,17.02,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2021,Maha,772.0,772.0,15419.2,15419.2,19.97,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2022,Yala,570.7,570.7,7343.0,7343.0,12.87,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2022,Maha,486.7,486.7,14477.5,14477.5,29.75,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2023,Yala,533.4,533.4,5540.2,5540.2,10.39,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2023,Maha,671.4,671.4,10155.7,10155.7,15.13,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2024,Yala,544.7,544.7,5646.4,5646.4,10.37,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2024,Maha,550.7,550.7,7877.2,7877.2,14.3,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2025,Yala,545.3,545.3,6176.8,6176.8,11.33,0,observed,0
+Badulla_Cabbage,Badulla,Cabbage,2025,Maha,306.8,306.8,6929.2,6929.2,22.59,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2001,Yala,399.0,399.0,4389.0,4389.0,11.0,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2001,Maha,294.0,294.0,2836.0,2836.0,9.65,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2002,Yala,407.0,407.0,4467.0,4467.0,10.98,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2002,Maha,280.0,280.0,2796.0,2796.0,9.99,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2003,Yala,423.0,423.0,4602.0,4602.0,10.88,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2003,Maha,315.0,315.0,3490.0,3490.0,11.08,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2004,Yala,398.0,398.0,5101.0,5101.0,12.82,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2004,Maha,311.0,311.0,3873.0,3873.0,12.45,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2005,Yala,355.0,355.0,4597.0,4597.0,12.95,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2005,Maha,360.0,360.0,4405.0,4405.0,12.24,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2006,Yala,315.0,315.0,3975.0,3975.0,12.62,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2006,Maha,335.0,335.0,4096.0,4096.0,12.23,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2007,Yala,325.0,325.0,4101.0,4101.0,12.62,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2007,Maha,407.0,407.0,4976.0,4976.0,12.23,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2008,Yala,361.0,361.0,5408.0,5408.0,14.98,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2008,Maha,514.0,514.0,4819.0,4819.0,9.38,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2009,Yala,,361.5,,5566.3,15.4,1,3_both_interpolated,0
+Badulla_Carrot,Badulla,Carrot,2009,Maha,443.0,443.0,6028.0,6028.0,13.61,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2010,Yala,362.0,362.0,5725.0,5725.0,15.81,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2010,Maha,456.0,456.0,5995.0,5995.0,13.15,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2011,Yala,370.0,370.0,5867.0,5867.0,15.86,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2011,Maha,503.0,503.0,5672.0,5672.0,11.28,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2012,Yala,334.0,334.0,4154.0,4154.0,12.44,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2012,Maha,467.0,467.0,5680.0,5680.0,12.16,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2013,Yala,430.0,430.0,8107.0,8107.0,18.85,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2013,Maha,544.0,544.0,7612.0,7612.0,13.99,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2014,Yala,468.0,468.0,9200.0,9200.0,19.66,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2014,Maha,598.0,598.0,8373.0,8373.0,14.0,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2015,Yala,483.0,483.0,6866.0,6866.0,14.22,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2015,Maha,624.0,624.0,9503.0,9503.0,15.23,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2016,Yala,513.0,513.0,7306.0,7306.0,14.24,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2016,Maha,928.0,928.0,14329.0,14329.0,15.44,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2017,Yala,583.0,583.0,8226.0,8226.0,14.11,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2017,Maha,832.0,832.0,11112.0,11112.0,13.36,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2018,Yala,536.0,536.0,8032.0,8032.0,14.99,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2018,Maha,598.0,598.0,8373.0,8373.0,14.0,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2019,Yala,434.0,434.0,6516.0,6516.0,15.01,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2019,Maha,829.0,829.0,11190.0,11190.0,13.5,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2020,Yala,667.1,667.1,9925.5,9925.5,14.88,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2020,Maha,813.0,813.0,10971.0,10971.0,13.49,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2021,Yala,714.6,714.6,7707.1,7707.1,10.79,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2021,Maha,701.6,701.6,18266.6,18266.6,26.04,0,observed,1
+Badulla_Carrot,Badulla,Carrot,2022,Yala,668.0,668.0,6573.1,6573.1,9.84,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2022,Maha,482.4,482.4,5490.7,5490.7,11.38,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2023,Yala,542.0,542.0,3958.3,3958.3,7.3,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2023,Maha,706.3,706.3,9269.6,9269.6,13.12,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2024,Yala,544.3,544.3,3998.3,3998.3,7.35,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2024,Maha,681.3,681.3,9027.3,9027.3,13.25,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2025,Yala,671.2,671.2,5734.3,5734.3,8.54,0,observed,0
+Badulla_Carrot,Badulla,Carrot,2025,Maha,326.5,326.5,2375.3,2375.3,7.28,0,observed,1
+Badulla_Knolkhol,Badulla,Knolkhol,2001,Yala,197.0,197.0,2835.0,2835.0,14.39,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2001,Maha,257.0,257.0,2872.0,2872.0,11.18,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2002,Yala,195.0,195.0,2805.0,2805.0,14.38,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2002,Maha,243.0,243.0,2808.0,2808.0,11.56,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2003,Yala,207.0,207.0,3016.0,3016.0,14.57,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2003,Maha,262.0,262.0,3027.0,3027.0,11.55,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2004,Yala,203.0,203.0,2672.0,2672.0,13.16,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2004,Maha,242.0,242.0,2990.0,2990.0,12.36,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2005,Yala,201.0,201.0,2570.0,2570.0,12.79,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2005,Maha,255.0,255.0,3132.0,3132.0,12.28,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2006,Yala,199.0,199.0,2522.0,2522.0,12.67,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2006,Maha,250.0,250.0,3059.0,3059.0,12.24,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2007,Yala,202.0,202.0,2559.0,2559.0,12.67,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2007,Maha,205.0,205.0,3128.0,3128.0,15.26,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2008,Yala,204.0,204.0,2146.0,2146.0,10.52,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2008,Maha,239.0,239.0,2896.0,2896.0,12.12,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2009,Yala,,184.0,,1927.4,10.48,1,3_both_interpolated,0
+Badulla_Knolkhol,Badulla,Knolkhol,2009,Maha,194.0,194.0,1785.0,1785.0,9.2,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2010,Yala,166.0,166.0,1731.0,1731.0,10.43,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2010,Maha,213.0,213.0,2064.0,2064.0,9.69,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2011,Yala,157.0,157.0,1629.0,1629.0,10.38,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2011,Maha,211.0,211.0,2047.0,2047.0,9.7,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2012,Yala,199.0,199.0,2145.0,2145.0,10.78,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2012,Maha,215.0,215.0,2383.0,2383.0,11.08,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2013,Yala,225.0,225.0,2649.0,2649.0,11.77,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2013,Maha,202.0,202.0,2297.0,2297.0,11.37,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2014,Yala,183.0,183.0,2204.0,2204.0,12.04,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2014,Maha,222.0,222.0,2527.0,2527.0,11.38,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2015,Yala,139.0,139.0,1602.0,1602.0,11.53,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2015,Maha,189.0,189.0,2119.0,2119.0,11.21,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2016,Yala,109.0,109.0,1115.0,1115.0,10.23,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2016,Maha,143.0,143.0,1494.0,1494.0,10.45,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2017,Yala,112.0,112.0,1223.0,1223.0,10.92,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2017,Maha,187.0,187.0,1648.0,1648.0,8.81,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2018,Yala,100.0,100.0,1615.0,1615.0,16.15,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2018,Maha,222.0,222.0,2527.0,2527.0,11.38,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2019,Yala,162.0,162.0,1616.0,1616.0,9.98,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2019,Maha,178.0,178.0,2139.0,2139.0,12.02,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2020,Yala,179.6,179.6,1723.0,1723.0,9.59,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2020,Maha,200.0,200.0,2394.0,2394.0,11.97,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2021,Yala,187.3,187.3,1280.8,1280.8,6.84,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2021,Maha,164.9,164.9,1665.4,1665.4,10.1,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2022,Yala,223.7,223.7,1716.9,1716.9,7.68,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2022,Maha,220.1,220.1,2000.7,2000.7,9.09,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2023,Yala,210.1,210.1,1181.6,1181.6,5.62,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2023,Maha,228.2,228.2,2105.7,2105.7,9.23,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2024,Yala,211.1,211.1,1195.6,1195.6,5.66,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2024,Maha,1195.6,1195.6,1710.0,1710.0,1.43,0,observed,1
+Badulla_Knolkhol,Badulla,Knolkhol,2025,Yala,214.9,214.9,1201.6,1201.6,5.59,0,observed,0
+Badulla_Knolkhol,Badulla,Knolkhol,2025,Maha,99.2,99.2,1504.7,1504.7,15.17,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2001,Yala,115.0,115.0,1037.0,1037.0,9.02,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2001,Maha,127.0,127.0,1218.0,1218.0,9.59,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2002,Yala,114.0,114.0,1032.0,1032.0,9.05,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2002,Maha,126.0,126.0,1234.0,1234.0,9.79,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2003,Yala,87.0,87.0,1059.0,1059.0,12.17,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2003,Maha,131.0,131.0,1281.0,1281.0,9.78,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2004,Yala,99.0,99.0,1296.0,1296.0,13.09,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2004,Maha,93.0,93.0,1128.0,1128.0,12.13,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2005,Yala,90.0,90.0,1102.0,1102.0,12.24,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2005,Maha,78.0,78.0,934.0,934.0,11.97,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2006,Yala,105.0,105.0,1277.0,1277.0,12.16,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2006,Maha,76.0,76.0,1012.0,1012.0,13.32,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2007,Yala,101.0,101.0,1228.0,1228.0,12.16,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2007,Maha,113.0,113.0,1349.0,1349.0,11.94,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2008,Yala,103.0,103.0,1417.0,1417.0,13.76,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2008,Maha,114.0,114.0,1357.0,1357.0,11.9,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2009,Yala,,109.8,,1365.0,12.43,1,3_both_interpolated,0
+Badulla_Leeks,Badulla,Leeks,2009,Maha,112.0,112.0,1283.0,1283.0,11.46,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2010,Yala,117.0,117.0,1300.0,1300.0,11.11,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2010,Maha,112.0,112.0,1336.0,1336.0,11.93,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2011,Yala,113.0,113.0,1237.0,1237.0,10.95,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2011,Maha,108.0,108.0,1113.0,1113.0,10.31,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2012,Yala,115.0,115.0,1238.0,1238.0,10.77,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2012,Maha,129.0,129.0,1639.0,1639.0,12.71,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2013,Yala,126.0,126.0,1505.0,1505.0,11.94,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2013,Maha,194.0,194.0,2135.0,2135.0,11.01,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2014,Yala,142.0,142.0,1567.0,1567.0,11.04,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2014,Maha,213.0,213.0,2349.0,2349.0,11.03,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2015,Yala,97.0,97.0,1131.0,1131.0,11.66,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2015,Maha,348.0,348.0,3341.0,3341.0,9.6,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2016,Yala,138.0,138.0,1515.0,1515.0,10.98,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2016,Maha,281.0,281.0,3065.0,3065.0,10.91,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2017,Yala,148.0,148.0,155.0,155.0,1.05,0,observed,1
+Badulla_Leeks,Badulla,Leeks,2017,Maha,147.0,147.0,1759.0,1759.0,11.97,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2018,Yala,119.0,119.0,1544.0,1544.0,12.97,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2018,Maha,213.0,213.0,3849.0,3849.0,18.07,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2019,Yala,104.0,104.0,1351.0,1351.0,12.99,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2019,Maha,151.0,151.0,1808.0,1808.0,11.97,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2020,Yala,149.5,149.5,1898.0,1898.0,12.7,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2020,Maha,154.0,154.0,1847.0,1847.0,11.99,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2021,Yala,344.9,344.9,2529.3,2529.3,7.33,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2021,Maha,181.4,181.4,2254.5,2254.5,12.43,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2022,Yala,295.6,295.6,2574.2,2574.2,8.71,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2022,Maha,220.2,220.2,4471.4,4471.4,20.31,0,observed,1
+Badulla_Leeks,Badulla,Leeks,2023,Yala,149.6,149.6,1426.2,1426.2,9.53,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2023,Maha,335.7,335.7,4471.1,4471.1,13.32,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2024,Yala,149.6,149.6,1435.8,1435.8,9.6,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2024,Maha,281.0,281.0,4396.5,4396.5,15.65,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2025,Yala,255.6,255.6,2300.6,2300.6,9.0,0,observed,0
+Badulla_Leeks,Badulla,Leeks,2025,Maha,133.5,133.5,3374.6,3374.6,25.28,0,observed,1
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2001,Yala,834.0,834.0,9435.0,9435.0,11.31,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2001,Maha,995.0,995.0,17257.0,17257.0,17.34,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2002,Yala,684.0,684.0,7739.0,7739.0,11.31,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2002,Maha,849.0,849.0,14269.0,14269.0,16.81,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2003,Yala,701.0,701.0,9433.0,9433.0,13.46,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2003,Maha,654.0,654.0,11002.0,11002.0,16.82,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2004,Yala,715.0,715.0,11798.0,11798.0,16.5,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2004,Maha,833.0,833.0,14909.0,14909.0,17.9,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2005,Yala,894.0,894.0,14811.0,14811.0,16.57,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2005,Maha,779.0,779.0,13450.0,13450.0,17.27,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2006,Yala,905.0,905.0,10962.0,10962.0,12.11,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2006,Maha,816.0,816.0,14443.0,14443.0,17.7,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2007,Yala,774.0,774.0,7821.0,7821.0,10.1,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2007,Maha,877.0,877.0,15087.0,15087.0,17.2,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2008,Yala,692.0,692.0,7014.0,7014.0,10.14,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2008,Maha,785.0,785.0,23442.0,23442.0,29.86,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2009,Yala,,706.4,,7721.8,10.93,1,3_both_interpolated,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2009,Maha,780.0,780.0,13686.0,13686.0,17.55,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2010,Yala,721.0,721.0,8456.0,8456.0,11.73,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2010,Maha,614.0,614.0,11543.0,11543.0,18.8,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2011,Yala,933.0,933.0,9238.0,9238.0,9.9,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2011,Maha,676.0,676.0,13344.0,13344.0,19.74,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2012,Yala,835.0,835.0,8433.0,8433.0,10.1,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2012,Maha,756.0,756.0,14154.0,14154.0,18.72,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2013,Yala,820.0,820.0,18878.0,18878.0,23.02,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2013,Maha,642.0,642.0,22218.0,22218.0,34.61,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2014,Yala,797.0,797.0,18720.0,18720.0,23.49,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2014,Maha,706.0,706.0,24440.0,24440.0,34.62,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2015,Yala,,696.6,18746.0,18746.0,26.91,1,1_extent_from_yield,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2015,Maha,1060.0,1060.0,43039.0,43039.0,40.6,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2016,Yala,1006.0,1006.0,30516.0,30516.0,30.33,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2016,Maha,1785.0,1785.0,30188.0,30188.0,16.91,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2017,Yala,799.0,799.0,30684.0,30684.0,38.4,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2017,Maha,885.0,885.0,17803.0,17803.0,20.12,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2018,Yala,794.0,794.0,29657.0,29657.0,37.35,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2018,Maha,706.0,706.0,24440.0,24440.0,34.62,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2019,Yala,773.0,773.0,30753.0,30753.0,39.78,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2019,Maha,1005.0,1005.0,35164.0,35164.0,34.99,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2020,Yala,813.0,813.0,32504.0,32504.0,39.98,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2020,Maha,934.0,934.0,32155.0,32155.0,34.43,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2021,Yala,1263.9,1263.9,44215.6,44215.6,34.98,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2021,Maha,947.0,947.0,32235.3,32235.3,34.04,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2022,Yala,1427.7,1427.7,50758.4,50758.4,35.55,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2022,Maha,956.5,956.5,26934.8,26934.8,28.16,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2023,Yala,1206.4,1206.4,33473.5,33473.5,27.75,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2023,Maha,899.1,899.1,27313.8,27313.8,30.38,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2024,Yala,1214.7,1214.7,33703.1,33703.1,27.75,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2024,Maha,1071.0,1071.0,35264.6,35264.6,32.93,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2025,Yala,386.0,386.0,6281.1,6281.1,16.27,0,observed,0
+Nuwara Eliya_Cabbage,Nuwara Eliya,Cabbage,2025,Maha,611.0,611.0,20121.7,20121.7,32.93,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2001,Yala,837.0,837.0,11020.0,11020.0,13.17,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2001,Maha,829.0,829.0,9211.0,9211.0,11.11,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2002,Yala,737.0,737.0,9718.0,9718.0,13.19,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2002,Maha,914.0,914.0,10126.0,10126.0,11.08,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2003,Yala,762.0,762.0,9705.0,9705.0,12.74,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2003,Maha,730.0,730.0,8094.0,8094.0,11.09,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2004,Yala,849.0,849.0,11624.0,11624.0,13.69,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2004,Maha,1004.0,1004.0,11052.0,11052.0,11.01,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2005,Yala,977.0,977.0,13213.0,13213.0,13.52,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2005,Maha,1094.0,1094.0,12204.0,12204.0,11.16,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2006,Yala,911.0,911.0,13326.0,13326.0,14.63,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2006,Maha,1043.0,1043.0,11797.0,11797.0,11.31,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2007,Yala,1028.0,1028.0,13369.0,13369.0,13.0,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2007,Maha,1128.0,1128.0,12756.0,12756.0,11.31,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2008,Yala,740.0,740.0,9244.0,9244.0,12.49,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2008,Maha,1063.0,1063.0,17938.0,17938.0,16.87,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2009,Yala,,810.2,,9862.4,12.17,1,3_both_interpolated,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2009,Maha,1005.0,1005.0,11385.0,11385.0,11.33,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2010,Yala,887.0,887.0,10515.0,10515.0,11.85,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2010,Maha,847.0,847.0,9571.0,9571.0,11.3,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2011,Yala,1045.0,1045.0,12583.0,12583.0,12.04,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2011,Maha,886.0,886.0,1009.0,1009.0,1.14,0,observed,1
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2012,Yala,855.0,855.0,10666.0,10666.0,12.47,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2012,Maha,886.0,886.0,1009.0,1009.0,1.14,0,observed,1
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2013,Yala,877.0,877.0,17971.0,17971.0,20.49,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2013,Maha,748.0,748.0,19326.0,19326.0,25.84,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2014,Yala,794.0,794.0,16571.0,16571.0,20.87,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2014,Maha,673.0,673.0,17394.0,17394.0,25.85,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2015,Yala,820.0,820.0,16281.0,16281.0,19.85,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2015,Maha,1229.0,1229.0,31977.0,31977.0,26.02,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2016,Yala,866.0,866.0,27292.0,27292.0,31.52,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2016,Maha,1227.0,1227.0,30682.0,30682.0,25.01,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2017,Yala,893.0,893.0,20026.0,20026.0,22.43,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2017,Maha,1189.0,1189.0,29676.0,29676.0,24.96,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2018,Yala,899.0,899.0,22303.0,22303.0,24.81,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2018,Maha,873.0,873.0,29394.0,29394.0,33.67,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2019,Yala,896.0,896.0,25953.0,25953.0,28.97,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2019,Maha,1154.0,1154.0,34624.0,34624.0,30.0,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2020,Yala,946.0,946.0,27436.9,27436.9,29.0,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2020,Maha,1271.0,1271.0,38117.0,38117.0,29.99,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2021,Yala,1320.5,1320.5,35666.9,35666.9,27.01,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2021,Maha,1272.5,1272.5,38166.4,38166.4,29.99,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2022,Yala,1238.2,1238.2,32633.8,32633.8,26.36,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2022,Maha,1203.9,1203.9,29906.7,29906.7,24.84,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2023,Yala,955.5,955.5,19937.8,19937.8,20.87,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2023,Maha,1141.5,1141.5,29487.7,29487.7,25.83,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2024,Yala,912.4,912.4,19038.7,19038.7,20.87,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2024,Maha,1405.2,1405.2,38844.8,38844.8,27.64,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2025,Yala,472.3,472.3,12344.5,12344.5,26.14,0,observed,0
+Nuwara Eliya_Carrot,Nuwara Eliya,Carrot,2025,Maha,829.5,829.5,22291.8,22291.8,26.87,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2001,Yala,409.0,409.0,4293.0,4293.0,10.5,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2001,Maha,418.0,418.0,4523.0,4523.0,10.82,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2002,Yala,244.0,244.0,2550.0,2550.0,10.45,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2002,Maha,396.0,396.0,4132.0,4132.0,10.43,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2003,Yala,237.0,237.0,2476.0,2476.0,10.45,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2003,Maha,422.0,422.0,4346.0,4346.0,10.3,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2004,Yala,317.0,317.0,3125.0,3125.0,9.86,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2004,Maha,304.0,304.0,3065.0,3065.0,10.08,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2005,Yala,341.0,341.0,3408.0,3408.0,9.99,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2005,Maha,305.0,305.0,3208.0,3208.0,10.52,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2006,Yala,280.0,280.0,3197.0,3197.0,11.42,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2006,Maha,246.0,246.0,2670.0,2670.0,10.85,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2007,Yala,256.0,256.0,3021.0,3021.0,11.8,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2007,Maha,279.0,279.0,2935.0,2935.0,10.52,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2008,Yala,250.0,250.0,2892.0,2892.0,11.57,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2008,Maha,255.0,255.0,4484.0,4484.0,17.58,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2009,Yala,,253.5,,2851.3,11.25,1,3_both_interpolated,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2009,Maha,263.0,263.0,2774.0,2774.0,10.55,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2010,Yala,257.0,257.0,2809.0,2809.0,10.93,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2010,Maha,234.0,234.0,2458.0,2458.0,10.5,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2011,Yala,248.0,248.0,2696.0,2696.0,10.87,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2011,Maha,297.0,297.0,3078.0,3078.0,10.36,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2012,Yala,248.0,248.0,2696.0,2696.0,10.87,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2012,Maha,302.0,302.0,4055.0,4055.0,13.43,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2013,Yala,281.0,281.0,4281.0,4281.0,15.23,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2013,Maha,287.0,287.0,4782.0,4782.0,16.66,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2014,Yala,284.0,284.0,4526.0,4526.0,15.94,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2014,Maha,316.0,316.0,5261.0,5261.0,16.65,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2015,Yala,275.0,275.0,3707.0,3707.0,13.48,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2015,Maha,381.0,381.0,6330.0,6330.0,16.61,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2016,Yala,253.0,253.0,4844.0,4844.0,19.15,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2016,Maha,315.0,315.0,4728.0,4728.0,15.01,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2017,Yala,249.0,249.0,3778.0,3778.0,15.17,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2017,Maha,302.0,302.0,4052.0,4052.0,13.42,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2018,Yala,312.0,312.0,6149.0,6149.0,19.71,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2018,Maha,316.0,316.0,5261.0,5261.0,16.65,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2019,Yala,282.0,282.0,4566.0,4566.0,16.19,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2019,Maha,423.0,423.0,3386.0,3386.0,8.0,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2020,Yala,284.0,284.0,4263.6,4263.6,15.01,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2020,Maha,362.0,362.0,2894.0,2894.0,7.99,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2021,Yala,321.6,321.6,4928.0,4928.0,15.32,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2021,Maha,337.2,337.2,2697.2,2697.2,8.0,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2022,Yala,318.7,318.7,4671.9,4671.9,14.66,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2022,Maha,297.4,297.4,2363.2,2363.2,7.95,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2023,Yala,327.9,327.9,3542.8,3542.8,10.8,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2023,Maha,254.2,254.2,2707.5,2707.5,10.65,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2024,Yala,319.4,319.4,3450.8,3450.8,10.8,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2024,Maha,324.1,324.1,4241.0,4241.0,13.09,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2025,Yala,151.5,151.5,2129.8,2129.8,14.06,0,observed,0
+Nuwara Eliya_Knolkhol,Nuwara Eliya,Knolkhol,2025,Maha,268.8,268.8,3752.9,3752.9,13.96,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2001,Yala,594.0,594.0,9949.0,9949.0,16.75,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2001,Maha,725.0,725.0,11679.0,11679.0,16.11,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2002,Yala,580.0,580.0,9693.0,9693.0,16.71,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2002,Maha,671.0,671.0,10874.0,10874.0,16.21,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2003,Yala,669.0,669.0,11012.0,11012.0,16.46,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2003,Maha,539.0,539.0,8699.0,8699.0,16.14,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2004,Yala,698.0,698.0,13175.0,13175.0,18.88,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2004,Maha,807.0,807.0,12741.0,12741.0,15.79,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2005,Yala,761.0,761.0,14690.0,14690.0,19.3,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2005,Maha,698.0,698.0,10467.0,10467.0,15.0,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2006,Yala,661.0,661.0,10934.0,10934.0,16.54,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2006,Maha,685.0,685.0,10122.0,10122.0,14.78,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2007,Yala,803.0,803.0,14623.0,14623.0,18.21,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2007,Maha,736.0,736.0,10729.0,10729.0,14.58,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2008,Yala,601.0,601.0,10945.0,10945.0,18.21,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2008,Maha,698.0,698.0,12161.0,12161.0,17.42,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2009,Yala,,661.9,,12067.9,18.23,1,3_both_interpolated,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2009,Maha,690.0,690.0,10907.0,10907.0,15.81,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2010,Yala,729.0,729.0,13306.0,13306.0,18.25,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2010,Maha,585.0,585.0,9244.0,9244.0,15.8,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2011,Yala,932.0,932.0,16490.0,16490.0,17.69,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2011,Maha,642.0,642.0,10880.0,10880.0,16.95,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2012,Yala,932.0,932.0,16490.0,16490.0,17.69,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2012,Maha,849.0,849.0,14137.0,14137.0,16.65,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2013,Yala,240.0,240.0,4004.0,4004.0,16.68,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2013,Maha,626.0,626.0,15805.0,15805.0,25.25,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2014,Yala,234.0,234.0,15996.0,15996.0,68.36,0,observed,1
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2014,Maha,657.0,657.0,16596.0,16596.0,25.26,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2015,Yala,569.0,569.0,12518.0,12518.0,22.0,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2015,Maha,881.0,881.0,22745.0,22745.0,25.82,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2016,Yala,773.0,773.0,28385.0,28385.0,36.72,0,observed,1
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2016,Maha,892.0,892.0,26767.0,26767.0,30.01,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2017,Yala,878.0,878.0,26343.0,26343.0,30.0,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2017,Maha,979.0,979.0,24852.0,24852.0,25.39,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2018,Yala,848.0,848.0,22890.0,22890.0,26.99,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2018,Maha,757.0,757.0,21596.0,21596.0,28.53,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2019,Yala,816.0,816.0,14734.0,14734.0,18.06,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2019,Maha,933.0,933.0,12592.0,12592.0,13.5,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2020,Yala,913.0,913.0,16430.0,16430.0,18.0,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2020,Maha,1014.0,1014.0,13732.0,13732.0,13.54,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2021,Yala,1177.2,1177.2,24554.0,24554.0,20.86,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2021,Maha,1037.3,1037.3,14021.8,14021.8,13.52,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2022,Yala,1390.1,1390.1,28279.0,28279.0,20.34,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2022,Maha,1021.4,1021.4,15476.9,15476.9,15.15,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2023,Yala,987.6,987.6,16064.8,16064.8,16.27,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2023,Maha,952.5,952.5,17995.2,17995.2,18.89,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2024,Yala,962.8,962.8,15661.3,15661.3,16.27,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2024,Maha,1123.8,1123.8,64807.3,64807.3,57.67,0,observed,1
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2025,Yala,444.5,444.5,5711.9,5711.9,12.85,0,observed,0
+Nuwara Eliya_Leeks,Nuwara Eliya,Leeks,2025,Maha,728.5,728.5,42010.2,42010.2,57.67,0,observed,1
